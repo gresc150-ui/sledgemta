@@ -13,23 +13,21 @@
         :root {
             --xmas-red: #e03142;
             --xmas-red-deep: #8f1622;
+            --xmas-pine-glow: #1f6b4a;
+            --xmas-gold: #ffd166;
             --xmas-mint: #76ffdc;
-            --xmas-mint-soft: rgba(118, 255, 220, 0.12);
-            --xmas-dark-1: #0c1015;
-            --xmas-dark-2: #131922;
-            --xmas-border: rgba(118, 255, 220, 0.16);
         }
 
         /* Felső sáv és hó-kapcsoló */
         .navbar {
-            background: rgba(10, 14, 19, 0.88) !important;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(118, 255, 220, 0.14) !important;
+            background: rgba(10, 14, 20, 0.9) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(118, 255, 220, 0.16) !important;
         }
 
         .snow-toggle-btn {
-            background: linear-gradient(135deg, rgba(224, 49, 66, 0.18), rgba(118, 255, 220, 0.1));
-            border: 1px solid rgba(118, 255, 220, 0.32);
+            background: linear-gradient(135deg, rgba(224, 49, 66, 0.2), rgba(31, 107, 74, 0.28));
+            border: 1px solid rgba(118, 255, 220, 0.34);
             color: #ffffff;
             padding: 6px 12px;
             border-radius: 999px;
@@ -57,7 +55,7 @@
 
         /* Hero finomítás */
         .hero {
-            border-bottom: 1px solid var(--xmas-border);
+            border-bottom: 1px solid rgba(118, 255, 220, 0.16);
         }
 
         .hero-content h1 {
@@ -65,25 +63,28 @@
         }
 
         .hero-content .subtitle {
-            background: rgba(12, 16, 21, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(12, 18, 24, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             display: inline-block;
-            padding: 6px 14px;
+            padding: 6px 15px;
             border-radius: 999px;
             font-size: 11.5px !important;
             letter-spacing: 0.08em;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
         }
 
-        /* Visszaszámláló sáv */
+        /* Karácsonyi girland / visszaszámláló sáv */
         .xmas-countdown-bar {
+            position: relative;
             margin: 0 auto 28px;
             max-width: 1140px;
-            padding: 15px 22px;
+            padding: 16px 22px;
             border-radius: 12px;
             background:
-                radial-gradient(circle at top right, rgba(224, 49, 66, 0.16), transparent 45%),
-                linear-gradient(120deg, rgba(14, 19, 26, 0.96), rgba(18, 28, 30, 0.96));
-            border: 1px solid rgba(118, 255, 220, 0.22);
+                radial-gradient(circle at 8% 20%, rgba(224, 49, 66, 0.18), transparent 42%),
+                radial-gradient(circle at 92% 80%, rgba(31, 107, 74, 0.28), transparent 45%),
+                linear-gradient(120deg, rgba(13, 18, 25, 0.96), rgba(16, 29, 27, 0.96));
+            border: 1px solid rgba(118, 255, 220, 0.24);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -91,6 +92,18 @@
             flex-wrap: wrap;
             font-size: 13.5px;
             box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+        }
+
+        .xmas-countdown-bar::before {
+            content: "🎄 ❄ 🎁";
+            position: absolute;
+            top: 6px;
+            right: 14px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            opacity: 0.55;
+            pointer-events: none;
         }
 
         .xmas-countdown-left {
@@ -109,35 +122,63 @@
             border-radius: 6px;
             letter-spacing: 0.6px;
             text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(224, 49, 66, 0.35);
         }
 
         .xmas-countdown-bar .msg {
-            color: #d4dce6;
+            color: #d8e2ec;
             font-weight: 500;
         }
 
         .xmas-countdown-bar strong {
             color: var(--xmas-mint);
-            background: rgba(118, 255, 220, 0.09);
-            border: 1px solid rgba(118, 255, 220, 0.25);
+            background: rgba(118, 255, 220, 0.1);
+            border: 1px solid rgba(118, 255, 220, 0.28);
             padding: 6px 14px;
             border-radius: 8px;
             font-variant-numeric: tabular-nums;
             font-size: 15px;
         }
 
-        /* Szerver kártya finomítás */
+        /* Szerver kártya karácsonyi finomítás */
         .server-card {
-            background: linear-gradient(180deg, rgba(19, 25, 34, 0.96), rgba(12, 16, 21, 0.98)) !important;
-            border: 1px solid rgba(118, 255, 220, 0.22) !important;
+            background:
+                radial-gradient(circle at top right, rgba(224, 49, 66, 0.1), transparent 45%),
+                linear-gradient(180deg, rgba(20, 28, 36, 0.97), rgba(12, 16, 22, 0.99)) !important;
+            border: 1px solid rgba(118, 255, 220, 0.24) !important;
             border-radius: 12px !important;
         }
 
-        /* Karácsonyi nyitás kiemelő kártyák */
+        /* Karácsonyi nyitás kiemelő kártyák + fenyő/bogyó díszek */
         .highlights-section {
-            background: linear-gradient(180deg, #10151c 0%, #151c26 100%);
-            padding: 24px 20px 62px;
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            position: relative;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(31, 107, 74, 0.16), transparent 60%),
+                linear-gradient(180deg, #0e141b 0%, #141c25 100%);
+            padding: 28px 20px 64px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .highlights-header {
+            max-width: 1140px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #cbd5e1;
+        }
+
+        .highlights-header span.xmas-pill {
+            color: var(--xmas-mint);
+            background: rgba(31, 107, 74, 0.28);
+            border: 1px solid rgba(118, 255, 220, 0.25);
+            padding: 4px 12px;
+            border-radius: 999px;
         }
 
         .highlights-grid {
@@ -150,13 +191,24 @@
 
         .highlight-card {
             position: relative;
-            background: rgba(12, 16, 21, 0.92);
+            background: rgba(12, 16, 22, 0.94);
             border: 1px solid rgba(255, 255, 255, 0.09);
             border-left: 3px solid var(--xmas-mint);
             border-radius: 10px;
             padding: 22px 20px 22px 22px;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
             transition: transform 0.2s ease, border-color 0.2s ease;
+            overflow: hidden;
+        }
+
+        .highlight-card::after {
+            content: "❄";
+            position: absolute;
+            bottom: 10px;
+            right: 14px;
+            font-size: 15px;
+            color: rgba(118, 255, 220, 0.22);
+            pointer-events: none;
         }
 
         .highlight-card:first-child {
@@ -164,7 +216,7 @@
         }
 
         .highlight-card:last-child {
-            border-left-color: #38bdf8;
+            border-left-color: var(--xmas-gold);
         }
 
         .highlight-card:hover {
@@ -193,9 +245,9 @@
         }
 
         .highlight-card:nth-child(3) .highlight-icon {
-            background: rgba(56, 189, 248, 0.14);
-            color: #7dd3fc;
-            border-color: rgba(56, 189, 248, 0.32);
+            background: rgba(255, 209, 102, 0.14);
+            color: var(--xmas-gold);
+            border-color: rgba(255, 209, 102, 0.32);
         }
 
         .highlight-card h3 {
@@ -257,11 +309,11 @@
         }
 
         .faq-item summary::after {
-            content: "+";
+            content: "❄";
             color: var(--xmas-mint);
-            font-size: 18px;
-            font-weight: 700;
+            font-size: 15px;
             line-height: 1;
+            transition: transform 0.2s ease;
         }
 
         .faq-item[open] summary {
@@ -270,7 +322,8 @@
         }
 
         .faq-item[open] summary::after {
-            content: "–";
+            content: "✦";
+            color: var(--xmas-gold);
         }
 
         .faq-answer {
@@ -341,7 +394,7 @@
         <div class="hero-content">
             <img src="logo.png" alt="SledgeMTA Logó" class="hero-logo">
             <h1>Üdvözlünk a <span class="mint">SledgeMTA</span> oldalán!</h1>
-            <p class="subtitle">SLEDGE-GAME ROLEPLAY • KARÁCSONYI NYITÁS: DEC. 25–26.</p>
+            <p class="subtitle">🎄 SLEDGE-GAME ROLEPLAY • KARÁCSONYI NYITÁS: DEC. 25–26. ❄</p>
         </div>
     </header>
 
@@ -391,6 +444,10 @@
 
     <!-- Mit várhatsz a karácsonyi nyitáson -->
     <section class="highlights-section" id="nyitas">
+        <div class="highlights-header">
+            <span class="xmas-pill"><i class="fa-solid fa-gifts"></i> Ünnepi Kiemelések • Dec. 25–26.</span>
+        </div>
+
         <div class="highlights-grid">
             <article class="highlight-card">
                 <div class="highlight-icon"><i class="fa-regular fa-snowflake"></i></div>
@@ -476,7 +533,7 @@
 
     <!-- Gyakori kérdések -->
     <section class="faq-section" id="gyik">
-        <h2 class="section-title">Gyakori kérdések</h2>
+        <h2 class="section-title">❄ Gyakori kérdések</h2>
         <div class="faq-list">
             <details class="faq-item">
                 <summary>Mikor pontosan a SledgeMTA nyitása?</summary>
@@ -585,13 +642,13 @@
                 height = canvas.height = window.innerHeight;
             });
 
-            const flakes = Array.from({ length: 42 }, () => ({
+            const flakes = Array.from({ length: 48 }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                r: Math.random() * 2.1 + 0.8,
+                r: Math.random() * 2.2 + 0.8,
                 speedY: Math.random() * 0.75 + 0.35,
                 speedX: Math.random() * 0.4 - 0.2,
-                opacity: Math.random() * 0.48 + 0.22
+                opacity: Math.random() * 0.5 + 0.22
             }));
 
             function draw() {
