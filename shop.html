@@ -63,6 +63,50 @@
             flex: 1;
         }
 
+        .shop-tabs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .shop-tab-btn {
+            padding: 10px 18px;
+            border-radius: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-family: 'Inter', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s ease;
+        }
+
+        .shop-tab-btn:hover {
+            border-color: rgba(118, 255, 220, 0.4);
+            color: #ffffff;
+        }
+
+        .shop-tab-btn.active {
+            background: rgba(118, 255, 220, 0.14);
+            border-color: var(--mint);
+            color: var(--mint);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
         .xmas-sale-banner {
             margin-bottom: 26px;
             padding: 14px 20px;
@@ -153,13 +197,18 @@
         .vip-gold { --tier-color: #fbbf24; --tier-bg: rgba(251, 191, 36, 0.14); }
         .vip-diamond { --tier-color: #38bdf8; --tier-bg: rgba(56, 189, 248, 0.14); }
         .vip-emerald { --tier-color: #34d399; --tier-bg: rgba(52, 211, 153, 0.15); }
+        .pack-starter { --tier-color: #76ffdc; --tier-bg: rgba(118, 255, 220, 0.13); }
+        .pack-winter { --tier-color: #f87171; --tier-bg: rgba(217, 43, 58, 0.16); }
+        .pack-pro { --tier-color: #fbbf24; --tier-bg: rgba(251, 191, 36, 0.14); }
+        .pack-ultimate { --tier-color: #38bdf8; --tier-bg: rgba(56, 189, 248, 0.14); }
 
         .vip-card:hover {
             border-color: var(--tier-color);
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
         }
 
-        .vip-emerald {
+        .vip-emerald,
+        .pack-pro {
             border-color: rgba(52, 211, 153, 0.35);
         }
 
@@ -168,9 +217,15 @@
             color: #091510;
         }
 
-        .vip-diamond .vip-badge {
+        .vip-diamond .vip-badge,
+        .pack-pro .vip-badge {
             background: #38bdf8;
             color: #081824;
+        }
+
+        .pack-winter .vip-badge {
+            background: #d92b3a;
+            color: #ffffff;
         }
 
         .vip-icon-wrap {
@@ -462,136 +517,264 @@
 
     <header class="shop-hero">
         <h1><span class="mint">SledgeMTA</span> Prémium Shop</h1>
-        <p>Támogasd a szerver fejlesztését, és szerezz exkluzív VIP előnyöket, Prémium Pontot és egyedi extrákat a játékban.</p>
+        <p>Támogasd a szerver fejlesztését, és szerezz exkluzív VIP előnyöket, Prémium Pontot és változatos csomagokat a játékban.</p>
         <a href="index.html" class="shop-back-btn"><i class="fa-solid fa-arrow-left"></i> Vissza a főoldalra</a>
     </header>
 
     <main class="shop-main">
-        <div class="xmas-sale-banner">
-            <span class="sale-badge">Karácsonyi Leárazás + Extra PP</span>
-            <p>Ünnepi VIP-akció a <strong>december 25–26-i</strong> nyitástól! Akciós árak és megemelt <strong>Prémium Pont</strong> csomagok minden szinten.</p>
+        <div class="shop-tabs" role="tablist">
+            <button type="button" class="shop-tab-btn active" id="tabVipBtn" role="tab" aria-selected="true" onclick="switchShopTab('vip')">
+                <i class="fa-solid fa-crown"></i> VIP Rangok
+            </button>
+            <button type="button" class="shop-tab-btn" id="tabPacksBtn" role="tab" aria-selected="false" onclick="switchShopTab('packs')">
+                <i class="fa-solid fa-box-open"></i> Csomagok
+            </button>
         </div>
 
-        <div class="vip-grid">
-
-            <!-- 1. Ezüst VIP -->
-            <div class="vip-card vip-silver">
-                <span class="xmas-discount-tag">-33%</span>
-                <div>
-                    <div class="vip-icon-wrap">
-                        <i class="fa-solid fa-medal"></i>
-                    </div>
-                    <h2 class="vip-title">Ezüst VIP</h2>
-                    <p class="vip-duration">30 napos időtartam</p>
-                    <div class="vip-price-wrap">
-                        <span class="vip-old-price">1 500 Ft</span>
-                        <div class="vip-price">1 000 Ft <span>/ 30 nap</span></div>
-                    </div>
-
-                    <ul class="vip-features">
-                        <li><i class="fa-solid fa-check"></i> <span><strong>2 500 PP</strong> azonnali jóváírás</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>Ezüst VIP rang a szerveren és Discordon</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>+1 jármű és +1 ingatlan slot</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>+10% fizetés bónusz alapmunkáknál</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>VIP chat használati jogosultság</span></li>
-                    </ul>
-                </div>
-
-                <button type="button" class="btn-buy-vip" onclick="openVipModal('Ezüst VIP (Karácsonyi akció • 2 500 PP)', '1 000 Ft')">
-                    <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                </button>
+        <!-- VIP FÜL -->
+        <section class="tab-panel active" id="panel-vip" role="tabpanel">
+            <div class="xmas-sale-banner">
+                <span class="sale-badge">Karácsonyi Leárazás + Extra PP</span>
+                <p>Ünnepi VIP-akció a <strong>december 25–26-i</strong> nyitástól! Akciós árak és megemelt <strong>Prémium Pont</strong> csomagok minden szinten.</p>
             </div>
 
-            <!-- 2. Arany VIP -->
-            <div class="vip-card vip-gold">
-                <span class="xmas-discount-tag">-17%</span>
-                <div>
-                    <div class="vip-icon-wrap">
-                        <i class="fa-solid fa-crown"></i>
-                    </div>
-                    <h2 class="vip-title">Arany VIP</h2>
-                    <p class="vip-duration">30 napos időtartam</p>
-                    <div class="vip-price-wrap">
-                        <span class="vip-old-price">3 000 Ft</span>
-                        <div class="vip-price">2 500 Ft <span>/ 30 nap</span></div>
+            <div class="vip-grid">
+
+                <!-- 1. Ezüst VIP -->
+                <div class="vip-card vip-silver">
+                    <span class="xmas-discount-tag">-33%</span>
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <h2 class="vip-title">Ezüst VIP</h2>
+                        <p class="vip-duration">30 napos időtartam</p>
+                        <div class="vip-price-wrap">
+                            <span class="vip-old-price">1 500 Ft</span>
+                            <div class="vip-price">1 000 Ft <span>/ 30 nap</span></div>
+                        </div>
+
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>2 500 PP</strong> azonnali jóváírás</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Ezüst jelvény a név és a chat mellett</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>+12% fizetés bónusz alapmunkáknál</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Kedvezményes műhelyi gumicsere</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>VIP támogatói rang Discordon</span></li>
+                        </ul>
                     </div>
 
-                    <ul class="vip-features">
-                        <li><i class="fa-solid fa-check"></i> <span><strong>7 000 PP</strong> azonnali jóváírás</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>Arany VIP rang a szerveren és Discordon</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>+2 jármű és +1 ingatlan slot</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>+20% fizetés bónusz alapmunkáknál</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>Egyedi rendszám igénylés (1 db)</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>Kiemelt várólista csatlakozáskor</span></li>
-                    </ul>
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Ezüst VIP (Karácsonyi akció • 2 500 PP)', '1 000 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
                 </div>
 
-                <button type="button" class="btn-buy-vip" onclick="openVipModal('Arany VIP (Karácsonyi akció • 7 000 PP)', '2 500 Ft')">
-                    <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                </button>
-            </div>
+                <!-- 2. Arany VIP -->
+                <div class="vip-card vip-gold">
+                    <span class="xmas-discount-tag">-17%</span>
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <h2 class="vip-title">Arany VIP</h2>
+                        <p class="vip-duration">30 napos időtartam</p>
+                        <div class="vip-price-wrap">
+                            <span class="vip-old-price">3 000 Ft</span>
+                            <div class="vip-price">2 500 Ft <span>/ 30 nap</span></div>
+                        </div>
 
-            <!-- 3. Gyémánt VIP -->
-            <div class="vip-card vip-diamond">
-                <span class="xmas-discount-tag">-10%</span>
-                <span class="vip-badge">Népszerű</span>
-                <div>
-                    <div class="vip-icon-wrap">
-                        <i class="fa-regular fa-gem"></i>
-                    </div>
-                    <h2 class="vip-title">Gyémánt VIP</h2>
-                    <p class="vip-duration">30 napos időtartam</p>
-                    <div class="vip-price-wrap">
-                        <span class="vip-old-price">5 000 Ft</span>
-                        <div class="vip-price">4 500 Ft <span>/ 30 nap</span></div>
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>7 000 PP</strong> azonnali jóváírás</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>+22% fizetés bónusz alapmunkáknál</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Egyedi telefonszám igénylés</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Különleges chat-kiemelés és névtábla</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Gyorsabb ügyintézés a supportban</span></li>
+                        </ul>
                     </div>
 
-                    <ul class="vip-features">
-                        <li><i class="fa-solid fa-check"></i> <span><strong>15 000 PP</strong> azonnali jóváírás</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>Gyémánt VIP rang a szerveren és Discordon</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>+3 jármű és +2 ingatlan slot</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>+30% fizetés bónusz alapmunkáknál</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>Egyedi rendszám + egyedi duda</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>Ingyenes jármű javító láda (heti 2 db)</span></li>
-                    </ul>
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Arany VIP (Karácsonyi akció • 7 000 PP)', '2 500 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
                 </div>
 
-                <button type="button" class="btn-buy-vip" onclick="openVipModal('Gyémánt VIP (Karácsonyi akció • 15 000 PP)', '4 500 Ft')">
-                    <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                </button>
-            </div>
+                <!-- 3. Gyémánt VIP -->
+                <div class="vip-card vip-diamond">
+                    <span class="xmas-discount-tag">-10%</span>
+                    <span class="vip-badge">Népszerű</span>
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-regular fa-gem"></i>
+                        </div>
+                        <h2 class="vip-title">Gyémánt VIP</h2>
+                        <p class="vip-duration">30 napos időtartam</p>
+                        <div class="vip-price-wrap">
+                            <span class="vip-old-price">5 000 Ft</span>
+                            <div class="vip-price">4 500 Ft <span>/ 30 nap</span></div>
+                        </div>
 
-            <!-- 4. Smaragd VIP -->
-            <div class="vip-card vip-emerald">
-                <span class="xmas-discount-tag">-34%</span>
-                <span class="vip-badge">Legjobb ajánlat</span>
-                <div>
-                    <div class="vip-icon-wrap">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
-                    <h2 class="vip-title">Smaragd VIP</h2>
-                    <p class="vip-duration">30 napos időtartam</p>
-                    <div class="vip-price-wrap">
-                        <span class="vip-old-price">8 000 Ft</span>
-                        <div class="vip-price">5 300 Ft <span>/ 30 nap</span></div>
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>15 000 PP</strong> azonnali jóváírás</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>+32% fizetés bónusz alapmunkáknál</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Heti 1 ünnepi meglepetésdoboz</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Exkluzív ruhadarab / kiegészítő hozzáférés</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Kiemelt belépési sorrend csúcsidőben</span></li>
+                        </ul>
                     </div>
 
-                    <ul class="vip-features">
-                        <li><i class="fa-solid fa-check"></i> <span><strong>25 000 PP</strong> azonnali jóváírás</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>Smaragd VIP rang a szerveren és Discordon</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>+5 jármű és +3 ingatlan slot</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>+40% fizetés bónusz alapmunkáknál</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>Egyedi rendszám, duda és neon csomag</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span>Elsőbbségi támogatás és exkluzív kiegészítők</span></li>
-                    </ul>
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Gyémánt VIP (Karácsonyi akció • 15 000 PP)', '4 500 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
                 </div>
 
-                <button type="button" class="btn-buy-vip" onclick="openVipModal('Smaragd VIP (Karácsonyi akció • 25 000 PP)', '5 300 Ft')">
-                    <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                </button>
+                <!-- 4. Smaragd VIP -->
+                <div class="vip-card vip-emerald">
+                    <span class="xmas-discount-tag">-34%</span>
+                    <span class="vip-badge">Legjobb ajánlat</span>
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h2 class="vip-title">Smaragd VIP</h2>
+                        <p class="vip-duration">30 napos időtartam</p>
+                        <div class="vip-price-wrap">
+                            <span class="vip-old-price">8 000 Ft</span>
+                            <div class="vip-price">5 300 Ft <span>/ 30 nap</span></div>
+                        </div>
+
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>25 000 PP</strong> azonnali jóváírás</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>+40% fizetés bónusz alapmunkáknál</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Heti 2 ünnepi meglepetésdoboz</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Egyedi stíluselemek (név, jelvény, kiegészítő)</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Elsőbbségi támogatás és egyedi Discord rang</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Smaragd VIP (Karácsonyi akció • 25 000 PP)', '5 300 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CSOMAGOK FÜL -->
+        <section class="tab-panel" id="panel-packs" role="tabpanel">
+            <div class="xmas-sale-banner">
+                <span class="sale-badge">Változatos Csomagok</span>
+                <p>Különböző játékstílusokra szabott csomagok a <strong>december 25–26-i</strong> nyitáshoz — induláshoz, télre és haladó RP-hez.</p>
             </div>
 
-        </div>
+            <div class="vip-grid">
+
+                <!-- 1. Kezdő Csomag -->
+                <div class="vip-card pack-starter">
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h2 class="vip-title">Kezdő Csomag</h2>
+                        <p class="vip-duration">Biztos indulás a rajton</p>
+                        <div class="vip-price-wrap">
+                            <span class="vip-old-price">2 300 Ft</span>
+                            <div class="vip-price">1 800 Ft <span>/ csomag</span></div>
+                        </div>
+
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>3 500 PP</strong> azonnali jóváírás</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Alap felszerelés és kezdő túlélőpakk</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>2 db gyors szerelő- és javítókártya</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Kezdő munkatámogatás az első napokra</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Kezdő Csomag (3 500 PP)', '1 800 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
+                </div>
+
+                <!-- 2. Téli Csomag -->
+                <div class="vip-card pack-winter">
+                    <span class="vip-badge">Ünnepi</span>
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-regular fa-snowflake"></i>
+                        </div>
+                        <h2 class="vip-title">Téli Csomag</h2>
+                        <p class="vip-duration">Havas utakra és ünnepre</p>
+                        <div class="vip-price-wrap">
+                            <span class="vip-old-price">4 400 Ft</span>
+                            <div class="vip-price">3 500 Ft <span>/ csomag</span></div>
+                        </div>
+
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>8 000 PP</strong> azonnali jóváírás</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Tapadásnövelő téli gumiszett a csúszós utakra</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Limitált téli ruha / ünnepi kiegészítő</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>1 db karácsonyi ajándékdoboz</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Téli Csomag (8 000 PP)', '3 500 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
+                </div>
+
+                <!-- 3. Városi / Éjszakai Csomag -->
+                <div class="vip-card pack-pro">
+                    <span class="vip-badge">Népszerű</span>
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-solid fa-moon"></i>
+                        </div>
+                        <h2 class="vip-title">Éjszakai Csomag</h2>
+                        <p class="vip-duration">Stílus és városi RP</p>
+                        <div class="vip-price-wrap">
+                            <span class="vip-old-price">7 500 Ft</span>
+                            <div class="vip-price">6 200 Ft <span>/ csomag</span></div>
+                        </div>
+
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>18 000 PP</strong> azonnali jóváírás</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span><strong>14 napos Arany VIP</strong> státusz</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Egyedi hangjelzés és optikai hangulat-extra</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Prémium járműápoló és karbantartó szett</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Éjszakai Csomag (18 000 PP + 14 nap Arany VIP)', '6 200 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
+                </div>
+
+                <!-- 4. Ultimate Csomag -->
+                <div class="vip-card pack-ultimate">
+                    <span class="vip-badge">Max tartalom</span>
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <h2 class="vip-title">Ultimate Csomag</h2>
+                        <p class="vip-duration">Teljes ünnepi pakk</p>
+                        <div class="vip-price-wrap">
+                            <span class="vip-old-price">11 500 Ft</span>
+                            <div class="vip-price">9 500 Ft <span>/ csomag</span></div>
+                        </div>
+
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>32 000 PP</strong> azonnali jóváírás</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span><strong>30 napos Gyémánt VIP</strong> státusz</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>3 db ünnepi meglepetésdoboz</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Egyedi azonosító és válogatott kiegészítők</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Ultimate Csomag (32 000 PP + 30 nap Gyémánt VIP)', '9 500 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
+                </div>
+
+            </div>
+        </section>
 
         <div class="shop-info-box">
             <div>
@@ -603,7 +786,7 @@
     <div class="modal-overlay" id="vipModal" onclick="closeModalOnBg(event)">
         <div class="modal-card">
             <div class="modal-header">
-                <h3>VIP Csomag igénylése</h3>
+                <h3>Igénylés leadása</h3>
                 <button type="button" class="modal-close" onclick="closeVipModal()" aria-label="Bezárás">×</button>
             </div>
 
@@ -655,6 +838,16 @@
         let currentPack = '';
         let currentPrice = '';
 
+        function switchShopTab(tabName) {
+            const isVip = tabName === 'vip';
+            document.getElementById('tabVipBtn').classList.toggle('active', isVip);
+            document.getElementById('tabPacksBtn').classList.toggle('active', !isVip);
+            document.getElementById('tabVipBtn').setAttribute('aria-selected', String(isVip));
+            document.getElementById('tabPacksBtn').setAttribute('aria-selected', String(!isVip));
+            document.getElementById('panel-vip').classList.toggle('active', isVip);
+            document.getElementById('panel-packs').classList.toggle('active', !isVip);
+        }
+
         function openVipModal(packName, packPrice) {
             currentPack = packName;
             currentPrice = packPrice;
@@ -688,8 +881,8 @@
             const payload = {
                 username: 'SledgeMTA Shop',
                 content:
-                    `**Új VIP csomag igénylés**\n` +
-                    `Csomag: **${currentPack}** (${currentPrice})\n` +
+                    `**Új Shop igénylés**\n` +
+                    `Tétel: **${currentPack}** (${currentPrice})\n` +
                     `Karakter / Account ID: \`${acc}\`\n` +
                     `Discord: \`${dc}\`\n` +
                     `Fizetési mód: **${method}**`
