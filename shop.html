@@ -151,6 +151,13 @@
             align-items: stretch;
         }
 
+        .pp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            align-items: stretch;
+        }
+
         .vip-card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
@@ -201,6 +208,10 @@
         .pack-winter { --tier-color: #f87171; --tier-bg: rgba(217, 43, 58, 0.16); }
         .pack-pro { --tier-color: #fbbf24; --tier-bg: rgba(251, 191, 36, 0.14); }
         .pack-ultimate { --tier-color: #38bdf8; --tier-bg: rgba(56, 189, 248, 0.14); }
+        .pp-tier-1 { --tier-color: #76ffdc; --tier-bg: rgba(118, 255, 220, 0.12); }
+        .pp-tier-2 { --tier-color: #38bdf8; --tier-bg: rgba(56, 189, 248, 0.14); }
+        .pp-tier-3 { --tier-color: #fbbf24; --tier-bg: rgba(251, 191, 36, 0.14); }
+        .pp-tier-4 { --tier-color: #34d399; --tier-bg: rgba(52, 211, 153, 0.15); }
 
         .vip-card:hover {
             border-color: var(--tier-color);
@@ -208,17 +219,20 @@
         }
 
         .vip-emerald,
-        .pack-pro {
+        .pack-pro,
+        .pp-tier-4 {
             border-color: rgba(52, 211, 153, 0.35);
         }
 
-        .vip-emerald .vip-badge {
+        .vip-emerald .vip-badge,
+        .pp-tier-4 .vip-badge {
             background: #10b981;
             color: #091510;
         }
 
         .vip-diamond .vip-badge,
-        .pack-pro .vip-badge {
+        .pack-pro .vip-badge,
+        .pp-tier-3 .vip-badge {
             background: #38bdf8;
             color: #081824;
         }
@@ -484,13 +498,15 @@
         }
 
         @media (max-width: 1050px) {
-            .vip-grid {
+            .vip-grid,
+            .pp-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 600px) {
-            .vip-grid {
+            .vip-grid,
+            .pp-grid {
                 grid-template-columns: 1fr;
             }
             .shop-hero h1 {
@@ -528,6 +544,9 @@
             </button>
             <button type="button" class="shop-tab-btn" id="tabPacksBtn" role="tab" aria-selected="false" onclick="switchShopTab('packs')">
                 <i class="fa-solid fa-box-open"></i> Csomagok
+            </button>
+            <button type="button" class="shop-tab-btn" id="tabPpBtn" role="tab" aria-selected="false" onclick="switchShopTab('pp')">
+                <i class="fa-solid fa-coins"></i> Prémium Pont
             </button>
         </div>
 
@@ -719,7 +738,7 @@
                     </button>
                 </div>
 
-                <!-- 3. Városi / Éjszakai Csomag -->
+                <!-- 3. Éjszakai Csomag -->
                 <div class="vip-card pack-pro">
                     <span class="vip-badge">Népszerű</span>
                     <div>
@@ -769,6 +788,164 @@
                     </div>
 
                     <button type="button" class="btn-buy-vip" onclick="openVipModal('Ultimate Csomag (32 000 PP + 30 nap Gyémánt VIP)', '9 500 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PRÉMIUM PONT FÜL -->
+        <section class="tab-panel" id="panel-pp" role="tabpanel">
+            <div class="xmas-sale-banner">
+                <span class="sale-badge">Prémium Pont (PP)</span>
+                <p>Töltsd fel accountodat <strong>Prémium Ponttal</strong> a <strong>december 25–26-i</strong> nyitástól — minél nagyobb csomagot választasz, annál jobb a pont/forint arány.</p>
+            </div>
+
+            <div class="pp-grid">
+
+                <!-- 1. 2 000 PP -->
+                <div class="vip-card pp-tier-1">
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                        <h2 class="vip-title">2 000 PP</h2>
+                        <p class="vip-duration">Kisebb PP-csomag</p>
+                        <div class="vip-price-wrap">
+                            <div class="vip-price">1 800 Ft</div>
+                        </div>
+
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>2 000 Prémium Pont</strong> azonnali igénylése</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Ideális kisebb prémium tételekre és extrákra</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Gyors jóváírás a megadott karakterre/ID-re</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('2 000 Prémium Pont', '1 800 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
+                </div>
+
+                <!-- 2. 5 000 PP -->
+                <div class="vip-card pp-tier-2">
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                        <h2 class="vip-title">5 000 PP</h2>
+                        <p class="vip-duration">Alap PP-csomag</p>
+                        <div class="vip-price-wrap">
+                            <div class="vip-price">2 500 Ft</div>
+                        </div>
+
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>5 000 Prémium Pont</strong> azonnali igénylése</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Jó arány a mindennapi PP-s költésekhez</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Kiegészítők és kényelmi funkciók mellé</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('5 000 Prémium Pont', '2 500 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
+                </div>
+
+                <!-- 3. 10 000 PP -->
+                <div class="vip-card pp-tier-3">
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                        <h2 class="vip-title">10 000 PP</h2>
+                        <p class="vip-duration">Haladó PP-csomag</p>
+                        <div class="vip-price-wrap">
+                            <div class="vip-price">4 500 Ft</div>
+                        </div>
+
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>10 000 Prémium Pont</strong> azonnali igénylése</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Magasabb keret egyedi extrákra és felszerelésre</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Gyors ügyintézés a jóváíráskor</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('10 000 Prémium Pont', '4 500 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
+                </div>
+
+                <!-- 4. 25 000 PP -->
+                <div class="vip-card pp-tier-3">
+                    <span class="vip-badge">Népszerű</span>
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                        <h2 class="vip-title">25 000 PP</h2>
+                        <p class="vip-duration">Nagyobb PP-csomag</p>
+                        <div class="vip-price-wrap">
+                            <div class="vip-price">8 500 Ft</div>
+                        </div>
+
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>25 000 Prémium Pont</strong> azonnali igénylése</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Erős tartalék több prémium tételhez is</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Kedvező pont/forint arány</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('25 000 Prémium Pont', '8 500 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
+                </div>
+
+                <!-- 5. 33 000 PP -->
+                <div class="vip-card pp-tier-4">
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-solid fa-vault"></i>
+                        </div>
+                        <h2 class="vip-title">33 000 PP</h2>
+                        <p class="vip-duration">Prémium PP-csomag</p>
+                        <div class="vip-price-wrap">
+                            <div class="vip-price">10 000 Ft</div>
+                        </div>
+
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>33 000 Prémium Pont</strong> azonnali igénylése</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Bőséges PP-keret a szezonra</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Elsőbbségi ügyintézés a jóváíráskor</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('33 000 Prémium Pont', '10 000 Ft')">
+                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
+                    </button>
+                </div>
+
+                <!-- 6. 45 000 PP -->
+                <div class="vip-card pp-tier-4">
+                    <span class="vip-badge">Max csomag</span>
+                    <div>
+                        <div class="vip-icon-wrap">
+                            <i class="fa-solid fa-vault"></i>
+                        </div>
+                        <h2 class="vip-title">45 000 PP</h2>
+                        <p class="vip-duration">Legnagyobb PP-csomag</p>
+                        <div class="vip-price-wrap">
+                            <div class="vip-price">12 000 Ft</div>
+                        </div>
+
+                        <ul class="vip-features">
+                            <li><i class="fa-solid fa-check"></i> <span><strong>45 000 Prémium Pont</strong> azonnali igénylése</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Legjobb pont/forint arány a PP-csomagok között</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Maximális keret a nyitási szezonra</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" class="btn-buy-vip" onclick="openVipModal('45 000 Prémium Pont', '12 000 Ft')">
                         <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
                     </button>
                 </div>
@@ -839,13 +1016,20 @@
         let currentPrice = '';
 
         function switchShopTab(tabName) {
-            const isVip = tabName === 'vip';
-            document.getElementById('tabVipBtn').classList.toggle('active', isVip);
-            document.getElementById('tabPacksBtn').classList.toggle('active', !isVip);
-            document.getElementById('tabVipBtn').setAttribute('aria-selected', String(isVip));
-            document.getElementById('tabPacksBtn').setAttribute('aria-selected', String(!isVip));
-            document.getElementById('panel-vip').classList.toggle('active', isVip);
-            document.getElementById('panel-packs').classList.toggle('active', !isVip);
+            const tabs = ['vip', 'packs', 'pp'];
+            for (const name of tabs) {
+                const isActive = name === tabName;
+                const btnId = name === 'vip' ? 'tabVipBtn' : name === 'packs' ? 'tabPacksBtn' : 'tabPpBtn';
+                const btn = document.getElementById(btnId);
+                const panel = document.getElementById('panel-' + name);
+                if (btn) {
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-selected', String(isActive));
+                }
+                if (panel) {
+                    panel.classList.toggle('active', isActive);
+                }
+            }
         }
 
         function openVipModal(packName, packPrice) {
