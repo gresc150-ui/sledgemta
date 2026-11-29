@@ -11,59 +11,28 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --surface-1: #101419;
-            --surface-2: #151a21;
-            --line-soft: rgba(241, 248, 255, 0.12);
-            --line-accent: rgba(118, 255, 220, 0.35);
-            --crimson: #d92b3a;
-            --crimson-dark: #961924;
+            --xmas-red: #e03142;
+            --xmas-red-deep: #8f1622;
+            --xmas-mint: #76ffdc;
+            --xmas-mint-soft: rgba(118, 255, 220, 0.12);
+            --xmas-dark-1: #0c1015;
+            --xmas-dark-2: #131922;
+            --xmas-border: rgba(118, 255, 220, 0.16);
         }
 
-        .xmas-countdown-bar {
-            margin: 0 auto 26px;
-            max-width: 1140px;
-            padding: 13px 20px;
-            border-radius: 6px;
-            background: linear-gradient(90deg, rgba(16, 20, 25, 0.96), rgba(21, 32, 31, 0.96));
-            border: 1px solid var(--line-soft);
-            border-left: 3px solid #76ffdc;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            font-size: 13.5px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-        }
-
-        .xmas-countdown-bar .badge {
-            background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
-            color: #ffffff;
-            font-size: 10.5px;
-            font-weight: 800;
-            padding: 4px 9px;
-            border-radius: 4px;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-        }
-
-        .xmas-countdown-bar .msg {
-            color: #cbd5e1;
-        }
-
-        .xmas-countdown-bar strong {
-            color: #76ffdc;
-            font-variant-numeric: tabular-nums;
-            font-size: 15px;
-            letter-spacing: 0.3px;
+        /* Felső sáv és hó-kapcsoló */
+        .navbar {
+            background: rgba(10, 14, 19, 0.88) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(118, 255, 220, 0.14) !important;
         }
 
         .snow-toggle-btn {
-            background: rgba(118, 255, 220, 0.08);
-            border: 1px solid rgba(118, 255, 220, 0.25);
-            color: #f1f5f9;
-            padding: 6px 11px;
-            border-radius: 5px;
+            background: linear-gradient(135deg, rgba(224, 49, 66, 0.18), rgba(118, 255, 220, 0.1));
+            border: 1px solid rgba(118, 255, 220, 0.32);
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 999px;
             font-family: 'Inter', sans-serif;
             font-size: 12px;
             font-weight: 700;
@@ -71,26 +40,104 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
         }
 
         .snow-toggle-btn:hover {
-            border-color: #76ffdc;
-            color: #76ffdc;
-            background: rgba(118, 255, 220, 0.14);
+            transform: translateY(-1px);
+            border-color: var(--xmas-mint);
+            color: var(--xmas-mint);
         }
 
         .snow-toggle-btn.is-off {
-            border-color: rgba(217, 43, 58, 0.5);
-            color: #ff949d;
-            background: rgba(217, 43, 58, 0.14);
+            border-color: rgba(224, 49, 66, 0.65);
+            color: #ff9aa3;
+            background: rgba(224, 49, 66, 0.18);
+        }
+
+        /* Hero finomítás */
+        .hero {
+            border-bottom: 1px solid var(--xmas-border);
+        }
+
+        .hero-content h1 {
+            letter-spacing: -0.02em;
+        }
+
+        .hero-content .subtitle {
+            background: rgba(12, 16, 21, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 11.5px !important;
+            letter-spacing: 0.08em;
+        }
+
+        /* Visszaszámláló sáv */
+        .xmas-countdown-bar {
+            margin: 0 auto 28px;
+            max-width: 1140px;
+            padding: 15px 22px;
+            border-radius: 12px;
+            background:
+                radial-gradient(circle at top right, rgba(224, 49, 66, 0.16), transparent 45%),
+                linear-gradient(120deg, rgba(14, 19, 26, 0.96), rgba(18, 28, 30, 0.96));
+            border: 1px solid rgba(118, 255, 220, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: 13.5px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+        }
+
+        .xmas-countdown-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .xmas-countdown-bar .badge {
+            background: linear-gradient(135deg, var(--xmas-red), var(--xmas-red-deep));
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .xmas-countdown-bar .msg {
+            color: #d4dce6;
+            font-weight: 500;
+        }
+
+        .xmas-countdown-bar strong {
+            color: var(--xmas-mint);
+            background: rgba(118, 255, 220, 0.09);
+            border: 1px solid rgba(118, 255, 220, 0.25);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-variant-numeric: tabular-nums;
+            font-size: 15px;
+        }
+
+        /* Szerver kártya finomítás */
+        .server-card {
+            background: linear-gradient(180deg, rgba(19, 25, 34, 0.96), rgba(12, 16, 21, 0.98)) !important;
+            border: 1px solid rgba(118, 255, 220, 0.22) !important;
+            border-radius: 12px !important;
         }
 
         /* Karácsonyi nyitás kiemelő kártyák */
         .highlights-section {
-            background-color: var(--surface-2);
-            padding: 18px 20px 58px;
-            border-top: 1px solid var(--line-soft);
+            background: linear-gradient(180deg, #10151c 0%, #151c26 100%);
+            padding: 24px 20px 62px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
         }
 
         .highlights-grid {
@@ -103,68 +150,72 @@
 
         .highlight-card {
             position: relative;
-            background-color: var(--surface-1);
-            border: 1px solid var(--line-soft);
-            border-top: 2px solid var(--line-accent);
-            border-radius: 6px;
-            padding: 22px 20px;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            background: rgba(12, 16, 21, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-left: 3px solid var(--xmas-mint);
+            border-radius: 10px;
+            padding: 22px 20px 22px 22px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
         .highlight-card:first-child {
-            border-top-color: rgba(217, 43, 58, 0.75);
+            border-left-color: var(--xmas-red);
+        }
+
+        .highlight-card:last-child {
+            border-left-color: #38bdf8;
         }
 
         .highlight-card:hover {
-            transform: translateY(-3px);
+            transform: translateY(-4px);
             border-color: rgba(118, 255, 220, 0.45);
         }
 
         .highlight-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 6px;
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 13px;
-            font-size: 15px;
-            background: rgba(217, 43, 58, 0.14);
-            color: #ff858f;
-            border: 1px solid rgba(217, 43, 58, 0.32);
+            margin-bottom: 14px;
+            font-size: 16px;
+            background: rgba(224, 49, 66, 0.16);
+            color: #ff8c96;
+            border: 1px solid rgba(224, 49, 66, 0.35);
         }
 
         .highlight-card:nth-child(2) .highlight-icon {
-            background: rgba(118, 255, 220, 0.1);
-            color: #76ffdc;
-            border-color: rgba(118, 255, 220, 0.28);
+            background: rgba(118, 255, 220, 0.12);
+            color: var(--xmas-mint);
+            border-color: rgba(118, 255, 220, 0.32);
         }
 
         .highlight-card:nth-child(3) .highlight-icon {
-            background: rgba(148, 163, 184, 0.12);
-            color: #e2e8f0;
-            border-color: rgba(148, 163, 184, 0.25);
+            background: rgba(56, 189, 248, 0.14);
+            color: #7dd3fc;
+            border-color: rgba(56, 189, 248, 0.32);
         }
 
         .highlight-card h3 {
-            font-size: 15.5px;
+            font-size: 16px;
             font-weight: 700;
             color: #ffffff;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
         }
 
         .highlight-card p {
             font-size: 13px;
-            line-height: 1.55;
-            color: #b6c0cc;
+            line-height: 1.6;
+            color: #b7c2cf;
         }
 
         /* GYIK szekció */
         .faq-section {
-            background-color: var(--surface-1);
-            padding: 52px 20px 62px;
-            border-top: 1px solid var(--line-soft);
+            background-color: #0c1015;
+            padding: 56px 20px 66px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
         }
 
         .faq-list {
@@ -172,30 +223,29 @@
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
         .faq-item {
-            background-color: var(--surface-2);
-            border: 1px solid var(--line-soft);
-            border-left: 3px solid var(--crimson);
-            border-radius: 6px;
+            background: #131922;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
             overflow: hidden;
             transition: border-color 0.2s ease;
         }
 
         .faq-item[open] {
-            border-left-color: #76ffdc;
-            border-color: rgba(118, 255, 220, 0.25);
+            border-color: rgba(118, 255, 220, 0.38);
+            background: #151d27;
         }
 
         .faq-item summary {
             list-style: none;
             cursor: pointer;
-            padding: 15px 18px;
+            padding: 16px 20px;
             font-size: 14px;
             font-weight: 600;
-            color: #f1f5f9;
+            color: #f8fafc;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -208,15 +258,15 @@
 
         .faq-item summary::after {
             content: "+";
-            color: #76ffdc;
+            color: var(--xmas-mint);
             font-size: 18px;
             font-weight: 700;
             line-height: 1;
         }
 
         .faq-item[open] summary {
-            color: #76ffdc;
-            border-bottom: 1px solid var(--line-soft);
+            color: var(--xmas-mint);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
         }
 
         .faq-item[open] summary::after {
@@ -224,21 +274,28 @@
         }
 
         .faq-answer {
-            padding: 13px 18px 16px;
+            padding: 14px 20px 18px;
             font-size: 13.5px;
-            line-height: 1.6;
-            color: #c4ccd6;
+            line-height: 1.65;
+            color: #c6d0dc;
         }
 
         @media (max-width: 900px) {
             .highlights-grid {
                 grid-template-columns: 1fr;
             }
+            .xmas-countdown-bar {
+                justify-content: center;
+                text-align: center;
+            }
+            .xmas-countdown-left {
+                justify-content: center;
+            }
         }
 
         @media (max-width: 850px) {
             .snow-toggle-btn {
-                padding: 5px 9px;
+                padding: 5px 10px;
                 font-size: 11.5px;
             }
         }
@@ -284,15 +341,17 @@
         <div class="hero-content">
             <img src="logo.png" alt="SledgeMTA Logó" class="hero-logo">
             <h1>Üdvözlünk a <span class="mint">SledgeMTA</span> oldalán!</h1>
-            <p class="subtitle">SLEDGE-GAME ROLEPLAY • ÚJ GENERÁCIÓS JÁTÉKÉLMÉNY</p>
+            <p class="subtitle">SLEDGE-GAME ROLEPLAY • KARÁCSONYI NYITÁS: DEC. 25–26.</p>
         </div>
     </header>
 
     <!-- Fő kártya -->
     <main class="main-wrapper">
         <div class="xmas-countdown-bar" id="xmasCountdown">
-            <span class="badge">Karácsonyi Nyitás • Dec. 25–26.</span>
-            <span class="msg">A SledgeMTA startjáig hátralévő idő:</span>
+            <div class="xmas-countdown-left">
+                <span class="badge">Ünnepi Start • Dec. 25–26.</span>
+                <span class="msg">Hátralévő idő a SledgeMTA nyitásáig:</span>
+            </div>
             <strong id="countdownTimer">--:--:--:--</strong>
         </div>
 
