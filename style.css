@@ -1,19 +1,19 @@
 :root {
-    --bg-main: #181c22;
-    --bg-card: #14181e;
-    --bg-card-hover: #191e26;
-    --bg-nav: rgba(14, 18, 24, 0.92);
+    --bg-main: #0d1117;
+    --bg-card: #12171f;
+    --bg-card-hover: #171d27;
+    --bg-nav: rgba(10, 14, 20, 0.92);
     --mint: #76ffdc;
-    --mint-dim: rgba(118, 255, 220, 0.15);
-    --mint-glow: rgba(118, 255, 220, 0.35);
-    --xmas-red: #d92b3a;
-    --xmas-red-dark: #9e1b27;
-    --xmas-pine: #1b4d38;
+    --mint-dim: rgba(118, 255, 220, 0.14);
+    --mint-glow: rgba(118, 255, 220, 0.32);
+    --xmas-red: #e03142;
+    --xmas-red-dark: #961924;
+    --xmas-pine: #163e2e;
     --xmas-snow: #f1f8ff;
-    --xmas-ice-border: rgba(241, 248, 255, 0.18);
-    --text-primary: #f1f5f9;
+    --xmas-ice-border: rgba(241, 248, 255, 0.14);
+    --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
-    --border-subtle: rgba(241, 248, 255, 0.09);
+    --border-subtle: rgba(241, 248, 255, 0.08);
 }
 
 *,
@@ -28,9 +28,9 @@ body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg-main);
     background-image:
-        radial-gradient(circle at 15% 12%, rgba(118, 255, 220, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(217, 43, 58, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(27, 77, 56, 0.14) 0%, transparent 55%);
+        radial-gradient(circle at 12% 10%, rgba(118, 255, 220, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(224, 49, 66, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(22, 62, 46, 0.16) 0%, transparent 55%);
     color: var(--text-primary);
     min-height: 100vh;
     display: flex;
@@ -49,9 +49,9 @@ body {
     width: 100%;
     height: 64px;
     background: var(--bg-nav);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--xmas-ice-border);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
     z-index: 1000;
 }
 
@@ -67,16 +67,16 @@ body {
 
 .brand {
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--text-primary);
     text-decoration: none;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.4px;
 }
 
 .nav-menu {
     display: flex;
     list-style: none;
-    gap: 26px;
+    gap: 24px;
     align-items: center;
 }
 
@@ -88,39 +88,45 @@ body {
     display: flex;
     align-items: center;
     gap: 7px;
-    transition: color 0.2s ease;
+    padding: 6px 8px;
+    border-radius: 6px;
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .nav-menu a:hover {
     color: var(--mint);
+    background-color: rgba(118, 255, 220, 0.06);
 }
 
 .nav-menu a.nav-accent {
     color: var(--mint);
+    background-color: rgba(118, 255, 220, 0.08);
+    border: 1px solid rgba(118, 255, 220, 0.2);
 }
 
 .nav-menu a.nav-download {
-    color: #ff6b78;
+    color: #ff7a86;
 }
 
 /* Hero Banner */
 .hero {
     position: relative;
-    height: 410px;
+    height: 400px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     padding-top: 64px;
     overflow: hidden;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .hero-bg {
     position: absolute;
     inset: 0;
     background: url('https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-    filter: brightness(0.38) saturate(0.85) hue-rotate(15deg);
-    transform: scale(1.03);
+    filter: brightness(0.32) saturate(0.8) hue-rotate(15deg);
+    transform: scale(1.04);
 }
 
 .hero-gradient {
@@ -128,8 +134,8 @@ body {
     inset: 0;
     background: linear-gradient(
         180deg,
-        rgba(27, 77, 56, 0.45) 0%,
-        rgba(20, 28, 38, 0.78) 58%,
+        rgba(22, 62, 46, 0.42) 0%,
+        rgba(13, 17, 23, 0.78) 62%,
         var(--bg-main) 100%
     );
 }
@@ -141,10 +147,10 @@ body {
 }
 
 .hero-logo {
-    width: 105px;
+    width: 102px;
     height: auto;
     margin-bottom: 14px;
-    filter: drop-shadow(0 0 18px var(--mint-glow)) drop-shadow(0 6px 14px rgba(217, 43, 58, 0.25));
+    filter: drop-shadow(0 0 18px var(--mint-glow)) drop-shadow(0 6px 14px rgba(224, 49, 66, 0.24));
     animation: floatLogo 4s ease-in-out infinite;
 }
 
@@ -155,25 +161,25 @@ body {
 
 .hero h1 {
     font-size: 32px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
-    margin-bottom: 6px;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
 }
 
 .subtitle {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 2.5px;
-    color: var(--xmas-snow);
-    opacity: 0.82;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    color: #e2e8f0;
+    opacity: 0.9;
 }
 
 /* Fő tartalom és kártyák */
 .main-wrapper {
     max-width: 1120px;
     width: 100%;
-    margin: -25px auto 50px;
+    margin: -26px auto 52px;
     padding: 0 24px;
     position: relative;
     z-index: 5;
@@ -183,36 +189,35 @@ body {
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 28px;
+    gap: 24px;
 }
 
 .cards-grid.single-card-grid {
-    grid-template-columns: minmax(0, 540px);
+    grid-template-columns: minmax(0, 520px);
     justify-content: center;
 }
 
 .server-card {
-    background-color: var(--bg-card);
-    border-radius: 8px;
-    border: 1px solid var(--xmas-ice-border);
-    border-top: 2px solid rgba(241, 248, 255, 0.5);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    background: linear-gradient(180deg, #151b24 0%, #10151c 100%);
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .server-card:hover {
-    transform: translateY(-3px);
-    background-color: var(--bg-card-hover);
-    border-color: rgba(118, 255, 220, 0.45);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 22px rgba(118, 255, 220, 0.14);
+    transform: translateY(-4px);
+    background: linear-gradient(180deg, #18202b 0%, #12171f 100%);
+    border-color: rgba(118, 255, 220, 0.42);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.56), 0 0 22px rgba(118, 255, 220, 0.12);
 }
 
 .card-header {
-    padding: 22px 24px 10px;
+    padding: 22px 24px 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -220,7 +225,7 @@ body {
 }
 
 .card-header h2 {
-    font-size: 16px;
+    font-size: 16.5px;
     font-weight: 700;
     color: var(--text-primary);
 }
@@ -229,9 +234,9 @@ body {
     position: absolute;
     right: 20px;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     padding: 4px 10px;
-    border-radius: 20px;
+    border-radius: 999px;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -240,7 +245,7 @@ body {
 .status-pill.online {
     background: var(--mint-dim);
     color: var(--mint);
-    border: 1px solid rgba(118, 255, 220, 0.25);
+    border: 1px solid rgba(118, 255, 220, 0.28);
 }
 
 .status-pill.online .dot {
@@ -252,34 +257,34 @@ body {
 }
 
 .status-pill.version {
-    background: rgba(217, 43, 58, 0.16);
-    color: #ff8a94;
-    border: 1px solid rgba(217, 43, 58, 0.3);
+    background: rgba(224, 49, 66, 0.16);
+    color: #ff8f99;
+    border: 1px solid rgba(224, 49, 66, 0.34);
 }
 
 .card-emblem {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 18px 0 10px;
+    padding: 16px 0 8px;
 }
 
 .card-logo-img {
-    width: 95px;
+    width: 92px;
     height: auto;
-    filter: drop-shadow(0 0 12px rgba(118, 255, 220, 0.28));
+    filter: drop-shadow(0 0 14px rgba(118, 255, 220, 0.25));
 }
 
 /* Grafikon terület */
 .chart-box {
     position: relative;
     width: 100%;
-    padding-top: 25px;
+    padding-top: 24px;
 }
 
 .player-counter {
     position: absolute;
-    top: 18px;
+    top: 16px;
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
@@ -289,7 +294,7 @@ body {
 
 .player-counter strong {
     display: block;
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 800;
     color: #ffffff;
     line-height: 1.1;
@@ -319,7 +324,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding-bottom: 11px;
-    border-bottom: 1px solid rgba(241, 248, 255, 0.06);
+    border-bottom: 1px solid var(--border-subtle);
     font-size: 13.5px;
 }
 
@@ -347,11 +352,11 @@ body {
 }
 
 .copy-ip-btn {
-    background: rgba(217, 43, 58, 0.14);
-    border: 1px solid rgba(217, 43, 58, 0.45);
-    color: #ff9ba3;
+    background: rgba(224, 49, 66, 0.14);
+    border: 1px solid rgba(224, 49, 66, 0.45);
+    color: #ffa1a9;
     padding: 5px 10px;
-    border-radius: 4px;
+    border-radius: 5px;
     font-family: 'Inter', monospace;
     font-size: 12.5px;
     font-weight: 600;
@@ -363,7 +368,7 @@ body {
 }
 
 .copy-ip-btn:hover {
-    background: rgba(217, 43, 58, 0.26);
+    background: rgba(224, 49, 66, 0.24);
     border-color: var(--mint);
     color: var(--mint);
 }
@@ -381,20 +386,20 @@ body {
     width: 100%;
     padding: 12px;
     background: linear-gradient(135deg, var(--xmas-red), var(--xmas-red-dark));
-    border: 1px solid rgba(241, 248, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     color: #ffffff;
     font-weight: 700;
     font-size: 14px;
-    border-radius: 5px;
+    border-radius: 6px;
     text-decoration: none;
-    box-shadow: 0 4px 16px rgba(217, 43, 58, 0.32);
+    box-shadow: 0 6px 18px rgba(224, 49, 66, 0.3);
     transition: 0.2s;
 }
 
 .btn-connect:hover {
-    background: linear-gradient(135deg, #e63646, var(--xmas-red));
+    background: linear-gradient(135deg, #ec3b4c, var(--xmas-red));
     border-color: var(--mint);
-    box-shadow: 0 0 22px rgba(118, 255, 220, 0.25);
+    box-shadow: 0 0 22px rgba(118, 255, 220, 0.22);
 }
 
 .copy-toast {
@@ -410,8 +415,8 @@ body {
 .card-actions {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    background: #101419;
-    border-top: 1px solid var(--xmas-ice-border);
+    background: #0b0f14;
+    border-top: 1px solid var(--border-subtle);
     padding: 14px 10px;
 }
 
@@ -433,7 +438,7 @@ body {
     text-decoration: none;
     color: var(--text-secondary);
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
     transition: color 0.2s, transform 0.2s;
 }
 
@@ -458,8 +463,8 @@ body {
     padding: 20px;
     font-size: 12.5px;
     color: var(--text-secondary);
-    border-top: 1px solid var(--xmas-ice-border);
-    background: #13171d;
+    border-top: 1px solid var(--border-subtle);
+    background: #0b0f14;
 }
 
 /* Mobil nézet */
@@ -477,21 +482,22 @@ body {
 }
 
 .status-pill.offline {
-    color: #ff6b78;
-    background: rgba(217, 43, 58, 0.16);
-    border: 1px solid rgba(217, 43, 58, 0.3);
+    color: #ff7a86;
+    background: rgba(224, 49, 66, 0.16);
+    border: 1px solid rgba(224, 49, 66, 0.34);
 }
 
 .status-pill.offline .dot {
-    background: #ff6b78;
+    background: #ff7a86;
 }
 
 /* Szekció alapok */
 .client-section,
 .news-section {
-    background-color: #161a20;
+    background-color: #10151c;
     color: #e4e6eb;
     padding: 60px 20px;
+    border-top: 1px solid var(--border-subtle);
 }
 
 .client-section .container,
@@ -507,8 +513,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 40px;
-    margin-bottom: 45px;
+    gap: 36px;
+    margin-bottom: 42px;
     flex-wrap: wrap;
 }
 
@@ -523,12 +529,11 @@ body {
 .monitor-frame {
     width: 100%;
     max-width: 420px;
-    height: 250px;
-    background: #0d1014;
-    border: 10px solid #090b0e;
-    border-top-color: rgba(241, 248, 255, 0.35);
+    height: 248px;
+    background: #0a0d12;
+    border: 9px solid #07090d;
     border-radius: 10px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 70px rgba(118, 255, 220, 0.14);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65), 0 0 60px rgba(118, 255, 220, 0.12);
     overflow: hidden;
     position: relative;
 }
@@ -536,7 +541,7 @@ body {
 .monitor-screen {
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at center, #1d2b2a 0%, #101419 100%);
+    background: radial-gradient(circle at center, #182928 0%, #0c1016 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -545,28 +550,28 @@ body {
 }
 
 .monitor-screen .screen-logo {
-    width: 72px;
+    width: 70px;
     height: auto;
     filter: drop-shadow(0 0 12px rgba(118, 255, 220, 0.25));
 }
 
 .monitor-screen span {
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     color: #ffffff;
     letter-spacing: 0.5px;
 }
 
 .monitor-stand {
-    width: 56px;
-    height: 32px;
-    background: linear-gradient(180deg, #0b0d10, #1e232a);
+    width: 54px;
+    height: 30px;
+    background: linear-gradient(180deg, #090b0f, #1a2028);
 }
 
 .monitor-base {
-    width: 150px;
+    width: 148px;
     height: 8px;
-    background: #12161b;
+    background: #12171f;
     border-radius: 4px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
 }
@@ -574,18 +579,17 @@ body {
 /* Kliens letöltő kártya */
 .client-card {
     flex: 1 1 480px;
-    background-color: #12161b;
-    border: 1px solid var(--xmas-ice-border);
-    border-top: 2px solid rgba(241, 248, 255, 0.45);
-    border-radius: 8px;
-    padding: 32px 36px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 30px 34px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
     text-align: center;
 }
 
 .client-card h2 {
     font-size: 1.5rem;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     color: #ffffff;
 }
 
@@ -596,9 +600,9 @@ body {
 }
 
 .client-card .desc {
-    color: #b0b5bc;
-    font-size: 0.95rem;
-    margin-bottom: 20px;
+    color: #b0b7c3;
+    font-size: 0.94rem;
+    margin-bottom: 18px;
 }
 
 .install-steps {
@@ -608,7 +612,7 @@ body {
     text-align: left;
     max-width: 380px;
     line-height: 1.9;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
 }
 
 .good-luck {
@@ -622,49 +626,48 @@ body {
     align-items: center;
     gap: 8px;
     background: linear-gradient(135deg, var(--xmas-red), var(--xmas-red-dark));
-    border: 1px solid rgba(241, 248, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     color: #ffffff;
-    font-weight: 600;
+    font-weight: 700;
     padding: 12px 24px;
     border-radius: 6px;
     text-decoration: none;
-    box-shadow: 0 4px 16px rgba(217, 43, 58, 0.3);
+    box-shadow: 0 6px 18px rgba(224, 49, 66, 0.3);
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
 .btn-download:hover {
-    background: linear-gradient(135deg, #e63646, var(--xmas-red));
+    background: linear-gradient(135deg, #ec3b4c, var(--xmas-red));
     border-color: var(--mint);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 
 /* Rendszerkövetelmények */
 .sys-req-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px;
+    gap: 22px;
 }
 
 .req-card {
-    background-color: #12161b;
-    border: 1px solid var(--xmas-ice-border);
-    border-top: 2px solid rgba(241, 248, 255, 0.4);
-    border-radius: 8px;
-    padding: 28px 32px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 26px 30px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
 }
 
 .req-card h3 {
-    font-size: 1.25rem;
-    margin-bottom: 16px;
+    font-size: 1.2rem;
+    margin-bottom: 14px;
     color: #ffffff;
 }
 
 .req-card ul {
     padding-left: 18px;
-    line-height: 1.8;
+    line-height: 1.82;
     font-size: 0.92rem;
-    color: #cfd4da;
+    color: #cfd6e0;
 }
 
 .req-card li strong {
@@ -673,48 +676,48 @@ body {
 
 /* Hírek szekció */
 .news-section {
-    padding-top: 20px;
-    border-top: 1px solid var(--xmas-ice-border);
+    padding-top: 24px;
 }
 
 .section-title {
     text-align: center;
-    font-size: 1.8rem;
-    margin-bottom: 30px;
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 28px;
     color: #ffffff;
 }
 
 .news-list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    margin-bottom: 24px;
+    gap: 14px;
+    margin-bottom: 22px;
 }
 
 .news-item {
-    background-color: #12161b;
-    border: 1px solid rgba(241, 248, 255, 0.1);
-    padding: 22px 26px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: 20px 24px;
     border-radius: 8px;
-    border-left: 4px solid var(--xmas-red);
+    border-left: 3px solid var(--xmas-red);
 }
 
 .news-date {
     font-size: 0.82rem;
-    color: #8b929a;
+    color: #8b94a2;
     margin-bottom: 6px;
 }
 
 .news-item h3 {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     margin-bottom: 8px;
     color: #ffffff;
 }
 
 .news-item p {
-    font-size: 0.95rem;
-    color: #c4c9d0;
-    line-height: 1.5;
+    font-size: 0.94rem;
+    color: #c4ccd6;
+    line-height: 1.55;
 }
 
 .load-more-wrap {
@@ -726,6 +729,7 @@ body {
     border: none;
     color: var(--mint);
     font-size: 0.95rem;
+    font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -738,37 +742,37 @@ body {
 
 /* Közösségi média sáv */
 .social-banner {
-    background: linear-gradient(135deg, #1b4d38 0%, #151920 50%, #3b131b 100%);
-    padding: 55px 20px;
-    border-top: 1px solid var(--xmas-ice-border);
+    background: linear-gradient(135deg, #133628 0%, #0e131a 52%, #331018 100%);
+    padding: 52px 20px;
+    border-top: 1px solid var(--border-subtle);
 }
 
 .social-grid {
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 32px;
 }
 
 .social-circle {
-    width: 110px;
-    height: 110px;
+    width: 102px;
+    height: 102px;
     border-radius: 50%;
-    background-color: #12161b;
-    border: 1px solid var(--xmas-ice-border);
+    background-color: #10151c;
+    border: 1px solid var(--border-subtle);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.6rem;
+    font-size: 2.4rem;
     text-decoration: none;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48);
     transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .social-circle:hover {
     transform: translateY(-4px);
-    background-color: #191f27;
+    background-color: #18202b;
     border-color: var(--mint);
 }
 
@@ -779,21 +783,21 @@ body {
 
 /* Lábléc */
 .site-footer {
-    background-color: #101419;
-    color: #d0d5dd;
+    background-color: #090c10;
+    color: #cbd5e1;
     text-align: center;
-    padding: 28px 20px;
+    padding: 26px 20px;
     font-size: 0.9rem;
-    border-top: 1px solid var(--xmas-ice-border);
+    border-top: 1px solid var(--border-subtle);
 }
 
 .site-footer .copyright {
-    margin-bottom: 10px;
-    color: #e4e6eb;
+    margin-bottom: 8px;
+    color: #e2e8f0;
 }
 
 .footer-links {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .footer-links a,
@@ -809,7 +813,7 @@ body {
 
 .footer-links span {
     margin: 0 6px;
-    color: #6c737c;
+    color: #64748b;
 }
 
 /* === Karácsonyi Dekoráció (Fényfüzér, Hópárnák, Ünnepi Fények) === */
@@ -820,15 +824,15 @@ body {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -11px;
-    height: 12px;
+    bottom: -10px;
+    height: 11px;
     pointer-events: none;
     background-image:
-        radial-gradient(circle at 12px 6px, #76ffdc 4px, transparent 4.5px),
-        radial-gradient(circle at 44px 7px, #ff3b4e 4px, transparent 4.5px),
-        radial-gradient(circle at 76px 6px, #ffe066 4px, transparent 4.5px),
-        radial-gradient(circle at 108px 7px, #ff3b4e 4px, transparent 4.5px);
-    background-size: 128px 12px;
+        radial-gradient(circle at 12px 5px, #76ffdc 3.5px, transparent 4px),
+        radial-gradient(circle at 44px 6px, #ff3b4e 3.5px, transparent 4px),
+        radial-gradient(circle at 76px 5px, #ffe066 3.5px, transparent 4px),
+        radial-gradient(circle at 108px 6px, #ff3b4e 3.5px, transparent 4px);
+    background-size: 128px 11px;
     background-repeat: repeat-x;
     filter: drop-shadow(0 2px 6px rgba(118, 255, 220, 0.45)) drop-shadow(0 2px 6px rgba(255, 59, 78, 0.45));
     animation: lightsPulse 2.4s ease-in-out infinite alternate;
@@ -841,7 +845,7 @@ body {
     }
     100% {
         opacity: 1;
-        filter: drop-shadow(0 2px 9px rgba(118, 255, 220, 0.75)) drop-shadow(0 2px 9px rgba(255, 59, 78, 0.75));
+        filter: drop-shadow(0 2px 8px rgba(118, 255, 220, 0.7)) drop-shadow(0 2px 8px rgba(255, 59, 78, 0.7));
     }
 }
 
@@ -859,38 +863,37 @@ body {
     content: "";
     position: absolute;
     top: -1px;
-    left: 14px;
-    right: 14px;
-    height: 7px;
+    left: 16px;
+    right: 16px;
+    height: 5px;
     background: linear-gradient(
         90deg,
-        rgba(241, 248, 255, 0.85) 0%,
-        #ffffff 25%,
-        rgba(224, 247, 255, 0.9) 55%,
-        #ffffff 80%,
-        rgba(241, 248, 255, 0.85) 100%
+        rgba(241, 248, 255, 0.8) 0%,
+        #ffffff 30%,
+        rgba(224, 247, 255, 0.88) 65%,
+        #ffffff 100%
     );
-    border-radius: 0 0 10px 10px;
-    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.35);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
     pointer-events: none;
     z-index: 4;
 }
 
-/* Kis piros-mentás ünnepi masni/szalag a kiemelt kártya bal felső sarkában */
+/* Kis piros-mentás ünnepi jelvény a kiemelt kártya bal felső sarkában */
 .server-card:not(.secondary-card)::after {
     content: "❄ ÜNNEPI KIADÁS";
     position: absolute;
     top: 10px;
     left: 12px;
     font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
     color: #fff;
-    background: linear-gradient(135deg, #d92b3a, #9e1b27);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(135deg, #e03142, #961924);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     padding: 3px 8px;
     border-radius: 4px;
-    box-shadow: 0 3px 10px rgba(217, 43, 58, 0.45);
+    box-shadow: 0 3px 10px rgba(224, 49, 66, 0.4);
     pointer-events: none;
     z-index: 5;
 }
@@ -902,15 +905,15 @@ body {
     top: -2px;
     left: 18px;
     right: 18px;
-    height: 8px;
+    height: 6px;
     background: #ffffff;
-    border-radius: 0 0 12px 12px;
-    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.45);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.4);
     pointer-events: none;
     z-index: 6;
 }
 
-/* Hírek kártyáin ünnepi bogyó/csillag jelölő a jobb oldalon */
+/* Hírek kártyáin ünnepi csillag jelölő */
 .news-item {
     position: relative;
 }
@@ -921,30 +924,30 @@ body {
     top: 16px;
     right: 20px;
     color: var(--mint);
-    font-size: 15px;
-    opacity: 0.7;
+    font-size: 14px;
+    opacity: 0.75;
     pointer-events: none;
 }
 
 /* Közösségi körök ünnepi gyűrűfénye */
 .social-circle.discord {
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(118, 255, 220, 0.18);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48), 0 0 0 2px rgba(118, 255, 220, 0.18);
 }
 
 .social-circle.tiktok {
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(217, 43, 58, 0.22);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48), 0 0 0 2px rgba(224, 49, 66, 0.24);
 }
 
 .social-circle.youtube {
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(118, 255, 220, 0.18);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48), 0 0 0 2px rgba(118, 255, 220, 0.18);
 }
 
 .social-circle.twitch {
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(217, 43, 58, 0.22);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48), 0 0 0 2px rgba(224, 49, 66, 0.24);
 }
 
 @media (max-width: 850px) {
     .navbar::after {
-        background-size: 96px 12px;
+        background-size: 96px 11px;
     }
 }
