@@ -73,12 +73,12 @@
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
         }
 
-        /* Karácsonyi girland / visszaszámláló sáv */
+        /* Karácsonyi girland / visszaszámláló sávok */
         .xmas-countdown-bar {
             position: relative;
-            margin: 0 auto 28px;
+            margin: 0 auto 14px;
             max-width: 1140px;
-            padding: 16px 22px;
+            padding: 15px 22px;
             border-radius: 12px;
             background:
                 radial-gradient(circle at 8% 20%, rgba(224, 49, 66, 0.18), transparent 42%),
@@ -106,6 +106,48 @@
             pointer-events: none;
         }
 
+        .advent-countdown-bar {
+            position: relative;
+            margin: 0 auto 28px;
+            max-width: 1140px;
+            padding: 14px 22px;
+            border-radius: 12px;
+            background:
+                radial-gradient(circle at 12% 50%, rgba(255, 209, 102, 0.14), transparent 45%),
+                radial-gradient(circle at 88% 50%, rgba(224, 49, 66, 0.14), transparent 45%),
+                linear-gradient(120deg, rgba(15, 20, 28, 0.96), rgba(24, 21, 28, 0.96));
+            border: 1px solid rgba(255, 209, 102, 0.26);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: 13.5px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+        }
+
+        .advent-badge {
+            background: linear-gradient(135deg, #d99b26, #9c6811);
+            color: #fffdf7;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(217, 155, 38, 0.3);
+        }
+
+        .advent-countdown-bar strong {
+            color: var(--xmas-gold);
+            background: rgba(255, 209, 102, 0.1);
+            border: 1px solid rgba(255, 209, 102, 0.3);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-variant-numeric: tabular-nums;
+            font-size: 14.5px;
+        }
+
         .xmas-countdown-left {
             display: flex;
             align-items: center;
@@ -125,7 +167,8 @@
             box-shadow: 0 4px 12px rgba(224, 49, 66, 0.35);
         }
 
-        .xmas-countdown-bar .msg {
+        .xmas-countdown-bar .msg,
+        .advent-countdown-bar .msg {
             color: #d8e2ec;
             font-weight: 500;
         }
@@ -337,7 +380,8 @@
             .highlights-grid {
                 grid-template-columns: 1fr;
             }
-            .xmas-countdown-bar {
+            .xmas-countdown-bar,
+            .advent-countdown-bar {
                 justify-content: center;
                 text-align: center;
             }
@@ -406,6 +450,14 @@
                 <span class="msg">Hátralévő idő a SledgeMTA nyitásáig:</span>
             </div>
             <strong id="countdownTimer">--:--:--:--</strong>
+        </div>
+
+        <div class="advent-countdown-bar" id="adventCountdown">
+            <div class="xmas-countdown-left">
+                <span class="advent-badge" id="adventBadge">🕯 Advent</span>
+                <span class="msg" id="adventLabel">Következő adventi vasárnapig:</span>
+            </div>
+            <strong id="adventTimer">--:--:--:--</strong>
         </div>
 
         <div class="cards-grid single-card-grid">
@@ -585,6 +637,59 @@
         // 2026. december 25. 18:00 — igény szerint írd át az órát/percet
         const targetDate = new Date(2026, 11, 25, 18, 0, 0).getTime();
 
+        function getAdventSundays(year) {
+            const xmas = new Date(year, 11, 25);
+            const xmasDay = xmas.getDay(); // 0 = vasárnap
+            const offsetToFourthSunday = xmasDay === 0 ? -7 : -xmasDay;
+            const fourthSunday = new Date(year, 11, 25 + offsetToFourthSunday, 0, 0, 0);
+            return [0, 1, 2, 3].map((i) => ({
+                index: i + 1,
+                start: new Date(fourthSunday.getFullYear(), fourthSunday.getMonth(), fourthSunday.getDate() - (3 - i) * 7, 0, 0, 0).getTime(),
+                end: new Date(fourthSunday.getFullYear(), fourthSunday.getMonth(), fourthSunday.getDate() - (3 - i) * 7, 23, 59, 59, 999).getTime()
+            }));
+        }
+
+        function formatSpan(diff) {
+            const safe = Math.max(0, diff);
+            const d = Math.floor(safe / (1000 * 60 * 60 * 24));
+            const h = Math.floor((safe / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((safe / (1000 * 60)) % 60);
+            const s = Math.floor((safe / 1000) % 60);
+            return `${d}n ${String(h).padStart(2, "0")}ó ${String(m).padStart(2, "0")}p ${String(s).padStart(2, "0")}mp`;
+        }
+
+        function updateAdventCountdown() {
+            const badgeEl = document.getElementById("adventBadge");
+            const labelEl = document.getElementById("adventLabel");
+            const timerEl = document.getElementById("adventTimer");
+            if (!badgeEl || !labelEl || !timerEl) return;
+
+            const now = Date.now();
+            const currentYear = new Date(now).getFullYear();
+            const sundays = getAdventSundays(currentYear);
+
+            const activeSunday = sundays.find((s) => now >= s.start && now <= s.end);
+            if (activeSunday) {
+                badgeEl.textContent = `🕯 ${activeSunday.index}. Adventi Vasárnap`;
+                labelEl.textContent = `Ma van a(z) ${activeSunday.index}. adventi gyertyagyújtás! Napból hátra:`;
+                timerEl.textContent = formatSpan(activeSunday.end - now);
+                return;
+            }
+
+            const nextSunday = sundays.find((s) => now < s.start);
+            if (nextSunday) {
+                badgeEl.textContent = `🕯 ${nextSunday.index}. Advent`;
+                labelEl.textContent = `Hátralévő idő a(z) ${nextSunday.index}. adventi vasárnapig:`;
+                timerEl.textContent = formatSpan(nextSunday.start - now);
+                return;
+            }
+
+            const firstNextYear = getAdventSundays(currentYear + 1)[0];
+            badgeEl.textContent = `🕯 Advent`;
+            labelEl.textContent = `Következő 1. adventi vasárnapig:`;
+            timerEl.textContent = formatSpan(firstNextYear.start - now);
+        }
+
         function updateCountdown() {
             const el = document.getElementById("countdownTimer");
             if (!el) return;
@@ -593,14 +698,15 @@
                 el.textContent = "A SZERVER ELINDULT!";
                 return;
             }
-            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const m = Math.floor((diff / (1000 * 60)) % 60);
-            const s = Math.floor((diff / 1000) % 60);
-            el.textContent = `${d}n ${String(h).padStart(2, "0")}ó ${String(m).padStart(2, "0")}p ${String(s).padStart(2, "0")}mp`;
+            el.textContent = formatSpan(diff);
         }
+
         updateCountdown();
-        setInterval(updateCountdown, 1000);
+        updateAdventCountdown();
+        setInterval(() => {
+            updateCountdown();
+            updateAdventCountdown();
+        }, 1000);
 
         function isSnowEnabled() {
             const snow = document.getElementById("snow-canvas");
