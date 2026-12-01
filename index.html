@@ -3,34 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SledgeMTA — SLEDGE-GAME</title>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
+    <title>Sledge County Roleplay — SLEDGE-GAME</title>
+    <link rel="icon" type="image/png" href="logo.png?v=2">
+    <link rel="apple-touch-icon" href="logo.png?v=2">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --xmas-red: #e03142;
-            --xmas-red-deep: #8f1622;
-            --xmas-pine-glow: #1f6b4a;
-            --xmas-gold: #ffd166;
-            --xmas-mint: #76ffdc;
+            --rp-red: #e03142;
+            --rp-red-dark: #8f1622;
+            --rp-red-glow: rgba(224, 49, 66, 0.28);
+            --rp-mint: #76ffdc;
+            --rp-gold: #ffd166;
         }
 
-        /* Felső sáv és hó-kapcsoló */
+        /* Felső sáv */
         .navbar {
-            background: rgba(10, 14, 20, 0.9) !important;
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(118, 255, 220, 0.16) !important;
+            background: rgba(14, 18, 22, 0.78) !important;
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+            box-shadow: none !important;
+        }
+
+        .navbar::after {
+            display: none !important;
+        }
+
+        .nav-right-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
         }
 
         .snow-toggle-btn {
-            background: linear-gradient(135deg, rgba(224, 49, 66, 0.2), rgba(31, 107, 74, 0.28));
-            border: 1px solid rgba(118, 255, 220, 0.34);
-            color: #ffffff;
-            padding: 6px 12px;
-            border-radius: 999px;
+            background: rgba(224, 49, 66, 0.16);
+            border: 1px solid rgba(224, 49, 66, 0.42);
+            color: #ff9aa3;
+            padding: 5px 11px;
+            border-radius: 6px;
             font-family: 'Inter', sans-serif;
             font-size: 12px;
             font-weight: 700;
@@ -38,190 +49,204 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+            transition: 0.2s ease;
         }
 
         .snow-toggle-btn:hover {
-            transform: translateY(-1px);
-            border-color: var(--xmas-mint);
-            color: var(--xmas-mint);
+            background: rgba(224, 49, 66, 0.28);
+            border-color: #ff6b78;
+            color: #ffffff;
         }
 
         .snow-toggle-btn.is-off {
-            border-color: rgba(224, 49, 66, 0.65);
-            color: #ff9aa3;
-            background: rgba(224, 49, 66, 0.18);
+            background: rgba(148, 163, 184, 0.12);
+            border-color: rgba(148, 163, 184, 0.28);
+            color: #94a3b8;
         }
 
-        /* Hero finomítás */
+        /* Hero szekció a képhez igazítva */
         .hero {
-            border-bottom: 1px solid rgba(118, 255, 220, 0.16);
+            height: 430px !important;
+            padding-top: 64px;
+            border-bottom: none !important;
         }
 
-        .hero-content h1 {
-            letter-spacing: -0.02em;
+        .hero-bg {
+            filter: brightness(0.35) contrast(1.08) hue-rotate(-12deg) saturate(1.15) !important;
         }
 
-        .hero-content .subtitle {
-            background: rgba(12, 18, 24, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            display: inline-block;
-            padding: 6px 15px;
-            border-radius: 999px;
-            font-size: 11.5px !important;
-            letter-spacing: 0.08em;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        .hero-gradient {
+            background: linear-gradient(
+                180deg,
+                rgba(16, 22, 24, 0.45) 0%,
+                rgba(38, 16, 21, 0.62) 55%,
+                #181c22 100%
+            ) !important;
         }
 
-        /* Karácsonyi girland / visszaszámláló sávok */
-        .xmas-countdown-bar {
-            position: relative;
-            margin: 0 auto 14px;
+        .hero-logo {
+            width: 82px !important;
+            margin-bottom: 16px !important;
+            filter: drop-shadow(0 0 18px var(--rp-red-glow)) !important;
+            animation: none !important;
+        }
+
+        .hero h1 {
+            font-size: 27px !important;
+            font-weight: 700 !important;
+            color: #f1f5f9;
+            letter-spacing: -0.01em;
+        }
+
+        .hero h1 .mint {
+            color: #ff5c6c !important;
+        }
+
+        .hero .subtitle {
+            margin-top: 6px;
+            font-size: 11px !important;
+            letter-spacing: 2px !important;
+            color: #e2e8f0 !important;
+            opacity: 0.85 !important;
+        }
+
+        /* Kétkártyás fő blokk a képen látható elrendezésben */
+        .main-wrapper {
             max-width: 1140px;
-            padding: 15px 22px;
-            border-radius: 12px;
-            background:
-                radial-gradient(circle at 8% 20%, rgba(224, 49, 66, 0.18), transparent 42%),
-                radial-gradient(circle at 92% 80%, rgba(31, 107, 74, 0.28), transparent 45%),
-                linear-gradient(120deg, rgba(13, 18, 25, 0.96), rgba(16, 29, 27, 0.96));
-            border: 1px solid rgba(118, 255, 220, 0.24);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
-            font-size: 13.5px;
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-            overflow: hidden;
+            margin: -24px auto 48px !important;
+            padding: 0 20px !important;
         }
 
-        .xmas-countdown-bar::before {
-            content: "🎄 ❄ 🎁";
-            position: absolute;
-            top: 6px;
-            right: 14px;
-            font-size: 11px;
-            letter-spacing: 3px;
-            opacity: 0.55;
-            pointer-events: none;
+        .cards-grid.dual-layout-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 24px !important;
         }
 
-        .advent-countdown-bar {
-            position: relative;
-            margin: 0 auto 28px;
-            max-width: 1140px;
-            padding: 14px 22px;
-            border-radius: 12px;
-            background:
-                radial-gradient(circle at 12% 50%, rgba(255, 209, 102, 0.14), transparent 45%),
-                radial-gradient(circle at 88% 50%, rgba(224, 49, 66, 0.14), transparent 45%),
-                linear-gradient(120deg, rgba(15, 20, 28, 0.96), rgba(24, 21, 28, 0.96));
-            border: 1px solid rgba(255, 209, 102, 0.26);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
-            font-size: 13.5px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
-        }
-
-        .advent-badge {
-            background: linear-gradient(135deg, #d99b26, #9c6811);
-            color: #fffdf7;
-            font-size: 10.5px;
-            font-weight: 800;
-            padding: 5px 10px;
-            border-radius: 6px;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            box-shadow: 0 4px 12px rgba(217, 155, 38, 0.3);
-        }
-
-        .advent-countdown-bar strong {
-            color: var(--xmas-gold);
-            background: rgba(255, 209, 102, 0.1);
-            border: 1px solid rgba(255, 209, 102, 0.3);
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-variant-numeric: tabular-nums;
-            font-size: 14.5px;
-        }
-
-        .xmas-countdown-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .xmas-countdown-bar .badge {
-            background: linear-gradient(135deg, var(--xmas-red), var(--xmas-red-deep));
-            color: #ffffff;
-            font-size: 10.5px;
-            font-weight: 800;
-            padding: 5px 10px;
-            border-radius: 6px;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            box-shadow: 0 4px 12px rgba(224, 49, 66, 0.35);
-        }
-
-        .xmas-countdown-bar .msg,
-        .advent-countdown-bar .msg {
-            color: #d8e2ec;
-            font-weight: 500;
-        }
-
-        .xmas-countdown-bar strong {
-            color: var(--xmas-mint);
-            background: rgba(118, 255, 220, 0.1);
-            border: 1px solid rgba(118, 255, 220, 0.28);
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-variant-numeric: tabular-nums;
-            font-size: 15px;
-        }
-
-        /* Szerver kártya karácsonyi finomítás */
         .server-card {
-            background:
-                radial-gradient(circle at top right, rgba(224, 49, 66, 0.1), transparent 45%),
-                linear-gradient(180deg, rgba(20, 28, 36, 0.97), rgba(12, 16, 22, 0.99)) !important;
-            border: 1px solid rgba(118, 255, 220, 0.24) !important;
-            border-radius: 12px !important;
+            background: #14171c !important;
+            border: 1px solid rgba(255, 255, 255, 0.06) !important;
+            border-top: 2px solid rgba(224, 49, 66, 0.55) !important;
+            border-radius: 6px !important;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
         }
 
-        /* Karácsonyi nyitás kiemelő kártyák + fenyő/bogyó díszek */
-        .highlights-section {
-            position: relative;
-            background:
-                radial-gradient(circle at 50% 0%, rgba(31, 107, 74, 0.16), transparent 60%),
-                linear-gradient(180deg, #0e141b 0%, #141c25 100%);
-            padding: 28px 20px 64px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        .server-card::before,
+        .server-card::after {
+            display: none !important;
         }
 
-        .highlights-header {
-            max-width: 1140px;
-            margin: 0 auto 22px;
+        .card-header {
+            padding: 20px 22px 8px !important;
+        }
+
+        .card-header h2 {
+            font-size: 14.5px !important;
+            font-weight: 700 !important;
+            color: #f1f5f9 !important;
+        }
+
+        .status-pill.red-live {
+            background: rgba(224, 49, 66, 0.16) !important;
+            color: #ff7a86 !important;
+            border: 1px solid rgba(224, 49, 66, 0.36) !important;
+        }
+
+        .status-pill.red-live .dot {
+            background: #ff4d5e !important;
+            box-shadow: 0 0 8px rgba(255, 77, 94, 0.7) !important;
+        }
+
+        .card-emblem {
+            padding: 16px 0 8px !important;
+        }
+
+        .card-logo-img {
+            width: 84px !important;
+            filter: drop-shadow(0 0 14px rgba(224, 49, 66, 0.25)) !important;
+        }
+
+        .chart-box {
+            padding-top: 18px !important;
+        }
+
+        .player-counter {
+            top: 12px !important;
+        }
+
+        .player-counter strong {
+            font-size: 22px !important;
+            color: #ffffff !important;
+        }
+
+        .player-counter span {
+            font-size: 11.5px !important;
+            color: #94a3b8 !important;
+        }
+
+        .secondary-summary-box {
+            padding: 6px 26px 18px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .timer-pill-row {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
             gap: 10px;
+            background: #101318;
+            border: 1px solid rgba(224, 49, 66, 0.22);
+            border-radius: 6px;
+            padding: 9px 13px;
             font-size: 12.5px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
             color: #cbd5e1;
         }
 
-        .highlights-header span.xmas-pill {
-            color: var(--xmas-mint);
-            background: rgba(31, 107, 74, 0.28);
-            border: 1px solid rgba(118, 255, 220, 0.25);
-            padding: 4px 12px;
-            border-radius: 999px;
+        .timer-pill-row strong {
+            color: #ff7a86;
+            font-variant-numeric: tabular-nums;
+            font-size: 13px;
+        }
+
+        .timer-pill-row.gold-row {
+            border-color: rgba(255, 209, 102, 0.22);
+        }
+
+        .timer-pill-row.gold-row strong {
+            color: var(--rp-gold);
+        }
+
+        .card-actions.three-col-actions {
+            grid-template-columns: repeat(3, 1fr) !important;
+            background: #111419 !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+            padding: 13px 10px !important;
+        }
+
+        .card-actions.three-col-actions .action-btn {
+            width: auto !important;
+            gap: 5px !important;
+            font-size: 11.5px !important;
+            color: #94a3b8 !important;
+        }
+
+        .card-actions.three-col-actions .action-btn i {
+            font-size: 15px !important;
+            color: #cbd5e1 !important;
+        }
+
+        .card-actions.three-col-actions .action-btn:hover,
+        .card-actions.three-col-actions .action-btn:hover i {
+            color: #ff6b78 !important;
+        }
+
+        /* Kiemelések és GYIK sötét-piros összhangban */
+        .highlights-section {
+            background: #14171c;
+            padding: 16px 20px 54px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .highlights-grid {
@@ -233,84 +258,29 @@
         }
 
         .highlight-card {
-            position: relative;
-            background: rgba(12, 16, 22, 0.94);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-left: 3px solid var(--xmas-mint);
-            border-radius: 10px;
-            padding: 22px 20px 22px 22px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
-            transition: transform 0.2s ease, border-color 0.2s ease;
-            overflow: hidden;
-        }
-
-        .highlight-card::after {
-            content: "❄";
-            position: absolute;
-            bottom: 10px;
-            right: 14px;
-            font-size: 15px;
-            color: rgba(118, 255, 220, 0.22);
-            pointer-events: none;
-        }
-
-        .highlight-card:first-child {
-            border-left-color: var(--xmas-red);
-        }
-
-        .highlight-card:last-child {
-            border-left-color: var(--xmas-gold);
-        }
-
-        .highlight-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(118, 255, 220, 0.45);
-        }
-
-        .highlight-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 9px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 14px;
-            font-size: 16px;
-            background: rgba(224, 49, 66, 0.16);
-            color: #ff8c96;
-            border: 1px solid rgba(224, 49, 66, 0.35);
-        }
-
-        .highlight-card:nth-child(2) .highlight-icon {
-            background: rgba(118, 255, 220, 0.12);
-            color: var(--xmas-mint);
-            border-color: rgba(118, 255, 220, 0.32);
-        }
-
-        .highlight-card:nth-child(3) .highlight-icon {
-            background: rgba(255, 209, 102, 0.14);
-            color: var(--xmas-gold);
-            border-color: rgba(255, 209, 102, 0.32);
+            background: #101318;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 2px solid var(--rp-red);
+            border-radius: 6px;
+            padding: 20px;
         }
 
         .highlight-card h3 {
-            font-size: 16px;
-            font-weight: 700;
+            font-size: 15px;
             color: #ffffff;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .highlight-card p {
             font-size: 13px;
-            line-height: 1.6;
-            color: #b7c2cf;
+            color: #94a3b8;
+            line-height: 1.55;
         }
 
-        /* GYIK szekció */
         .faq-section {
-            background-color: #0c1015;
-            padding: 56px 20px 66px;
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            background: #12151a;
+            padding: 48px 20px 58px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .faq-list {
@@ -318,33 +288,27 @@
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
 
         .faq-item {
-            background: #131922;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 10px;
+            background: #161a20;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-left: 3px solid var(--rp-red);
+            border-radius: 6px;
             overflow: hidden;
-            transition: border-color 0.2s ease;
-        }
-
-        .faq-item[open] {
-            border-color: rgba(118, 255, 220, 0.38);
-            background: #151d27;
         }
 
         .faq-item summary {
             list-style: none;
             cursor: pointer;
-            padding: 16px 20px;
-            font-size: 14px;
+            padding: 15px 18px;
+            font-size: 13.5px;
             font-weight: 600;
-            color: #f8fafc;
+            color: #f1f5f9;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
         }
 
         .faq-item summary::-webkit-details-marker {
@@ -352,48 +316,28 @@
         }
 
         .faq-item summary::after {
-            content: "❄";
-            color: var(--xmas-mint);
-            font-size: 15px;
-            line-height: 1;
-            transition: transform 0.2s ease;
-        }
-
-        .faq-item[open] summary {
-            color: var(--xmas-mint);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            content: "+";
+            color: #ff6b78;
+            font-size: 17px;
+            font-weight: 700;
         }
 
         .faq-item[open] summary::after {
-            content: "✦";
-            color: var(--xmas-gold);
+            content: "–";
         }
 
         .faq-answer {
-            padding: 14px 20px 18px;
-            font-size: 13.5px;
-            line-height: 1.65;
-            color: #c6d0dc;
+            padding: 12px 18px 16px;
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         @media (max-width: 900px) {
+            .cards-grid.dual-layout-grid,
             .highlights-grid {
-                grid-template-columns: 1fr;
-            }
-            .xmas-countdown-bar,
-            .advent-countdown-bar {
-                justify-content: center;
-                text-align: center;
-            }
-            .xmas-countdown-left {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 850px) {
-            .snow-toggle-btn {
-                padding: 5px 10px;
-                font-size: 11.5px;
+                grid-template-columns: 1fr !important;
             }
         }
 
@@ -413,20 +357,22 @@
     <!-- Felső navigáció -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="#" class="brand">SledgeMTA</a>
+            <a href="#" class="brand">Sledge County RP</a>
 
-            <ul class="nav-menu">
-                <li><a href="hirek.html"><i class="fa-regular fa-newspaper"></i> Hírek</a></li>
-                <li><a href="#kozosseg"><i class="fa-solid fa-users"></i> Közösség</a></li>
-                <li><a href="szabalyzat.html"><i class="fa-solid fa-book"></i> Szabályzat</a></li>
-                <li><a href="shop.html" class="nav-accent"><i class="fa-regular fa-gem"></i> Prémium Shop</a></li>
-                <li><a href="#letoltes" class="nav-download"><i class="fa-solid fa-download"></i> MTA:SA Letöltése</a></li>
-            </ul>
+            <div class="nav-right-group">
+                <ul class="nav-menu">
+                    <li><a href="hirek.html"><i class="fa-regular fa-newspaper"></i> Hírek</a></li>
+                    <li><a href="#kozosseg"><i class="fa-solid fa-users"></i> Közösség</a></li>
+                    <li><a href="szabalyzat.html"><i class="fa-solid fa-book"></i> Szabályzat</a></li>
+                    <li><a href="shop.html" class="nav-accent"><i class="fa-regular fa-gem"></i> Prémium Shop</a></li>
+                    <li><a href="#letoltes" class="nav-download"><i class="fa-solid fa-download"></i> MTA:SA Letöltése</a></li>
+                </ul>
 
-            <button type="button" class="snow-toggle-btn" id="snowToggleBtn" onclick="handleSnowToggle()" aria-label="Hóesés kapcsoló">
-                <i class="fa-regular fa-snowflake"></i>
-                <span id="snowToggleLabel">Hó: BE</span>
-            </button>
+                <button type="button" class="snow-toggle-btn" id="snowToggleBtn" onclick="handleSnowToggle()" aria-label="Hóesés kapcsoló">
+                    <i class="fa-regular fa-snowflake"></i>
+                    <span id="snowToggleLabel">Hó: BE</span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -436,57 +382,89 @@
         <div class="hero-gradient"></div>
 
         <div class="hero-content">
-            <img src="logo.png" alt="SledgeMTA Logó" class="hero-logo">
-            <h1>Üdvözlünk a <span class="mint">SledgeMTA</span> oldalán!</h1>
-            <p class="subtitle">🎄 SLEDGE-GAME ROLEPLAY • KARÁCSONYI NYITÁS: DEC. 25–26. ❄</p>
+            <img src="logo.png?v=2" alt="Sledge County Roleplay Logó" class="hero-logo">
+            <h1>Üdvözlünk a <span class="mint">Sledge County Roleplay</span> oldalán!</h1>
+            <p class="subtitle">SLEDGE-GAME ROLEPLAY • KARÁCSONYI NYITÁS: DEC. 25–26.</p>
         </div>
     </header>
 
-    <!-- Fő kártya -->
+    <!-- Kétkártyás fő blokk -->
     <main class="main-wrapper">
-        <div class="xmas-countdown-bar" id="xmasCountdown">
-            <div class="xmas-countdown-left">
-                <span class="badge">Ünnepi Start • Dec. 25–26.</span>
-                <span class="msg">Hátralévő idő a SledgeMTA nyitásáig:</span>
-            </div>
-            <strong id="countdownTimer">--:--:--:--</strong>
-        </div>
+        <div class="cards-grid dual-layout-grid">
 
-        <div class="advent-countdown-bar" id="adventCountdown">
-            <div class="xmas-countdown-left">
-                <span class="advent-badge" id="adventBadge">🕯 Advent</span>
-                <span class="msg" id="adventLabel">Következő adventi vasárnapig:</span>
-            </div>
-            <strong id="adventTimer">--:--:--:--</strong>
-        </div>
-
-        <div class="cards-grid single-card-grid">
-
-            <!-- 1. Kártya: Főszerver státusz és grafikon -->
+            <!-- Bal kártya: Főszerver státusz és grafikon -->
             <div class="server-card">
                 <div class="card-header">
-                    <h2>SledgeMTA v1</h2>
-                    <span class="status-pill online" id="status-pill">
-                        <span class="dot"></span> <span id="status-text">Betöltés...</span>
+                    <h2>Sledge County RP</h2>
+                    <span class="status-pill red-live" id="status-pill">
+                        <span class="dot"></span> <span id="status-text">Dec. 25–26.</span>
                     </span>
                 </div>
 
                 <div class="card-emblem">
-                    <img src="logo.png" alt="SledgeMTA Embléma" class="card-logo-img">
+                    <img src="logo.png?v=2" alt="Sledge County RP" class="card-logo-img">
                 </div>
 
                 <div class="chart-box">
                     <div class="player-counter">
-                        <strong id="player-count">–</strong>
+                        <strong id="player-count">0</strong>
                         <span>Online játékos</span>
                     </div>
-                    <canvas id="playerChart" height="95"></canvas>
+                    <canvas id="playerChart" height="92"></canvas>
                 </div>
 
-                <div class="card-actions">
+                <div class="card-actions three-col-actions">
+                    <a href="https://discord.gg/sledgemta" target="_blank" rel="noopener noreferrer" class="action-btn">
+                        <i class="fa-brands fa-discord"></i>
+                        <span>SledgeMTA</span>
+                    </a>
+                    <a href="shop.html" class="action-btn">
+                        <i class="fa-solid fa-coins"></i>
+                        <span>Prémium Shop</span>
+                    </a>
+                    <a href="#letoltes" class="action-btn">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Kliens</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Jobb kártya: Karácsonyi start, adventi visszaszámláló és közösség -->
+            <div class="server-card">
+                <div class="card-header">
+                    <h2>Ünnepi Rajt & Advent</h2>
+                    <span class="status-pill red-live">
+                        <span class="dot"></span> <span>Piros Téma</span>
+                    </span>
+                </div>
+
+                <div class="card-emblem">
+                    <img src="logo.png?v=2" alt="SledgeMTA Közösség" class="card-logo-img">
+                </div>
+
+                <div class="secondary-summary-box">
+                    <div class="timer-pill-row">
+                        <span>Karácsonyi nyitásig:</span>
+                        <strong id="countdownTimer">--:--:--:--</strong>
+                    </div>
+                    <div class="timer-pill-row gold-row">
+                        <span id="adventLabel">Következő adventi vasárnapig:</span>
+                        <strong id="adventTimer">--:--:--:--</strong>
+                    </div>
+                </div>
+
+                <div class="card-actions three-col-actions">
                     <a href="https://discord.gg/sledgemta" target="_blank" rel="noopener noreferrer" class="action-btn">
                         <i class="fa-brands fa-discord"></i>
                         <span>Discord</span>
+                    </a>
+                    <a href="hirek.html" class="action-btn">
+                        <i class="fa-regular fa-newspaper"></i>
+                        <span>Hírek</span>
+                    </a>
+                    <a href="szabalyzat.html" class="action-btn">
+                        <i class="fa-solid fa-book"></i>
+                        <span>Szabályzat</span>
                     </a>
                 </div>
             </div>
@@ -494,29 +472,20 @@
         </div>
     </main>
 
-    <!-- Mit várhatsz a karácsonyi nyitáson -->
+    <!-- Kiemelések -->
     <section class="highlights-section" id="nyitas">
-        <div class="highlights-header">
-            <span class="xmas-pill"><i class="fa-solid fa-gifts"></i> Ünnepi Kiemelések • Dec. 25–26.</span>
-        </div>
-
         <div class="highlights-grid">
             <article class="highlight-card">
-                <div class="highlight-icon"><i class="fa-regular fa-snowflake"></i></div>
-                <h3>Karácsonyi start (dec. 25–26.)</h3>
-                <p>Az ünnepi időszakban rajtol a szerver téli hangulattal, szezonális meglepetésekkel és közösségi eseményekkel.</p>
+                <h3>Karácsonyi nyitás (dec. 25–26.)</h3>
+                <p>Ünnepi hangulat, szezonális események és meglepetések a Sledge County Roleplay rajtján.</p>
             </article>
-
             <article class="highlight-card">
-                <div class="highlight-icon"><i class="fa-solid fa-sliders"></i></div>
-                <h3>Csiszolt rendszerek</h3>
-                <p>Folyamatosan tesztelt és finomhangolt alaprendszerek, hogy a nyitástól kezdve gördülékeny legyen a játékmenet.</p>
+                <h3>SledgeMTA Discord közösség</h3>
+                <p>Minden frissítés, bejelentés és support a megszokott SledgeMTA Discord szerveren érhető el.</p>
             </article>
-
             <article class="highlight-card">
-                <div class="highlight-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                <h3>Frakciók és közösség</h3>
-                <p>Aktív RP-lehetőségek, frakciók és átlátható szabályok mellett építjük a közösséget a Discord szerveren is.</p>
+                <h3>Prémium Shop & PP</h3>
+                <p>VIP rangok, csomagok és külön Prémium Pont feltöltések a gyorsabb haladáshoz a nyitástól.</p>
             </article>
         </div>
     </section>
@@ -528,8 +497,8 @@
                 <div class="monitor-preview">
                     <div class="monitor-frame">
                         <div class="monitor-screen">
-                            <img src="logo.png" alt="SledgeMTA" class="screen-logo">
-                            <span>SledgeMTA • MTA:SA</span>
+                            <img src="logo.png?v=2" alt="Sledge County Roleplay" class="screen-logo">
+                            <span>Sledge County RP • MTA:SA</span>
                         </div>
                     </div>
                     <div class="monitor-stand"></div>
@@ -538,7 +507,7 @@
 
                 <div class="client-card">
                     <h2>Csatlakozás MTA:SA-ból</h2>
-                    <p class="subtitle">Légy részese a SledgeMTA RolePlay közösségének!</p>
+                    <p class="subtitle">Légy részese a Sledge County Roleplay közösségének!</p>
                     <p class="desc">A játék hagyományos MTA:SA klienssel fut, külön saját kliens telepítése nélkül.</p>
                     
                     <ol class="install-steps">
@@ -583,28 +552,21 @@
         </div>
     </section>
 
-    <!-- Gyakori kérdések -->
+    <!-- GYIK -->
     <section class="faq-section" id="gyik">
-        <h2 class="section-title">❄ Gyakori kérdések</h2>
+        <h2 class="section-title">Gyakori kérdések</h2>
         <div class="faq-list">
             <details class="faq-item">
-                <summary>Mikor pontosan a SledgeMTA nyitása?</summary>
-                <div class="faq-answer">A tervek szerint december 25–26-án, az ünnepi időszakban indul a szerver. A pontos nyitási részleteket a Discord szerveren és az oldalon is közzétesszük.</div>
+                <summary>Mikor indul a Sledge County Roleplay?</summary>
+                <div class="faq-answer">A tervek szerint december 25–26-án, az ünnepi időszakban rajtol a szerver. A részleteket a SledgeMTA Discord szerveren és az oldalon is megosztjuk.</div>
             </details>
-
             <details class="faq-item">
-                <summary>Kell külön egyedi klienst telepíteni a játékhoz?</summary>
-                <div class="faq-answer">Nem, a szerver hagyományos Multi Theft Auto: San Andreas (MTA:SA) klienssel működik egy alap Grand Theft Auto: San Andreas telepítés mellett.</div>
+                <summary>Maradt a Discord szerver neve SledgeMTA?</summary>
+                <div class="faq-answer">Igen, a szerver neve Sledge County Roleplay, a Discord szerver pedig továbbra is SledgeMTA néven működik.</div>
             </details>
-
-            <details class="faq-item">
-                <summary>Hol tudok érdeklődni a frakciókról és a legfrissebb hírekről?</summary>
-                <div class="faq-answer">A hivatalos Discord szerveren (<a href="https://discord.gg/sledgemta" target="_blank" rel="noopener noreferrer" style="color: #76ffdc;">discord.gg/sledgemta</a>) és a <a href="hirek.html" style="color: #76ffdc;">Hírek</a> oldalon találod a legfrissebb bejelentéseket.</div>
-            </details>
-
             <details class="faq-item">
                 <summary>Ki tudom kapcsolni a hóesést az oldalon?</summary>
-                <div class="faq-answer">Igen, a felső sávban található <strong>Hó: BE/KI</strong> gombbal bármikor kikapcsolhatod, a böngésző pedig megjegyzi a beállításodat.</div>
+                <div class="faq-answer">Igen, a felső sávban található <strong>Hó: BE/KI</strong> gombbal bármikor ki- és bekapcsolhatod.</div>
             </details>
         </div>
     </section>
@@ -612,7 +574,7 @@
     <!-- Közösségi média sáv -->
     <section class="social-banner" id="kozosseg">
         <div class="container social-grid">
-            <a href="https://discord.gg/sledgemta" target="_blank" rel="noopener noreferrer" class="social-circle discord" aria-label="Discord">
+            <a href="https://discord.gg/sledgemta" target="_blank" rel="noopener noreferrer" class="social-circle discord" aria-label="SledgeMTA Discord">
                 <i class="fa-brands fa-discord"></i>
             </a>
             <a href="https://www.tiktok.com/@sledgemta?lang=hu-HU" target="_blank" rel="noopener noreferrer" class="social-circle tiktok" aria-label="TikTok">
@@ -624,7 +586,7 @@
     <!-- Lábléc -->
     <footer class="site-footer">
         <div class="container">
-            <p class="copyright">© 2026 SledgeMTA (SLEDGE-GAME) - Minden jog fenntartva!</p>
+            <p class="copyright">© 2026 Sledge County Roleplay (SLEDGE-GAME) — Discord: SledgeMTA • Minden jog fenntartva!</p>
             <p class="contact-line">
                 <i class="fa-solid fa-envelope"></i> Kapcsolatfelvétel: <a href="mailto:support@sledge-game.hu">support@sledge-game.hu</a>
             </p>
@@ -634,12 +596,11 @@
     <canvas id="snow-canvas"></canvas>
     <script src="script.js"></script>
     <script>
-        // 2026. december 25. 18:00 — igény szerint írd át az órát/percet
         const targetDate = new Date(2026, 11, 25, 18, 0, 0).getTime();
 
         function getAdventSundays(year) {
             const xmas = new Date(year, 11, 25);
-            const xmasDay = xmas.getDay(); // 0 = vasárnap
+            const xmasDay = xmas.getDay();
             const offsetToFourthSunday = xmasDay === 0 ? -7 : -xmasDay;
             const fourthSunday = new Date(year, 11, 25 + offsetToFourthSunday, 0, 0, 0);
             return [0, 1, 2, 3].map((i) => ({
@@ -659,10 +620,9 @@
         }
 
         function updateAdventCountdown() {
-            const badgeEl = document.getElementById("adventBadge");
             const labelEl = document.getElementById("adventLabel");
             const timerEl = document.getElementById("adventTimer");
-            if (!badgeEl || !labelEl || !timerEl) return;
+            if (!labelEl || !timerEl) return;
 
             const now = Date.now();
             const currentYear = new Date(now).getFullYear();
@@ -670,23 +630,20 @@
 
             const activeSunday = sundays.find((s) => now >= s.start && now <= s.end);
             if (activeSunday) {
-                badgeEl.textContent = `🕯 ${activeSunday.index}. Adventi Vasárnap`;
-                labelEl.textContent = `Ma van a(z) ${activeSunday.index}. adventi gyertyagyújtás! Napból hátra:`;
+                labelEl.textContent = `${activeSunday.index}. adventi vasárnap:`;
                 timerEl.textContent = formatSpan(activeSunday.end - now);
                 return;
             }
 
             const nextSunday = sundays.find((s) => now < s.start);
             if (nextSunday) {
-                badgeEl.textContent = `🕯 ${nextSunday.index}. Advent`;
-                labelEl.textContent = `Hátralévő idő a(z) ${nextSunday.index}. adventi vasárnapig:`;
+                labelEl.textContent = `${nextSunday.index}. adventi vasárnapig:`;
                 timerEl.textContent = formatSpan(nextSunday.start - now);
                 return;
             }
 
             const firstNextYear = getAdventSundays(currentYear + 1)[0];
-            badgeEl.textContent = `🕯 Advent`;
-            labelEl.textContent = `Következő 1. adventi vasárnapig:`;
+            labelEl.textContent = `1. adventi vasárnapig:`;
             timerEl.textContent = formatSpan(firstNextYear.start - now);
         }
 
@@ -695,7 +652,7 @@
             if (!el) return;
             const diff = targetDate - Date.now();
             if (diff <= 0) {
-                el.textContent = "A SZERVER ELINDULT!";
+                el.textContent = "ELINDULT!";
                 return;
             }
             el.textContent = formatSpan(diff);
@@ -748,13 +705,13 @@
                 height = canvas.height = window.innerHeight;
             });
 
-            const flakes = Array.from({ length: 48 }, () => ({
+            const flakes = Array.from({ length: 45 }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                r: Math.random() * 2.2 + 0.8,
+                r: Math.random() * 2.1 + 0.8,
                 speedY: Math.random() * 0.75 + 0.35,
                 speedX: Math.random() * 0.4 - 0.2,
-                opacity: Math.random() * 0.5 + 0.22
+                opacity: Math.random() * 0.45 + 0.2
             }));
 
             function draw() {
