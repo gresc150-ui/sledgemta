@@ -3,29 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prémium Shop — SledgeMTA (SLEDGE-GAME)</title>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
+    <title>Prémium Shop — Sledge County Roleplay (SLEDGE-GAME)</title>
+    <link rel="icon" type="image/png" href="logo.png?v=2">
+    <link rel="apple-touch-icon" href="logo.png?v=2">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --rp-red: #e03142;
+            --rp-red-bright: #ff5c6c;
+            --rp-red-soft-text: #ff8c96;
+            --rp-red-dark: #8f1622;
+            --rp-red-bg: rgba(224, 49, 66, 0.14);
+            --rp-gold: #ffd166;
+        }
+
+        .navbar {
+            background: rgba(12, 13, 18, 0.92) !important;
+            border-bottom: 1px solid rgba(224, 49, 66, 0.28) !important;
+        }
+
+        .navbar::after {
+            display: none !important;
+        }
+
+        .nav-menu a.nav-accent {
+            color: var(--rp-red-soft-text) !important;
+            background-color: rgba(224, 49, 66, 0.12) !important;
+            border: 1px solid rgba(224, 49, 66, 0.3) !important;
+        }
+
         .shop-hero {
             padding: 112px 24px 40px;
             text-align: center;
             background: linear-gradient(
                 180deg,
-                rgba(17, 36, 33, 0.72) 0%,
-                rgba(25, 42, 40, 0.45) 55%,
+                rgba(54, 15, 22, 0.72) 0%,
+                rgba(28, 14, 19, 0.52) 55%,
                 var(--bg-main) 100%
             );
-            border-bottom: 1px solid var(--border-subtle);
+            border-bottom: 1px solid rgba(224, 49, 66, 0.22);
         }
 
         .shop-hero h1 {
             font-size: 32px;
             font-weight: 800;
             margin-bottom: 8px;
+        }
+
+        .shop-hero h1 .mint {
+            color: var(--rp-red-bright);
+            text-shadow: 0 0 22px rgba(224, 49, 66, 0.35);
         }
 
         .shop-hero p {
@@ -42,7 +71,7 @@
             padding: 9px 15px;
             border-radius: 6px;
             background: var(--bg-card);
-            border: 1px solid rgba(118, 255, 220, 0.25);
+            border: 1px solid rgba(224, 49, 66, 0.35);
             color: var(--text-primary);
             text-decoration: none;
             font-size: 13px;
@@ -51,8 +80,8 @@
         }
 
         .shop-back-btn:hover {
-            border-color: var(--mint);
-            color: var(--mint);
+            border-color: var(--rp-red-bright);
+            color: var(--rp-red-soft-text);
         }
 
         .shop-main {
@@ -89,14 +118,15 @@
         }
 
         .shop-tab-btn:hover {
-            border-color: rgba(118, 255, 220, 0.4);
+            border-color: rgba(224, 49, 66, 0.45);
             color: #ffffff;
         }
 
         .shop-tab-btn.active {
-            background: rgba(118, 255, 220, 0.14);
-            border-color: var(--mint);
-            color: var(--mint);
+            background: rgba(224, 49, 66, 0.18);
+            border-color: var(--rp-red);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(224, 49, 66, 0.2);
         }
 
         .tab-panel {
@@ -111,20 +141,20 @@
             margin-bottom: 26px;
             padding: 14px 20px;
             border-radius: 8px;
-            background: rgba(18, 22, 28, 0.92);
-            border: 1px solid rgba(217, 43, 58, 0.45);
-            border-left: 4px solid #d92b3a;
+            background: rgba(22, 15, 20, 0.94);
+            border: 1px solid rgba(224, 49, 66, 0.45);
+            border-left: 4px solid var(--rp-red);
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
             flex-wrap: wrap;
             text-align: center;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
         }
 
         .sale-badge {
-            background: linear-gradient(135deg, #d92b3a, #9e1b27);
+            background: linear-gradient(135deg, var(--rp-red), var(--rp-red-dark));
             color: #ffffff;
             font-size: 11px;
             font-weight: 800;
@@ -141,7 +171,7 @@
         }
 
         .xmas-sale-banner strong {
-            color: var(--mint);
+            color: var(--rp-red-soft-text);
         }
 
         .vip-grid {
@@ -167,8 +197,13 @@
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .vip-card::before,
+        .vip-card::after {
+            display: none !important;
         }
 
         .vip-card:hover {
@@ -191,7 +226,7 @@
             position: absolute;
             top: -11px;
             left: 16px;
-            background: #d92b3a;
+            background: linear-gradient(135deg, var(--rp-red), var(--rp-red-dark));
             color: #ffffff;
             font-size: 10.5px;
             font-weight: 800;
@@ -200,45 +235,45 @@
             letter-spacing: 0.4px;
         }
 
-        .vip-silver { --tier-color: #cbd5e1; --tier-bg: rgba(203, 213, 225, 0.12); }
-        .vip-gold { --tier-color: #fbbf24; --tier-bg: rgba(251, 191, 36, 0.14); }
-        .vip-diamond { --tier-color: #38bdf8; --tier-bg: rgba(56, 189, 248, 0.14); }
-        .vip-emerald { --tier-color: #34d399; --tier-bg: rgba(52, 211, 153, 0.15); }
-        .pack-starter { --tier-color: #76ffdc; --tier-bg: rgba(118, 255, 220, 0.13); }
-        .pack-winter { --tier-color: #f87171; --tier-bg: rgba(217, 43, 58, 0.16); }
-        .pack-pro { --tier-color: #fbbf24; --tier-bg: rgba(251, 191, 36, 0.14); }
-        .pack-ultimate { --tier-color: #38bdf8; --tier-bg: rgba(56, 189, 248, 0.14); }
-        .pp-tier-1 { --tier-color: #76ffdc; --tier-bg: rgba(118, 255, 220, 0.12); }
-        .pp-tier-2 { --tier-color: #38bdf8; --tier-bg: rgba(56, 189, 248, 0.14); }
-        .pp-tier-3 { --tier-color: #fbbf24; --tier-bg: rgba(251, 191, 36, 0.14); }
-        .pp-tier-4 { --tier-color: #34d399; --tier-bg: rgba(52, 211, 153, 0.15); }
+        .vip-silver { --tier-color: #fda4af; --tier-bg: rgba(253, 164, 175, 0.12); }
+        .vip-gold { --tier-color: #ffd166; --tier-bg: rgba(255, 209, 102, 0.14); }
+        .vip-diamond { --tier-color: #ff6b78; --tier-bg: rgba(255, 107, 120, 0.15); }
+        .vip-emerald { --tier-color: #f43f5e; --tier-bg: rgba(244, 63, 94, 0.16); }
+        .pack-starter { --tier-color: #ff8c96; --tier-bg: rgba(255, 140, 150, 0.13); }
+        .pack-winter { --tier-color: #e03142; --tier-bg: rgba(224, 49, 66, 0.18); }
+        .pack-pro { --tier-color: #ffd166; --tier-bg: rgba(255, 209, 102, 0.14); }
+        .pack-ultimate { --tier-color: #ff5c6c; --tier-bg: rgba(255, 92, 108, 0.16); }
+        .pp-tier-1 { --tier-color: #ff8c96; --tier-bg: rgba(255, 140, 150, 0.13); }
+        .pp-tier-2 { --tier-color: #ff6b78; --tier-bg: rgba(255, 107, 120, 0.14); }
+        .pp-tier-3 { --tier-color: #ffd166; --tier-bg: rgba(255, 209, 102, 0.14); }
+        .pp-tier-4 { --tier-color: #e03142; --tier-bg: rgba(224, 49, 66, 0.18); }
 
         .vip-card:hover {
             border-color: var(--tier-color);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
         }
 
         .vip-emerald,
         .pack-pro,
         .pp-tier-4 {
-            border-color: rgba(52, 211, 153, 0.35);
+            border-color: rgba(224, 49, 66, 0.36);
         }
 
         .vip-emerald .vip-badge,
         .pp-tier-4 .vip-badge {
-            background: #10b981;
-            color: #091510;
+            background: var(--rp-red);
+            color: #ffffff;
         }
 
         .vip-diamond .vip-badge,
         .pack-pro .vip-badge,
         .pp-tier-3 .vip-badge {
-            background: #38bdf8;
-            color: #081824;
+            background: var(--rp-gold);
+            color: #18120a;
         }
 
         .pack-winter .vip-badge {
-            background: #d92b3a;
+            background: var(--rp-red-dark);
             color: #ffffff;
         }
 
@@ -254,7 +289,7 @@
             font-size: 22px;
             margin-top: 6px;
             margin-bottom: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.07);
         }
 
         .vip-title {
@@ -340,15 +375,16 @@
         }
 
         .btn-buy-vip:hover {
-            background: var(--tier-color);
-            color: #111618;
+            background: linear-gradient(135deg, var(--rp-red), var(--rp-red-dark));
+            border-color: var(--rp-red-bright);
+            color: #ffffff;
         }
 
         .shop-info-box {
             margin-top: 34px;
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
-            border-left: 4px solid var(--mint);
+            border-left: 4px solid var(--rp-red);
             border-radius: 6px;
             padding: 18px 22px;
             display: flex;
@@ -364,10 +400,16 @@
             color: #ffffff;
         }
 
+        .shop-info-box a {
+            color: var(--rp-red-soft-text);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(10, 12, 15, 0.8);
+            background: rgba(10, 12, 15, 0.82);
             backdrop-filter: blur(5px);
             display: none;
             align-items: center;
@@ -381,13 +423,13 @@
         }
 
         .modal-card {
-            background: #191c20;
-            border: 1px solid rgba(118, 255, 220, 0.25);
+            background: #19161d;
+            border: 1px solid rgba(224, 49, 66, 0.35);
             border-radius: 8px;
             max-width: 440px;
             width: 100%;
             padding: 26px 28px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
         }
 
         .modal-header {
@@ -416,7 +458,7 @@
         }
 
         .selected-pack-summary {
-            background: #14171a;
+            background: #121015;
             border: 1px solid var(--border-subtle);
             border-radius: 6px;
             padding: 12px 14px;
@@ -428,7 +470,7 @@
         }
 
         .selected-pack-summary strong {
-            color: var(--mint);
+            color: var(--rp-red-soft-text);
         }
 
         .form-group {
@@ -447,7 +489,7 @@
         .form-group select {
             width: 100%;
             padding: 10px 12px;
-            background: #121417;
+            background: #121015;
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 5px;
             color: #ffffff;
@@ -458,15 +500,15 @@
         .form-group input:focus,
         .form-group select:focus {
             outline: none;
-            border-color: var(--mint);
+            border-color: var(--rp-red);
         }
 
         .modal-submit {
             width: 100%;
             padding: 12px;
-            background: var(--mint);
-            color: #111618;
-            border: none;
+            background: linear-gradient(135deg, var(--rp-red), var(--rp-red-dark));
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 5px;
             font-family: 'Inter', sans-serif;
             font-size: 14px;
@@ -477,7 +519,7 @@
         }
 
         .modal-submit:hover {
-            background: #5ef3cd;
+            background: linear-gradient(135deg, #ec3b4c, var(--rp-red));
         }
 
         .order-result {
@@ -485,15 +527,15 @@
             margin-top: 14px;
             padding: 12px;
             border-radius: 6px;
-            background: var(--mint-dim);
-            border: 1px solid rgba(118, 255, 220, 0.3);
+            background: rgba(224, 49, 66, 0.14);
+            border: 1px solid rgba(224, 49, 66, 0.36);
             font-size: 12.5px;
             color: #e2e8f0;
             line-height: 1.5;
         }
 
         .order-result a {
-            color: var(--mint);
+            color: var(--rp-red-soft-text);
             font-weight: 700;
         }
 
@@ -519,7 +561,7 @@
 
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="brand">SledgeMTA</a>
+            <a href="index.html" class="brand">Sledge County RP</a>
 
             <ul class="nav-menu">
                 <li><a href="hirek.html"><i class="fa-regular fa-newspaper"></i> Hírek</a></li>
@@ -532,7 +574,7 @@
     </nav>
 
     <header class="shop-hero">
-        <h1><span class="mint">SledgeMTA</span> Prémium Shop</h1>
+        <h1><span class="mint">Sledge County Roleplay</span> Prémium Shop</h1>
         <p>Támogasd a szerver fejlesztését, és szerezz exkluzív VIP előnyöket, Prémium Pontot és változatos csomagokat a játékban.</p>
         <a href="index.html" class="shop-back-btn"><i class="fa-solid fa-arrow-left"></i> Vissza a főoldalra</a>
     </header>
@@ -578,7 +620,7 @@
                             <li><i class="fa-solid fa-check"></i> <span>Ezüst jelvény a név és a chat mellett</span></li>
                             <li><i class="fa-solid fa-check"></i> <span>+12% fizetés bónusz alapmunkáknál</span></li>
                             <li><i class="fa-solid fa-check"></i> <span>Kedvezményes műhelyi gumicsere</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>VIP támogatói rang Discordon</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>VIP támogatói rang SledgeMTA Discordon</span></li>
                         </ul>
                     </div>
 
@@ -955,7 +997,7 @@
 
         <div class="shop-info-box">
             <div>
-                <strong>Tudnivaló a vásárlásról:</strong> A támogatások teljes mértékben a SledgeMTA szerver fenntartására és fejlesztésére fordítódnak. Kérdés vagy elakadás esetén írj a <a href="mailto:support@sledge-game.hu" style="color: var(--mint); text-decoration: none;">support@sledge-game.hu</a> címre, vagy nyiss ticketet Discordon.
+                <strong>Tudnivaló a vásárlásról:</strong> A támogatások teljes mértékben a Sledge County Roleplay szerver fenntartására és fejlesztésére fordítódnak. Kérdés vagy elakadás esetén írj a <a href="mailto:support@sledge-game.hu">support@sledge-game.hu</a> címre, vagy nyiss ticketet a <strong>SledgeMTA</strong> Discordon.
             </div>
         </div>
     </main>
@@ -1001,7 +1043,7 @@
 
     <footer class="site-footer">
         <div class="container">
-            <p class="copyright">© 2026 SledgeMTA (SLEDGE-GAME) - Minden jog fenntartva!</p>
+            <p class="copyright">© 2026 Sledge County Roleplay (SLEDGE-GAME) — Discord: SledgeMTA • Minden jog fenntartva!</p>
             <p class="contact-line">
                 <i class="fa-solid fa-envelope"></i> Kapcsolatfelvétel: <a href="mailto:support@sledge-game.hu">support@sledge-game.hu</a>
             </p>
@@ -1063,9 +1105,9 @@
             submitBtn.textContent = 'Küldés...';
 
             const payload = {
-                username: 'SledgeMTA Shop',
+                username: 'Sledge County RP Shop',
                 content:
-                    `**Új Shop igénylés**\n` +
+                    `**Új Shop igénylés (Sledge County Roleplay)**\n` +
                     `Tétel: **${currentPack}** (${currentPrice})\n` +
                     `Karakter / Account ID: \`${acc}\`\n` +
                     `Discord: \`${dc}\`\n` +
@@ -1084,8 +1126,8 @@
                 }
 
                 resultBox.innerHTML =
-                    `Igénylés elküldve Discordon: <strong>${currentPack}</strong> (${currentPrice}) — Karakter/ID: <strong>${acc}</strong>, Discord: <strong>${dc}</strong>, Fizetés: <strong>${method}</strong>.<br><br>` +
-                    `A jóváíráshoz lépj be a <a href="https://discord.gg/sledgemta" target="_blank" rel="noopener noreferrer">Discord szerverünkre</a>, vagy írj a <a href="mailto:support@sledge-game.hu">support@sledge-game.hu</a> címre.`;
+                    `Igénylés elküldve a SledgeMTA Discordon: <strong>${currentPack}</strong> (${currentPrice}) — Karakter/ID: <strong>${acc}</strong>, Discord: <strong>${dc}</strong>, Fizetés: <strong>${method}</strong>.<br><br>` +
+                    `A jóváíráshoz lépj be a <a href="https://discord.gg/sledgemta" target="_blank" rel="noopener noreferrer">SledgeMTA Discord szerverünkre</a>, vagy írj a <a href="mailto:support@sledge-game.hu">support@sledge-game.hu</a> címre.`;
                 resultBox.style.display = 'block';
                 e.target.reset();
             } catch (err) {
