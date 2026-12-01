@@ -3,29 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hírek — SledgeMTA (SLEDGE-GAME)</title>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
+    <title>Hírek — Sledge County Roleplay (SLEDGE-GAME)</title>
+    <link rel="icon" type="image/png" href="logo.png?v=2">
+    <link rel="apple-touch-icon" href="logo.png?v=2">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --rp-red: #e03142;
+            --rp-red-bright: #ff5c6c;
+            --rp-red-soft-text: #ff8c96;
+            --rp-red-dark: #8f1622;
+        }
+
+        .navbar {
+            background: rgba(12, 13, 18, 0.92) !important;
+            border-bottom: 1px solid rgba(224, 49, 66, 0.28) !important;
+        }
+
+        .navbar::after {
+            display: none !important;
+        }
+
+        .nav-menu a.nav-accent {
+            color: var(--rp-red-soft-text) !important;
+            background-color: rgba(224, 49, 66, 0.12) !important;
+            border: 1px solid rgba(224, 49, 66, 0.3) !important;
+        }
+
         .news-page-hero {
             padding: 112px 24px 36px;
             text-align: center;
             background: linear-gradient(
                 180deg,
-                rgba(17, 36, 33, 0.72) 0%,
-                rgba(25, 42, 40, 0.45) 55%,
+                rgba(54, 15, 22, 0.72) 0%,
+                rgba(28, 14, 19, 0.52) 55%,
                 var(--bg-main) 100%
             );
-            border-bottom: 1px solid var(--border-subtle);
+            border-bottom: 1px solid rgba(224, 49, 66, 0.22);
         }
 
         .news-page-hero h1 {
             font-size: 32px;
             font-weight: 800;
             margin-bottom: 8px;
+        }
+
+        .news-page-hero h1 .mint {
+            color: var(--rp-red-bright);
+            text-shadow: 0 0 22px rgba(224, 49, 66, 0.35);
         }
 
         .news-page-hero p {
@@ -42,7 +69,7 @@
             padding: 9px 15px;
             border-radius: 6px;
             background: var(--bg-card);
-            border: 1px solid rgba(118, 255, 220, 0.25);
+            border: 1px solid rgba(224, 49, 66, 0.35);
             color: var(--text-primary);
             text-decoration: none;
             font-size: 13px;
@@ -51,8 +78,8 @@
         }
 
         .news-back-btn:hover {
-            border-color: var(--mint);
-            color: var(--mint);
+            border-color: var(--rp-red-bright);
+            color: var(--rp-red-soft-text);
         }
 
         .news-page-main {
@@ -65,6 +92,21 @@
             flex: 1;
             border-top: none;
             padding-top: 44px;
+            background-color: #101318;
+        }
+
+        .news-page-main .news-item {
+            border-left-color: var(--rp-red);
+            border-color: rgba(224, 49, 66, 0.18);
+            border-left-width: 4px;
+        }
+
+        .news-page-main .news-item::after {
+            color: var(--rp-red-soft-text);
+        }
+
+        .news-page-main .load-more-btn {
+            color: var(--rp-red-soft-text);
         }
 
         @media (max-width: 850px) {
@@ -79,7 +121,7 @@
     <!-- Felső navigáció -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="brand">SledgeMTA</a>
+            <a href="index.html" class="brand">Sledge County RP</a>
 
             <ul class="nav-menu">
                 <li><a href="hirek.html" class="nav-accent"><i class="fa-regular fa-newspaper"></i> Hírek</a></li>
@@ -94,8 +136,8 @@
     <main class="news-page-main">
         <!-- Fejléc -->
         <header class="news-page-hero">
-            <h1><span class="mint">SledgeMTA</span> Hírek</h1>
-            <p>Fejlesztési naplók, szerverbejelentések és fontos közlemények a SLEDGE-GAME közösségétől.</p>
+            <h1><span class="mint">Sledge County Roleplay</span> Hírek</h1>
+            <p>Fejlesztési naplók, szerverbejelentések és fontos közlemények a SLEDGE-GAME közösségétől (Discord: SledgeMTA).</p>
             <a href="index.html" class="news-back-btn"><i class="fa-solid fa-arrow-left"></i> Vissza a főoldalra</a>
         </header>
 
@@ -105,8 +147,8 @@
                 <div class="news-list" id="news-container">
                     <article class="news-item">
                         <div class="news-date">2026. 11. 22.</div>
-                        <h3>Elindult a SledgeMTA hivatalos weboldala!</h3>
-                        <p>Üdvözlünk mindenkit a megújult felületen! Hamarosan érkeznek a további fejlesztési naplók és szerverinformációk.</p>
+                        <h3>Megújult névvel és piros témával jön a Sledge County Roleplay!</h3>
+                        <p>A szerver átalakult Sledge County Roleplay névre piros témával, miközben a Discord szerverünk továbbra is SledgeMTA néven működik. Hamarosan érkeznek a további részletek a december 25–26-i nyitásig.</p>
                     </article>
                 </div>
 
@@ -122,7 +164,7 @@
     <!-- Lábléc -->
     <footer class="site-footer">
         <div class="container">
-            <p class="copyright">© 2026 SledgeMTA (SLEDGE-GAME) - Minden jog fenntartva!</p>
+            <p class="copyright">© 2026 Sledge County Roleplay (SLEDGE-GAME) — Discord: SledgeMTA • Minden jog fenntartva!</p>
             <p class="contact-line">
                 <i class="fa-solid fa-envelope"></i> Kapcsolatfelvétel: <a href="mailto:support@sledge-game.hu">support@sledge-game.hu</a>
             </p>
