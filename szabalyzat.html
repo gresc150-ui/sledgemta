@@ -3,15 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Szabályzat — SledgeMTA (SLEDGE-GAME)</title>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
+    <title>Szabályzat — Sledge County Roleplay (SLEDGE-GAME)</title>
+    <link rel="icon" type="image/png" href="logo.png?v=2">
+    <link rel="apple-touch-icon" href="logo.png?v=2">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --rp-red: #e03142;
+            --rp-red-bright: #ff5c6c;
+            --rp-red-soft-text: #ff8c96;
+            --rp-red-dark: #8f1622;
+        }
+
         html {
             scroll-behavior: smooth;
+        }
+
+        .navbar {
+            background: rgba(12, 13, 18, 0.92) !important;
+            border-bottom: 1px solid rgba(224, 49, 66, 0.28) !important;
+        }
+
+        .navbar::after {
+            display: none !important;
+        }
+
+        .nav-menu a.nav-accent {
+            color: var(--rp-red-soft-text) !important;
+            background-color: rgba(224, 49, 66, 0.12) !important;
+            border: 1px solid rgba(224, 49, 66, 0.3) !important;
         }
 
         .rules-hero {
@@ -19,17 +41,22 @@
             text-align: center;
             background: linear-gradient(
                 180deg,
-                rgba(17, 36, 33, 0.72) 0%,
-                rgba(25, 42, 40, 0.45) 55%,
+                rgba(54, 15, 22, 0.72) 0%,
+                rgba(28, 14, 19, 0.52) 55%,
                 var(--bg-main) 100%
             );
-            border-bottom: 1px solid var(--border-subtle);
+            border-bottom: 1px solid rgba(224, 49, 66, 0.22);
         }
 
         .rules-hero h1 {
             font-size: 32px;
             font-weight: 800;
             margin-bottom: 8px;
+        }
+
+        .rules-hero h1 .mint {
+            color: var(--rp-red-bright);
+            text-shadow: 0 0 22px rgba(224, 49, 66, 0.35);
         }
 
         .rules-hero p {
@@ -53,7 +80,7 @@
             padding: 9px 15px;
             border-radius: 6px;
             background: var(--bg-card);
-            border: 1px solid rgba(118, 255, 220, 0.2);
+            border: 1px solid rgba(224, 49, 66, 0.32);
             color: var(--text-primary);
             text-decoration: none;
             font-size: 13px;
@@ -62,14 +89,14 @@
         }
 
         .rules-pill-btn:hover {
-            border-color: var(--mint);
-            color: var(--mint);
+            border-color: var(--rp-red-bright);
+            color: var(--rp-red-soft-text);
             transform: translateY(-1px);
         }
 
         .rules-pill-btn.primary {
-            background: var(--mint-dim);
-            color: var(--mint);
+            background: rgba(224, 49, 66, 0.16);
+            color: var(--rp-red-soft-text);
         }
 
         .rules-container {
@@ -90,7 +117,7 @@
             gap: 12px;
             margin-bottom: 20px;
             padding-bottom: 12px;
-            border-bottom: 1px solid rgba(118, 255, 220, 0.22);
+            border-bottom: 1px solid rgba(224, 49, 66, 0.32);
         }
 
         .rule-part-header h2 {
@@ -103,7 +130,7 @@
         }
 
         .rule-part-header h2 i {
-            color: var(--mint);
+            color: var(--rp-red-bright);
         }
 
         .rules-grid {
@@ -115,9 +142,15 @@
         .rule-category-card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
+            border-top: 2px solid rgba(224, 49, 66, 0.45);
             border-radius: 6px;
             padding: 20px 22px;
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+        }
+
+        .rule-category-card::before,
+        .rule-category-card::after {
+            display: none !important;
         }
 
         .rule-category-card.full-span {
@@ -127,7 +160,7 @@
         .rule-category-title {
             font-size: 15px;
             font-weight: 700;
-            color: var(--mint);
+            color: var(--rp-red-soft-text);
             margin-bottom: 14px;
             display: flex;
             align-items: center;
@@ -166,8 +199,8 @@
         }
 
         .punishment-step {
-            background: rgba(118, 255, 220, 0.08);
-            border: 1px solid rgba(118, 255, 220, 0.22);
+            background: rgba(224, 49, 66, 0.12);
+            border: 1px solid rgba(224, 49, 66, 0.3);
             color: var(--text-primary);
             font-size: 12.5px;
             font-weight: 600;
@@ -176,7 +209,7 @@
         }
 
         .punishment-arrow {
-            color: var(--mint);
+            color: var(--rp-red-soft-text);
             font-size: 12px;
             font-weight: 700;
         }
@@ -201,7 +234,7 @@
     <!-- Felső navigáció -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="brand">SledgeMTA</a>
+            <a href="index.html" class="brand">Sledge County RP</a>
 
             <ul class="nav-menu">
                 <li><a href="hirek.html"><i class="fa-regular fa-newspaper"></i> Hírek</a></li>
@@ -215,13 +248,13 @@
 
     <!-- Fejléc -->
     <header class="rules-hero">
-        <h1><span class="mint">SledgeMTA</span> Szabályzat</h1>
-        <p>A szerveren és a Discord közösségben minden játékosra és tagra érvényes szabályok. A szabályzat nemismerete nem mentesít a felelősség alól.</p>
+        <h1><span class="mint">Sledge County Roleplay</span> Szabályzat</h1>
+        <p>A Sledge County Roleplay szerveren és a SledgeMTA Discord közösségben minden játékosra és tagra érvényes szabályok. A szabályzat nemismerete nem mentesít a felelősség alól.</p>
 
         <div class="rules-nav-pills">
             <a href="index.html" class="rules-pill-btn"><i class="fa-solid fa-arrow-left"></i> Vissza a főoldalra</a>
             <a href="#ingame-szabalyzat" class="rules-pill-btn primary"><i class="fa-solid fa-gamepad"></i> 1. Szerver (In-Game) Szabályzat</a>
-            <a href="#discord-szabalyzat" class="rules-pill-btn primary"><i class="fa-brands fa-discord"></i> 2. Discord Szabályzat</a>
+            <a href="#discord-szabalyzat" class="rules-pill-btn primary"><i class="fa-brands fa-discord"></i> 2. SledgeMTA Discord Szabályzat</a>
         </div>
     </header>
 
@@ -445,7 +478,7 @@
         <!-- 2. DISCORD SZABÁLYZAT -->
         <section id="discord-szabalyzat">
             <div class="rule-part-header">
-                <h2><i class="fa-brands fa-discord"></i> 2. Discord Szabályzat</h2>
+                <h2><i class="fa-brands fa-discord"></i> 2. SledgeMTA Discord Szabályzat</h2>
             </div>
 
             <div class="rules-grid">
@@ -602,7 +635,7 @@
     <!-- Lábléc -->
     <footer class="site-footer">
         <div class="container">
-            <p class="copyright">© 2026 SledgeMTA (SLEDGE-GAME) - Minden jog fenntartva!</p>
+            <p class="copyright">© 2026 Sledge County Roleplay (SLEDGE-GAME) — Discord: SledgeMTA • Minden jog fenntartva!</p>
             <p class="contact-line">
                 <i class="fa-solid fa-envelope"></i> Kapcsolatfelvétel: <a href="mailto:support@sledge-game.hu">support@sledge-game.hu</a>
             </p>
