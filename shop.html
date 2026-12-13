@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prémium Shop — NextProject</title>
-    <meta name="description" content="NextProject Prémium Shop — Támogatói csomagok és információk. Nyitás: 2027.">
+    <meta name="description" content="NextProject Prémium Shop — Támogatói csomagok, PP/egyensúly és kiegészítők. Nyitás: 2027.">
     <meta name="theme-color" content="#12b83e">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="NextProject">
     <meta property="og:title" content="Prémium Shop — NextProject">
-    <meta property="og:description" content="NextProject Prémium Shop — Támogatói csomagok és információk. Nyitás: 2027.">
+    <meta property="og:description" content="NextProject Prémium Shop — Támogatói csomagok, PP/egyensúly és kiegészítők. Nyitás: 2027.">
     <meta property="og:url" content="https://nextproject.hu/shop.html">
     <meta property="og:image" content="https://nextproject.hu/logo.png?v=3">
     <link rel="icon" type="image/png" href="logo.png?v=3">
@@ -94,7 +94,51 @@
         .v4-hero h1 { margin: 0; font-size: 22px; font-weight: 700; color: #ffffff; }
         .v4-hero p { margin: 6px 0 0; font-size: 13px; color: var(--text-muted); }
 
-        .v4-main { max-width: 1120px; margin: 28px auto 52px; padding: 0 20px; }
+        .v4-main { max-width: 1120px; margin: 28px auto 56px; padding: 0 20px; }
+
+        .shop-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.18s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(18, 184, 62, 0.16);
+            border-color: rgba(18, 184, 62, 0.4);
+            color: var(--np-green-soft);
+        }
+
+        .cart-summary-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: 4px;
+            padding: 9px 14px;
+            font-size: 12.5px;
+            color: #d4dcd7;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-summary-bar strong { color: var(--np-green-bright); }
+
         .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 
         .v4-card {
@@ -109,6 +153,7 @@
         }
 
         .v4-card-body { padding: 22px; }
+
         .v4-pill {
             display: inline-flex;
             align-items: center;
@@ -124,19 +169,49 @@
         }
 
         .v4-card h2 { margin: 0 0 8px; font-size: 17px; font-weight: 700; color: #ffffff; }
-        .v4-card p { margin: 0; font-size: 13px; color: #c4ceca; line-height: 1.6; }
+        .v4-card p { margin: 0 0 14px; font-size: 13px; color: #c4ceca; line-height: 1.6; }
+        .item-price { font-size: 16px; font-weight: 800; color: var(--np-green-soft); }
 
         .v4-card-bottom {
-            padding: 14px 22px;
+            padding: 12px 22px;
             background: var(--bg-card-bottom);
             border-top: 1px solid var(--border-line);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 12.5px;
-            color: var(--np-green-soft);
-            font-weight: 600;
+            gap: 10px;
         }
+
+        .add-btn {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 4px;
+            border: 1px solid rgba(18, 184, 62, 0.38);
+            background: rgba(18, 184, 62, 0.14);
+            color: var(--np-green-soft);
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.18s ease;
+        }
+
+        .add-btn:hover {
+            background: var(--np-green);
+            color: #09120b;
+        }
+
+        .shop-note {
+            margin-top: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: 4px;
+            padding: 18px 22px;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .shop-note strong { color: var(--np-green-soft); }
 
         .v4-footer {
             background: #111314;
@@ -173,52 +248,112 @@
         <div class="v4-hero-content">
             <img src="logo.png?v=3" alt="NextProject Logó" class="v4-hero-logo">
             <h1>NextProject — Prémium Shop</h1>
-            <p>Támogatói információk és csomagok áttekintése a 2027-es indulásra hangolva</p>
+            <p>Támogatói csomagok és információk a 2027-es indulásra hangolva</p>
         </div>
     </header>
 
     <main class="v4-main">
-        <div class="shop-grid">
-            <article class="v4-card">
+        <div class="shop-toolbar">
+            <div class="filter-group">
+                <button type="button" class="filter-btn active" data-filter="all">Összes</button>
+                <button type="button" class="filter-btn" data-filter="tamogatoi">Támogatói csomag</button>
+                <button type="button" class="filter-btn" data-filter="kiegeszito">Kiegészítő</button>
+            </div>
+
+            <div class="cart-summary-bar">
+                <i class="fa-solid fa-basket-shopping" style="color: var(--np-green-soft);"></i>
+                <span>Kiválasztva: <strong id="cartCount">0</strong> tétel</span>
+                <span>•</span>
+                <span>Összesen: <strong id="cartTotal">0 Ft</strong></span>
+                <button type="button" id="clearCartBtn" class="filter-btn" style="padding: 4px 10px; font-size: 11.5px;">Törlés</button>
+            </div>
+        </div>
+
+        <div class="shop-grid" id="shopGrid">
+            <article class="v4-card" data-category="tamogatoi">
                 <div class="v4-card-body">
-                    <span class="v4-pill">Alap csomag</span>
+                    <span class="v4-pill">Támogatói csomag</span>
                     <h2>Támogató I.</h2>
-                    <p>A projekt működését és a fejlesztési környezet fenntartását támogató belépő szintű csomag.</p>
+                    <p>Alap támogatói csomag a NextProject szerver és a webes/UCP infrastruktúra fenntartásához.</p>
+                    <div class="item-price">1 500 Ft</div>
                 </div>
                 <div class="v4-card-bottom">
-                    <span>2027-es rajt után érvényes</span>
-                    <span>NextProject</span>
+                    <button type="button" class="add-btn" data-name="Támogató I." data-price="1500">Kosárba teszem</button>
                 </div>
             </article>
 
-            <article class="v4-card">
+            <article class="v4-card" data-category="tamogatoi">
                 <div class="v4-card-body">
-                    <span class="v4-pill">Közösségi</span>
+                    <span class="v4-pill">Támogatói csomag</span>
                     <h2>Támogató II.</h2>
-                    <p>Bővített támogatói csomag a szerver és a közösségi infrastruktúra fejlesztésének támogatásához.</p>
+                    <p>Bővített támogatói csomag a fejlesztés és a közösségi rendszerek támogatásához.</p>
+                    <div class="item-price">3 000 Ft</div>
                 </div>
                 <div class="v4-card-bottom">
-                    <span>2027-es rajt után érvényes</span>
-                    <span>NextProject</span>
+                    <button type="button" class="add-btn" data-name="Támogató II." data-price="3000">Kosárba teszem</button>
                 </div>
             </article>
 
-            <article class="v4-card">
+            <article class="v4-card" data-category="kiegeszito">
                 <div class="v4-card-body">
-                    <span class="v4-pill">Kiemelt</span>
-                    <h2>Támogató III.</h2>
-                    <p>Kiemelt támogatói csomag azok számára, akik nagyobb mértékben járulnak hozzá a NextProject építéséhez.</p>
+                    <span class="v4-pill">Kiegészítő</span>
+                    <h2>Egyedi azonosító / jelvény</h2>
+                    <p>Kiegészítő támogatói tétel a közösségi és játékbeli megjelenéshez a 2027-es rajt után.</p>
+                    <div class="item-price">2 000 Ft</div>
                 </div>
                 <div class="v4-card-bottom">
-                    <span>2027-es rajt után érvényes</span>
-                    <span>NextProject</span>
+                    <button type="button" class="add-btn" data-name="Egyedi azonosító / jelvény" data-price="2000">Kosárba teszem</button>
                 </div>
             </article>
+        </div>
+
+        <div class="shop-note">
+            <strong>Megjegyzés:</strong> A feltüntetett csomagok és árak tájékoztató / előkészítő jellegűek a 2027-es NextProject induláshoz igazítva; az éles fizetési és jóváírási folyamat a végleges rendszerrel együtt kerül élesítésre.
         </div>
     </main>
 
     <footer class="v4-footer">
         © 2026–2027 NextProject — Minden jog fenntartva! • <a href="mailto:support@nextproject.hu">support@nextproject.hu</a>
     </footer>
+
+    <script>
+        const filterBtns = document.querySelectorAll(".filter-btn[data-filter]");
+        const cards = document.querySelectorAll("#shopGrid .v4-card");
+        const addBtns = document.querySelectorAll(".add-btn");
+        const cartCountEl = document.getElementById("cartCount");
+        const cartTotalEl = document.getElementById("cartTotal");
+        const clearCartBtn = document.getElementById("clearCartBtn");
+
+        let count = 0;
+        let total = 0;
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                const filter = btn.dataset.filter;
+                cards.forEach(card => {
+                    card.style.display = (filter === "all" || card.dataset.category === filter) ? "flex" : "none";
+                });
+            });
+        });
+
+        addBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const price = Number(btn.dataset.price || 0);
+                count += 1;
+                total += price;
+                cartCountEl.textContent = count;
+                cartTotalEl.textContent = `${total.toLocaleString("hu-HU")} Ft`;
+            });
+        });
+
+        clearCartBtn.addEventListener("click", () => {
+            count = 0;
+            total = 0;
+            cartCountEl.textContent = "0";
+            cartTotalEl.textContent = "0 Ft";
+        });
+    </script>
 </body>
 </html>
