@@ -3,37 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sledge County Roleplay — SLEDGE-GAME</title>
-    <meta name="description" content="Közösség, hírek, szabályzat és prémium shop a Sledge County Roleplay szerverhez.">
-    <meta name="theme-color" content="#e03142">
+    <title>NextProject — MTA:SA Roleplay</title>
+    <meta name="description" content="Közösség, hírek, szabályzat és prémium shop a NextProject szerverhez. Nyitás: 2027.">
+    <meta name="theme-color" content="#12b83e">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Sledge County Roleplay">
-    <meta property="og:title" content="Sledge County Roleplay — SLEDGE-GAME">
-    <meta property="og:description" content="Közösség, hírek, szabályzat és prémium shop a Sledge County Roleplay szerverhez.">
+    <meta property="og:site_name" content="NextProject">
+    <meta property="og:title" content="NextProject — MTA:SA Roleplay">
+    <meta property="og:description" content="Közösség, hírek, szabályzat és prémium shop a NextProject szerverhez. Nyitás: 2027.">
     <meta property="og:url" content="https://www.sledge-game.hu/">
-    <meta property="og:image" content="https://www.sledge-game.hu/logo.png?v=2">
-    <meta property="og:image:alt" content="Sledge County Roleplay Logó">
+    <meta property="og:image" content="https://www.sledge-game.hu/logo.png?v=3">
+    <meta property="og:image:alt" content="NextProject Logó">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Sledge County Roleplay — SLEDGE-GAME">
-    <meta name="twitter:description" content="Közösség, hírek, szabályzat és prémium shop a Sledge County Roleplay szerverhez.">
-    <meta name="twitter:image" content="https://www.sledge-game.hu/logo.png?v=2">
-    <link rel="icon" type="image/png" href="logo.png?v=2">
-    <link rel="apple-touch-icon" href="logo.png?v=2">
+    <meta name="twitter:title" content="NextProject — MTA:SA Roleplay">
+    <meta name="twitter:description" content="Közösség, hírek, szabályzat és prémium shop a NextProject szerverhez. Nyitás: 2027.">
+    <meta name="twitter:image" content="https://www.sledge-game.hu/logo.png?v=3">
+    <link rel="icon" type="image/png" href="logo.png?v=3">
+    <link rel="apple-touch-icon" href="logo.png?v=3">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --rp-red: #e03142;
-            --rp-red-dark: #8f1622;
-            --rp-red-glow: rgba(224, 49, 66, 0.28);
-            --rp-mint: #76ffdc;
-            --rp-gold: #ffd166;
+            --np-green: #12b83e;
+            --np-green-bright: #26df58;
+            --np-green-soft: #6ef08f;
+            --np-green-dark: #0a6e24;
+            --np-green-glow: rgba(18, 184, 62, 0.28);
+            --np-mint: #6ef08f;
+            --np-accent-soft: #9bf7b2;
         }
 
         /* Felső sáv */
         .navbar {
-            background: rgba(14, 18, 22, 0.78) !important;
+            background: rgba(12, 15, 13, 0.82) !important;
             backdrop-filter: blur(8px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
             box-shadow: none !important;
@@ -50,9 +52,9 @@
         }
 
         .snow-toggle-btn {
-            background: rgba(224, 49, 66, 0.16);
-            border: 1px solid rgba(224, 49, 66, 0.42);
-            color: #ff9aa3;
+            background: rgba(18, 184, 62, 0.16);
+            border: 1px solid rgba(18, 184, 62, 0.42);
+            color: var(--np-green-soft);
             padding: 5px 11px;
             border-radius: 6px;
             font-family: 'Inter', sans-serif;
@@ -66,8 +68,8 @@
         }
 
         .snow-toggle-btn:hover {
-            background: rgba(224, 49, 66, 0.28);
-            border-color: #ff6b78;
+            background: rgba(18, 184, 62, 0.28);
+            border-color: var(--np-green-bright);
             color: #ffffff;
         }
 
@@ -77,7 +79,7 @@
             color: #94a3b8;
         }
 
-        /* Hero szekció a képhez igazítva */
+        /* Hero szekció */
         .hero {
             height: 430px !important;
             padding-top: 64px;
@@ -85,22 +87,22 @@
         }
 
         .hero-bg {
-            filter: brightness(0.35) contrast(1.08) hue-rotate(-12deg) saturate(1.15) !important;
+            filter: brightness(0.32) contrast(1.08) hue-rotate(78deg) saturate(1.2) !important;
         }
 
         .hero-gradient {
             background: linear-gradient(
                 180deg,
-                rgba(16, 22, 24, 0.45) 0%,
-                rgba(38, 16, 21, 0.62) 55%,
-                #181c22 100%
+                rgba(10, 14, 11, 0.5) 0%,
+                rgba(12, 34, 18, 0.65) 55%,
+                #121614 100%
             ) !important;
         }
 
         .hero-logo {
-            width: 82px !important;
+            width: 86px !important;
             margin-bottom: 16px !important;
-            filter: drop-shadow(0 0 18px var(--rp-red-glow)) !important;
+            filter: drop-shadow(0 0 18px var(--np-green-glow)) !important;
             animation: none !important;
         }
 
@@ -112,7 +114,7 @@
         }
 
         .hero h1 .mint {
-            color: #ff5c6c !important;
+            color: var(--np-green-bright) !important;
         }
 
         .hero .subtitle {
@@ -123,7 +125,7 @@
             opacity: 0.85 !important;
         }
 
-        /* Kétkártyás fő blokk a képen látható elrendezésben */
+        /* Kétkártyás fő blokk */
         .main-wrapper {
             max-width: 1140px;
             margin: -24px auto 48px !important;
@@ -136,9 +138,9 @@
         }
 
         .server-card {
-            background: #14171c !important;
+            background: #121513 !important;
             border: 1px solid rgba(255, 255, 255, 0.06) !important;
-            border-top: 2px solid rgba(224, 49, 66, 0.55) !important;
+            border-top: 2px solid rgba(18, 184, 62, 0.6) !important;
             border-radius: 6px !important;
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
         }
@@ -158,15 +160,15 @@
             color: #f1f5f9 !important;
         }
 
-        .status-pill.red-live {
-            background: rgba(224, 49, 66, 0.16) !important;
-            color: #ff7a86 !important;
-            border: 1px solid rgba(224, 49, 66, 0.36) !important;
+        .status-pill.green-live {
+            background: rgba(18, 184, 62, 0.16) !important;
+            color: var(--np-green-soft) !important;
+            border: 1px solid rgba(18, 184, 62, 0.36) !important;
         }
 
-        .status-pill.red-live .dot {
-            background: #ff4d5e !important;
-            box-shadow: 0 0 8px rgba(255, 77, 94, 0.7) !important;
+        .status-pill.green-live .dot {
+            background: var(--np-green-bright) !important;
+            box-shadow: 0 0 8px rgba(38, 223, 88, 0.75) !important;
         }
 
         .card-emblem {
@@ -174,8 +176,8 @@
         }
 
         .card-logo-img {
-            width: 84px !important;
-            filter: drop-shadow(0 0 14px rgba(224, 49, 66, 0.25)) !important;
+            width: 86px !important;
+            filter: drop-shadow(0 0 14px rgba(18, 184, 62, 0.25)) !important;
         }
 
         .chart-box {
@@ -209,8 +211,8 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            background: #101318;
-            border: 1px solid rgba(224, 49, 66, 0.22);
+            background: #0e110f;
+            border: 1px solid rgba(18, 184, 62, 0.24);
             border-radius: 6px;
             padding: 9px 13px;
             font-size: 12.5px;
@@ -218,22 +220,22 @@
         }
 
         .timer-pill-row strong {
-            color: #ff7a86;
+            color: var(--np-green-soft);
             font-variant-numeric: tabular-nums;
             font-size: 13px;
         }
 
-        .timer-pill-row.gold-row {
-            border-color: rgba(255, 209, 102, 0.22);
+        .timer-pill-row.stage-row {
+            border-color: rgba(18, 184, 62, 0.16);
         }
 
-        .timer-pill-row.gold-row strong {
-            color: var(--rp-gold);
+        .timer-pill-row.stage-row strong {
+            color: var(--np-accent-soft);
         }
 
         .card-actions.three-col-actions {
             grid-template-columns: repeat(3, 1fr) !important;
-            background: #111419 !important;
+            background: #0e110f !important;
             border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
             padding: 13px 10px !important;
         }
@@ -252,12 +254,12 @@
 
         .card-actions.three-col-actions .action-btn:hover,
         .card-actions.three-col-actions .action-btn:hover i {
-            color: #ff6b78 !important;
+            color: var(--np-green-bright) !important;
         }
 
-        /* Kiemelések és GYIK sötét-piros összhangban */
+        /* Kiemelések és GYIK sötét-zöld összhangban */
         .highlights-section {
-            background: #14171c;
+            background: #121513;
             padding: 16px 20px 54px;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
@@ -271,9 +273,9 @@
         }
 
         .highlight-card {
-            background: #101318;
+            background: #0e110f;
             border: 1px solid rgba(255, 255, 255, 0.06);
-            border-top: 2px solid var(--rp-red);
+            border-top: 2px solid var(--np-green);
             border-radius: 6px;
             padding: 20px;
         }
@@ -291,7 +293,7 @@
         }
 
         .faq-section {
-            background: #12151a;
+            background: #101311;
             padding: 48px 20px 58px;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
@@ -305,9 +307,9 @@
         }
 
         .faq-item {
-            background: #161a20;
+            background: #141816;
             border: 1px solid rgba(255, 255, 255, 0.06);
-            border-left: 3px solid var(--rp-red);
+            border-left: 3px solid var(--np-green);
             border-radius: 6px;
             overflow: hidden;
         }
@@ -330,7 +332,7 @@
 
         .faq-item summary::after {
             content: "+";
-            color: #ff6b78;
+            color: var(--np-green-bright);
             font-size: 17px;
             font-weight: 700;
         }
@@ -370,7 +372,7 @@
     <!-- Felső navigáció -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="#" class="brand">Sledge County RP</a>
+            <a href="#" class="brand">NextProject</a>
 
             <div class="nav-right-group">
                 <ul class="nav-menu">
@@ -395,9 +397,9 @@
         <div class="hero-gradient"></div>
 
         <div class="hero-content">
-            <img src="logo.png?v=2" alt="Sledge County Roleplay Logó" class="hero-logo">
-            <h1>Üdvözlünk a <span class="mint">Sledge County Roleplay</span> oldalán!</h1>
-            <p class="subtitle">SLEDGE-GAME ROLEPLAY • KARÁCSONYI NYITÁS: DEC. 25–26.</p>
+            <img src="logo.png?v=3" alt="NextProject Logó" class="hero-logo">
+            <h1>Üdvözlünk a <span class="mint">NextProject</span> oldalán!</h1>
+            <p class="subtitle">NEXTPROJECT ROLEPLAY • FEJLESZTÉS ALATT • NYITÁS: 2027</p>
         </div>
     </header>
 
@@ -408,14 +410,14 @@
             <!-- Bal kártya: Főszerver státusz és grafikon -->
             <div class="server-card">
                 <div class="card-header">
-                    <h2>Sledge County RP</h2>
-                    <span class="status-pill red-live" id="status-pill">
-                        <span class="dot"></span> <span id="status-text">Dec. 25–26.</span>
+                    <h2>NextProject</h2>
+                    <span class="status-pill green-live" id="status-pill">
+                        <span class="dot"></span> <span id="status-text">2027</span>
                     </span>
                 </div>
 
                 <div class="card-emblem">
-                    <img src="logo.png?v=2" alt="Sledge County RP" class="card-logo-img">
+                    <img src="logo.png?v=3" alt="NextProject" class="card-logo-img">
                 </div>
 
                 <div class="chart-box">
@@ -429,7 +431,7 @@
                 <div class="card-actions three-col-actions">
                     <a href="https://discord.gg/sledgemta" target="_blank" rel="noopener noreferrer" class="action-btn">
                         <i class="fa-brands fa-discord"></i>
-                        <span>SledgeMTA</span>
+                        <span>Discord</span>
                     </a>
                     <a href="shop.html" class="action-btn">
                         <i class="fa-solid fa-coins"></i>
@@ -442,27 +444,27 @@
                 </div>
             </div>
 
-            <!-- Jobb kártya: Karácsonyi start, adventi visszaszámláló és közösség -->
+            <!-- Jobb kártya: 2027-es rajt és fejlesztési státusz -->
             <div class="server-card">
                 <div class="card-header">
-                    <h2>Ünnepi Rajt & Advent</h2>
-                    <span class="status-pill red-live">
-                        <span class="dot"></span> <span>Piros Téma</span>
+                    <h2>2027-es Rajt</h2>
+                    <span class="status-pill green-live">
+                        <span class="dot"></span> <span>Zöld Téma</span>
                     </span>
                 </div>
 
                 <div class="card-emblem">
-                    <img src="logo.png?v=2" alt="SledgeMTA Közösség" class="card-logo-img">
+                    <img src="logo.png?v=3" alt="NextProject Közösség" class="card-logo-img">
                 </div>
 
                 <div class="secondary-summary-box">
                     <div class="timer-pill-row">
-                        <span>Karácsonyi nyitásig:</span>
+                        <span>2027-ig hátralévő idő:</span>
                         <strong id="countdownTimer">--:--:--:--</strong>
                     </div>
-                    <div class="timer-pill-row gold-row">
-                        <span id="adventLabel">Következő adventi vasárnapig:</span>
-                        <strong id="adventTimer">--:--:--:--</strong>
+                    <div class="timer-pill-row stage-row">
+                        <span>Státusz:</span>
+                        <strong>Fejlesztés alatt (2027)</strong>
                     </div>
                 </div>
 
@@ -489,16 +491,16 @@
     <section class="highlights-section" id="nyitas">
         <div class="highlights-grid">
             <article class="highlight-card">
-                <h3>Karácsonyi nyitás (dec. 25–26.)</h3>
-                <p>Ünnepi hangulat, szezonális események és meglepetések a Sledge County Roleplay rajtján.</p>
+                <h3>Tervezett nyitás: 2027</h3>
+                <p>Alapos, stabil felépítéssel és letisztult rendszerekkel készül a NextProject a 2027-es rajtra.</p>
             </article>
             <article class="highlight-card">
-                <h3>SledgeMTA Discord közösség</h3>
-                <p>Minden frissítés, bejelentés és support a megszokott SledgeMTA Discord szerveren érhető el.</p>
+                <h3>Közösség és hírek</h3>
+                <p>A fejlesztési naplók, bejelentések és friss információk a hírek oldalon és a közösségi csatornákon érhetők el.</p>
             </article>
             <article class="highlight-card">
-                <h3>Prémium Shop & PP</h3>
-                <p>VIP rangok, csomagok és külön Prémium Pont feltöltések a gyorsabb haladáshoz a nyitástól.</p>
+                <h3>Prémium Shop & Támogatás</h3>
+                <p>A szerver működését és fejlesztését támogató csomagok és információk a Prémium Shop menüpontban találhatók.</p>
             </article>
         </div>
     </section>
@@ -510,8 +512,8 @@
                 <div class="monitor-preview">
                     <div class="monitor-frame">
                         <div class="monitor-screen">
-                            <img src="logo.png?v=2" alt="Sledge County Roleplay" class="screen-logo">
-                            <span>Sledge County RP • MTA:SA</span>
+                            <img src="logo.png?v=3" alt="NextProject" class="screen-logo">
+                            <span>NextProject • MTA:SA</span>
                         </div>
                     </div>
                     <div class="monitor-stand"></div>
@@ -520,7 +522,7 @@
 
                 <div class="client-card">
                     <h2>Csatlakozás MTA:SA-ból</h2>
-                    <p class="subtitle">Légy részese a Sledge County Roleplay közösségének!</p>
+                    <p class="subtitle">Légy részese a NextProject közösségének!</p>
                     <p class="desc">A játék hagyományos MTA:SA klienssel fut, külön saját kliens telepítése nélkül.</p>
                     
                     <ol class="install-steps">
@@ -570,12 +572,12 @@
         <h2 class="section-title">Gyakori kérdések</h2>
         <div class="faq-list">
             <details class="faq-item">
-                <summary>Mikor indul a Sledge County Roleplay?</summary>
-                <div class="faq-answer">A tervek szerint december 25–26-án, az ünnepi időszakban rajtol a szerver. A részleteket a SledgeMTA Discord szerveren és az oldalon is megosztjuk.</div>
+                <summary>Mikor indul a NextProject?</summary>
+                <div class="faq-answer">A tervek szerint 2027-ben rajtol a szerver. A pontos dátumot és a fejlesztési mérföldköveket az oldalon és a közösségi csatornákon tesszük közzé.</div>
             </details>
             <details class="faq-item">
-                <summary>Maradt a Discord szerver neve SledgeMTA?</summary>
-                <div class="faq-answer">Igen, a szerver neve Sledge County Roleplay, a Discord szerver pedig továbbra is SledgeMTA néven működik.</div>
+                <summary>Hogyan követhetem a fejlesztést?</summary>
+                <div class="faq-answer">A <strong>Hírek</strong> menüpontban és a közösségi felületeken osztjuk meg az aktuális haladást és bejelentéseket.</div>
             </details>
             <details class="faq-item">
                 <summary>Ki tudom kapcsolni a hóesést az oldalon?</summary>
@@ -587,7 +589,7 @@
     <!-- Közösségi média sáv -->
     <section class="social-banner" id="kozosseg">
         <div class="container social-grid">
-            <a href="https://discord.gg/sledgemta" target="_blank" rel="noopener noreferrer" class="social-circle discord" aria-label="SledgeMTA Discord">
+            <a href="https://discord.gg/sledgemta" target="_blank" rel="noopener noreferrer" class="social-circle discord" aria-label="NextProject Discord">
                 <i class="fa-brands fa-discord"></i>
             </a>
             <a href="https://www.tiktok.com/@sledgemta?lang=hu-HU" target="_blank" rel="noopener noreferrer" class="social-circle tiktok" aria-label="TikTok">
@@ -599,7 +601,7 @@
     <!-- Lábléc -->
     <footer class="site-footer">
         <div class="container">
-            <p class="copyright">© 2026 Sledge County Roleplay (SLEDGE-GAME) — Discord: SledgeMTA • Minden jog fenntartva!</p>
+            <p class="copyright">© 2026–2027 NextProject — Minden jog fenntartva!</p>
             <p class="contact-line">
                 <i class="fa-solid fa-envelope"></i> Kapcsolatfelvétel: <a href="mailto:support@sledge-game.hu">support@sledge-game.hu</a>
             </p>
@@ -609,19 +611,7 @@
     <canvas id="snow-canvas"></canvas>
     <script src="script.js"></script>
     <script>
-        const targetDate = new Date(2026, 11, 25, 18, 0, 0).getTime();
-
-        function getAdventSundays(year) {
-            const xmas = new Date(year, 11, 25);
-            const xmasDay = xmas.getDay();
-            const offsetToFourthSunday = xmasDay === 0 ? -7 : -xmasDay;
-            const fourthSunday = new Date(year, 11, 25 + offsetToFourthSunday, 0, 0, 0);
-            return [0, 1, 2, 3].map((i) => ({
-                index: i + 1,
-                start: new Date(fourthSunday.getFullYear(), fourthSunday.getMonth(), fourthSunday.getDate() - (3 - i) * 7, 0, 0, 0).getTime(),
-                end: new Date(fourthSunday.getFullYear(), fourthSunday.getMonth(), fourthSunday.getDate() - (3 - i) * 7, 23, 59, 59, 999).getTime()
-            }));
-        }
+        const targetDate = new Date(2027, 0, 1, 18, 0, 0).getTime();
 
         function formatSpan(diff) {
             const safe = Math.max(0, diff);
@@ -632,51 +622,19 @@
             return `${d}n ${String(h).padStart(2, "0")}ó ${String(m).padStart(2, "0")}p ${String(s).padStart(2, "0")}mp`;
         }
 
-        function updateAdventCountdown() {
-            const labelEl = document.getElementById("adventLabel");
-            const timerEl = document.getElementById("adventTimer");
-            if (!labelEl || !timerEl) return;
-
-            const now = Date.now();
-            const currentYear = new Date(now).getFullYear();
-            const sundays = getAdventSundays(currentYear);
-
-            const activeSunday = sundays.find((s) => now >= s.start && now <= s.end);
-            if (activeSunday) {
-                labelEl.textContent = `${activeSunday.index}. adventi vasárnap:`;
-                timerEl.textContent = formatSpan(activeSunday.end - now);
-                return;
-            }
-
-            const nextSunday = sundays.find((s) => now < s.start);
-            if (nextSunday) {
-                labelEl.textContent = `${nextSunday.index}. adventi vasárnapig:`;
-                timerEl.textContent = formatSpan(nextSunday.start - now);
-                return;
-            }
-
-            const firstNextYear = getAdventSundays(currentYear + 1)[0];
-            labelEl.textContent = `1. adventi vasárnapig:`;
-            timerEl.textContent = formatSpan(firstNextYear.start - now);
-        }
-
         function updateCountdown() {
             const el = document.getElementById("countdownTimer");
             if (!el) return;
             const diff = targetDate - Date.now();
             if (diff <= 0) {
-                el.textContent = "ELINDULT!";
+                el.textContent = "2027 ELKEZDŐDÖTT!";
                 return;
             }
             el.textContent = formatSpan(diff);
         }
 
         updateCountdown();
-        updateAdventCountdown();
-        setInterval(() => {
-            updateCountdown();
-            updateAdventCountdown();
-        }, 1000);
+        setInterval(updateCountdown, 1000);
 
         function isSnowEnabled() {
             const snow = document.getElementById("snow-canvas");
