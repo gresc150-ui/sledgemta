@@ -7,97 +7,158 @@
     <meta name="theme-color" content="#12b83e">
     <link rel="icon" type="image/png" href="logo.png?v=3">
     <link rel="apple-touch-icon" href="logo.png?v=3">
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
+            --bg-page: #181a1b;
+            --bg-card: #1d2022;
+            --bg-card-bottom: #17191b;
+            --border-line: rgba(255, 255, 255, 0.06);
             --np-green: #12b83e;
             --np-green-bright: #26df58;
             --np-green-soft: #6ef08f;
             --np-green-dark: #0a6e24;
-            --np-gold: #ffd166;
-            --np-silver: #cbd5e1;
+            --np-green-glow: rgba(18, 184, 62, 0.25);
+            --text-main: #e6ece8;
+            --text-muted: #98a29c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            background: #0c0f0d;
-            color: #f1f5f9;
-            font-family: 'Inter', sans-serif;
             margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
         }
 
-        .navbar {
-            background: rgba(12, 15, 13, 0.92) !important;
-            border-bottom: 1px solid rgba(18, 184, 62, 0.25) !important;
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
-        .navbar::after {
-            display: none !important;
+        .v4-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            height: 54px;
+            background: rgba(14, 18, 16, 0.88);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-line);
         }
 
-        .nav-menu a.nav-accent {
-            color: var(--np-green-soft) !important;
-            background-color: rgba(18, 184, 62, 0.12) !important;
-            border: 1px solid rgba(18, 184, 62, 0.32) !important;
+        .v4-nav-inner {
+            max-width: 1180px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
-        .shop-hero {
-            padding: 112px 24px 40px;
-            text-align: center;
-            background: linear-gradient(
-                180deg,
-                rgba(18, 184, 62, 0.18) 0%,
-                rgba(14, 24, 17, 0.65) 55%,
-                #0c0f0d 100%
-            );
-            border-bottom: 1px solid rgba(18, 184, 62, 0.2);
-        }
-
-        .shop-hero h1 {
-            font-size: 32px;
-            font-weight: 800;
-            margin-bottom: 8px;
+        .v4-brand {
+            font-size: 15px;
+            font-weight: 700;
             color: #ffffff;
         }
 
-        .shop-hero h1 .mint {
-            color: var(--np-green-bright);
-            text-shadow: 0 0 22px rgba(18, 184, 62, 0.35);
+        .v4-menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 22px;
         }
 
-        .shop-hero p {
-            color: #94a3b8;
-            font-size: 13.5px;
-            max-width: 660px;
-            margin: 0 auto 20px;
-        }
-
-        .shop-back-btn {
+        .v4-menu a {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 9px 15px;
-            border-radius: 6px;
-            background: #121614;
-            border: 1px solid rgba(18, 184, 62, 0.35);
-            color: #f1f5f9;
-            text-decoration: none;
+            gap: 6px;
             font-size: 13px;
-            font-weight: 600;
-            transition: 0.2s ease;
+            font-weight: 500;
+            color: #cbd3ce;
+            transition: color 0.18s ease;
         }
 
-        .shop-back-btn:hover {
-            border-color: var(--np-green-bright);
+        .v4-menu a:hover {
+            color: #ffffff;
+        }
+
+        .v4-menu a.shop-link {
             color: var(--np-green-soft);
+            font-weight: 600;
+        }
+
+        .v4-hero {
+            position: relative;
+            height: 250px;
+            margin-top: -54px;
+            padding-top: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(18, 184, 62, 0.22), transparent 62%),
+                linear-gradient(180deg, #0d1912 0%, #132219 55%, #181a1b 100%);
+        }
+
+        .v4-hero::before {
+            content: "NEXTPROJECT";
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%) scaleY(0.72);
+            font-size: 64px;
+            font-weight: 900;
+            letter-spacing: 12px;
+            color: rgba(18, 184, 62, 0.08);
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .v4-hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .v4-hero-logo {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 12px var(--np-green-glow));
+        }
+
+        .v4-hero h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .v4-hero p {
+            margin: 6px 0 0;
+            font-size: 13px;
+            color: var(--text-muted);
         }
 
         .shop-main {
-            max-width: 1200px;
+            max-width: 1120px;
             width: 100%;
-            margin: 34px auto 64px;
-            padding: 0 24px;
+            margin: 28px auto 56px;
+            padding: 0 20px;
         }
 
         .vip-grid {
@@ -108,37 +169,31 @@
         }
 
         .vip-card {
-            background: #121614;
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 8px;
-            padding: 26px 22px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: 4px;
+            padding: 24px 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .vip-card::before,
-        .vip-card::after {
-            display: none !important;
+            transition: transform 0.22s ease, border-color 0.22s ease;
         }
 
         .vip-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-3px);
             border-color: var(--tier-color);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
         }
 
         .vip-badge {
             position: absolute;
-            top: -11px;
-            right: 16px;
-            font-size: 11px;
+            top: -10px;
+            right: 14px;
+            font-size: 10.5px;
             font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 20px;
+            padding: 3px 9px;
+            border-radius: 999px;
             letter-spacing: 0.4px;
             text-transform: uppercase;
         }
@@ -161,7 +216,7 @@
         .vip-emerald {
             --tier-color: #12b83e;
             --tier-bg: rgba(18, 184, 62, 0.18);
-            border-color: rgba(18, 184, 62, 0.36);
+            border-color: rgba(18, 184, 62, 0.34);
         }
 
         .vip-diamond .vip-badge {
@@ -175,100 +230,99 @@
         }
 
         .vip-icon-wrap {
-            width: 54px;
-            height: 54px;
-            border-radius: 10px;
+            width: 52px;
+            height: 52px;
+            border-radius: 8px;
             background: var(--tier-bg);
             color: var(--tier-color);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 23px;
-            margin-top: 6px;
-            margin-bottom: 16px;
+            font-size: 22px;
+            margin-top: 4px;
+            margin-bottom: 14px;
             border: 1px solid var(--tier-color);
-            box-shadow: 0 0 18px color-mix(in srgb, var(--tier-color) 25%, transparent);
         }
 
         .vip-title {
-            font-size: 19px;
+            margin: 0 0 4px;
+            font-size: 18px;
             font-weight: 800;
             color: #ffffff;
-            margin-bottom: 4px;
         }
 
         .vip-duration {
+            margin: 0 0 14px;
             font-size: 12px;
-            color: #94a3b8;
-            margin-bottom: 14px;
+            color: var(--text-muted);
         }
 
         .vip-price-wrap {
-            margin-bottom: 18px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-line);
         }
 
         .vip-price {
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 800;
             color: var(--tier-color);
         }
 
         .vip-price span {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 500;
-            color: #94a3b8;
+            color: var(--text-muted);
         }
 
         .vip-features {
             list-style: none;
             padding: 0;
+            margin: 0 0 20px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            margin-bottom: 24px;
+            gap: 9px;
             flex: 1;
         }
 
         .vip-features li {
-            font-size: 13px;
+            font-size: 12.5px;
             color: #cbd5e1;
             display: flex;
             align-items: flex-start;
-            gap: 9px;
+            gap: 8px;
             line-height: 1.45;
         }
 
         .vip-features li i {
             color: var(--tier-color);
             margin-top: 3px;
-            font-size: 12px;
+            font-size: 11.5px;
             flex-shrink: 0;
         }
 
         .btn-buy-vip {
             width: 100%;
-            padding: 12px 14px;
+            padding: 11px 13px;
             border: 1px solid var(--tier-color);
             background: var(--tier-bg);
             color: #ffffff;
             font-family: 'Inter', sans-serif;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
-            border-radius: 6px;
+            border-radius: 4px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: 0.2s ease;
+            transition: 0.18s ease;
         }
 
         .btn-buy-vip:hover {
-            background: linear-gradient(135deg, var(--np-green), var(--np-green-dark));
+            background: var(--np-green);
             border-color: var(--np-green-bright);
-            color: #ffffff;
+            color: #08120a;
         }
 
         .modal-overlay {
@@ -288,12 +342,12 @@
         }
 
         .modal-card {
-            background: #121614;
+            background: var(--bg-card);
             border: 1px solid rgba(18, 184, 62, 0.35);
-            border-radius: 8px;
+            border-radius: 6px;
             max-width: 440px;
             width: 100%;
-            padding: 26px 28px;
+            padding: 24px 26px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
         }
 
@@ -306,7 +360,7 @@
 
         .modal-header h3 {
             margin: 0;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
             color: #ffffff;
         }
@@ -314,21 +368,25 @@
         .modal-close {
             background: none;
             border: none;
-            color: #94a3b8;
+            color: var(--text-muted);
             font-size: 18px;
             cursor: pointer;
         }
 
+        .modal-close:hover {
+            color: #ffffff;
+        }
+
         .selected-pack-summary {
-            background: #0c0f0d;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 6px;
+            background: var(--bg-card-bottom);
+            border: 1px solid var(--border-line);
+            border-radius: 4px;
             padding: 12px 14px;
             margin-bottom: 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 13.5px;
+            font-size: 13px;
         }
 
         .selected-pack-summary strong {
@@ -336,12 +394,12 @@
         }
 
         .form-group {
-            margin-bottom: 14px;
+            margin-bottom: 13px;
         }
 
         .form-group label {
             display: block;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 600;
             color: #cbd5e1;
             margin-bottom: 6px;
@@ -351,34 +409,44 @@
         .form-group select {
             width: 100%;
             padding: 10px 12px;
-            background: #0c0f0d;
+            background: var(--bg-card-bottom);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 5px;
+            border-radius: 4px;
             color: #ffffff;
             font-family: 'Inter', sans-serif;
-            font-size: 13.5px;
-            box-sizing: border-box;
+            font-size: 13px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--np-green);
         }
 
         .modal-submit {
             width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, var(--np-green), var(--np-green-dark));
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 5px;
+            padding: 11px;
+            background: var(--np-green);
+            color: #08120a;
+            border: none;
+            border-radius: 4px;
             font-family: 'Inter', sans-serif;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             cursor: pointer;
             margin-top: 4px;
+            transition: 0.18s ease;
+        }
+
+        .modal-submit:hover {
+            background: var(--np-green-bright);
         }
 
         .order-result {
             display: none;
             margin-top: 14px;
             padding: 12px;
-            border-radius: 6px;
+            border-radius: 4px;
             background: rgba(18, 184, 62, 0.14);
             border: 1px solid rgba(18, 184, 62, 0.36);
             font-size: 12.5px;
@@ -391,6 +459,19 @@
             font-weight: 700;
         }
 
+        .v4-footer {
+            background: #111314;
+            border-top: 1px solid var(--border-line);
+            padding: 20px;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .v4-footer a {
+            color: var(--np-green-soft);
+        }
+
         @media (max-width: 1050px) {
             .vip-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -401,38 +482,39 @@
             .vip-grid {
                 grid-template-columns: 1fr;
             }
-            .shop-hero h1 {
-                font-size: 25px;
+            .v4-menu {
+                gap: 12px;
+                flex-wrap: wrap;
             }
         }
     </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="brand">NextProject</a>
-
-            <ul class="nav-menu">
+    <nav class="v4-nav">
+        <div class="v4-nav-inner">
+            <a href="index.html" class="v4-brand">NextProject</a>
+            <ul class="v4-menu">
                 <li><a href="hirek.html"><i class="fa-regular fa-newspaper"></i> Hírek</a></li>
                 <li><a href="index.html#kozosseg"><i class="fa-solid fa-users"></i> Közösség</a></li>
                 <li><a href="szabalyzat.html"><i class="fa-solid fa-book"></i> Szabályzat</a></li>
-                <li><a href="shop.html" class="nav-accent"><i class="fa-regular fa-gem"></i> Prémium Shop</a></li>
-                <li><a href="index.html#letoltes" class="nav-download"><i class="fa-solid fa-download"></i> MTA:SA Letöltése</a></li>
+                <li><a href="shop.html" class="shop-link"><i class="fa-regular fa-gem"></i> Prémium Shop</a></li>
+                <li><a href="index.html#letoltes"><i class="fa-solid fa-download"></i> Letöltés</a></li>
             </ul>
         </div>
     </nav>
 
-    <header class="shop-hero">
-        <h1><span class="mint">NextProject</span> VIP Rangok</h1>
-        <p>Válaszd ki a szintednek megfelelő VIP csomagot a 2027-es indulásra hangolva.</p>
-        <a href="index.html" class="shop-back-btn"><i class="fa-solid fa-arrow-left"></i> Vissza a főoldalra</a>
+    <header class="v4-hero">
+        <div class="v4-hero-content">
+            <img src="logo.png?v=3" alt="NextProject Logó" class="v4-hero-logo">
+            <h1>NextProject — VIP Rangok</h1>
+            <p>Válaszd ki a szintednek megfelelő VIP csomagot a 2027-es indulásra hangolva</p>
+        </div>
     </header>
 
     <main class="shop-main">
         <div class="vip-grid">
 
-            <!-- Ezüst VIP -->
             <div class="vip-card vip-silver">
                 <div>
                     <div class="vip-icon-wrap">
@@ -456,7 +538,6 @@
                 </button>
             </div>
 
-            <!-- Arany VIP -->
             <div class="vip-card vip-gold">
                 <div>
                     <div class="vip-icon-wrap">
@@ -480,7 +561,6 @@
                 </button>
             </div>
 
-            <!-- Gyémánt VIP -->
             <div class="vip-card vip-diamond">
                 <span class="vip-badge">Népszerű</span>
                 <div>
@@ -505,7 +585,6 @@
                 </button>
             </div>
 
-            <!-- Smaragd VIP -->
             <div class="vip-card vip-emerald">
                 <span class="vip-badge">Legjobb</span>
                 <div>
@@ -571,13 +650,8 @@
         </div>
     </div>
 
-    <footer class="site-footer">
-        <div class="container">
-            <p class="copyright">© 2026–2027 NextProject — Minden jog fenntartva!</p>
-            <p class="contact-line">
-                <i class="fa-solid fa-envelope"></i> Kapcsolatfelvétel: <a href="mailto:support@nextproject.hu">support@nextproject.hu</a>
-            </p>
-        </div>
+    <footer class="v4-footer">
+        © 2026–2027 NextProject — Minden jog fenntartva! • <a href="https://discord.gg/8nf4tAhmeb" target="_blank" rel="noopener noreferrer">Discord</a> • <a href="mailto:support@nextproject.hu">support@nextproject.hu</a>
     </footer>
 
     <script>
@@ -611,7 +685,7 @@
             resultBox.innerHTML =
                 `<strong>Kiválasztott VIP:</strong> ${currentPackName} (${currentPackPrice})<br>` +
                 `<strong>Karakternév:</strong> ${charName} • <strong>Fizetés:</strong> ${method}<br>` +
-                `Küldd el ezeket az adatokat a <a href="mailto:support@nextproject.hu?subject=NextProject%20VIP%20ig%C3%A9nyl%C3%A9s">support@nextproject.hu</a> címre (${email}).`;
+                `Küldd el ezeket az adatokat a <a href="mailto:support@nextproject.hu?subject=NextProject%20VIP%20ig%C3%A9nyl%C3%A9s">support@nextproject.hu</a> címre (${email}), vagy egyeztess a <a href="https://discord.gg/8nf4tAhmeb" target="_blank" rel="noopener noreferrer">NextProject Discordon</a>.`;
         }
 
         document.getElementById("vipModal").addEventListener("click", function (e) {
