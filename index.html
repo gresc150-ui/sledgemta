@@ -10,13 +10,13 @@
     <meta property="og:site_name" content="NextProject">
     <meta property="og:title" content="NextProject — MTA:SA Roleplay">
     <meta property="og:description" content="Közösség, hírek, szabályzat és prémium shop a NextProject szerverhez. Nyitás: 2027.">
-    <meta property="og:url" content="https://www.sledge-game.hu/">
-    <meta property="og:image" content="https://www.sledge-game.hu/logo.png?v=3">
+    <meta property="og:url" content="https://nextproject.hu/">
+    <meta property="og:image" content="https://nextproject.hu/logo.png?v=3">
     <meta property="og:image:alt" content="NextProject Logó">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="NextProject — MTA:SA Roleplay">
     <meta name="twitter:description" content="Közösség, hírek, szabályzat és prémium shop a NextProject szerverhez. Nyitás: 2027.">
-    <meta name="twitter:image" content="https://www.sledge-game.hu/logo.png?v=3">
+    <meta name="twitter:image" content="https://nextproject.hu/logo.png?v=3">
     <link rel="icon" type="image/png" href="logo.png?v=3">
     <link rel="apple-touch-icon" href="logo.png?v=3">
     <link rel="stylesheet" href="style.css">
@@ -24,20 +24,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
+            --np-bg: #0c0f0d;
+            --np-surface: #121614;
+            --np-surface-elevated: #161b18;
+            --np-border: rgba(255, 255, 255, 0.07);
             --np-green: #12b83e;
             --np-green-bright: #26df58;
             --np-green-soft: #6ef08f;
             --np-green-dark: #0a6e24;
             --np-green-glow: rgba(18, 184, 62, 0.28);
-            --np-mint: #6ef08f;
-            --np-accent-soft: #9bf7b2;
+            --np-text: #f1f5f9;
+            --np-muted: #94a3b8;
         }
 
-        /* Felső sáv */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--np-bg);
+            color: var(--np-text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Felső navigáció */
         .navbar {
-            background: rgba(12, 15, 13, 0.82) !important;
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+            background: rgba(12, 15, 13, 0.88) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--np-border) !important;
             box-shadow: none !important;
         }
 
@@ -45,72 +60,53 @@
             display: none !important;
         }
 
-        .nav-right-group {
-            display: flex;
-            align-items: center;
-            gap: 20px;
+        .brand {
+            color: #ffffff !important;
+            font-weight: 800;
+            letter-spacing: -0.02em;
         }
 
-        .snow-toggle-btn {
-            background: rgba(18, 184, 62, 0.16);
-            border: 1px solid rgba(18, 184, 62, 0.42);
-            color: var(--np-green-soft);
-            padding: 5px 11px;
-            border-radius: 6px;
-            font-family: 'Inter', sans-serif;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: 0.2s ease;
-        }
-
-        .snow-toggle-btn:hover {
-            background: rgba(18, 184, 62, 0.28);
-            border-color: var(--np-green-bright);
-            color: #ffffff;
-        }
-
-        .snow-toggle-btn.is-off {
-            background: rgba(148, 163, 184, 0.12);
-            border-color: rgba(148, 163, 184, 0.28);
-            color: #94a3b8;
+        .nav-menu a:hover,
+        .nav-menu a.nav-accent {
+            color: var(--np-green-soft) !important;
         }
 
         /* Hero szekció */
         .hero {
+            position: relative;
             height: 430px !important;
             padding-top: 64px;
-            border-bottom: none !important;
+            border-bottom: 1px solid var(--np-border) !important;
+            background:
+                radial-gradient(circle at 50% 22%, rgba(18, 184, 62, 0.18), transparent 55%),
+                linear-gradient(180deg, #0d120f 0%, #121614 100%) !important;
         }
 
         .hero-bg {
-            filter: brightness(0.32) contrast(1.08) hue-rotate(78deg) saturate(1.2) !important;
+            filter: brightness(0.28) contrast(1.1) hue-rotate(78deg) saturate(1.25) !important;
         }
 
         .hero-gradient {
             background: linear-gradient(
                 180deg,
-                rgba(10, 14, 11, 0.5) 0%,
-                rgba(12, 34, 18, 0.65) 55%,
+                rgba(10, 14, 11, 0.55) 0%,
+                rgba(12, 34, 18, 0.52) 55%,
                 #121614 100%
             ) !important;
         }
 
         .hero-logo {
-            width: 86px !important;
+            width: 88px !important;
             margin-bottom: 16px !important;
-            filter: drop-shadow(0 0 18px var(--np-green-glow)) !important;
+            filter: drop-shadow(0 0 22px var(--np-green-glow)) !important;
             animation: none !important;
         }
 
         .hero h1 {
-            font-size: 27px !important;
-            font-weight: 700 !important;
-            color: #f1f5f9;
-            letter-spacing: -0.01em;
+            font-size: 28px !important;
+            font-weight: 800 !important;
+            color: #ffffff;
+            letter-spacing: -0.02em;
         }
 
         .hero h1 .mint {
@@ -118,17 +114,17 @@
         }
 
         .hero .subtitle {
-            margin-top: 6px;
-            font-size: 11px !important;
-            letter-spacing: 2px !important;
-            color: #e2e8f0 !important;
-            opacity: 0.85 !important;
+            margin-top: 8px;
+            font-size: 11.5px !important;
+            letter-spacing: 2.2px !important;
+            color: #cbd5e1 !important;
+            opacity: 0.9 !important;
         }
 
         /* Kétkártyás fő blokk */
         .main-wrapper {
             max-width: 1140px;
-            margin: -24px auto 48px !important;
+            margin: -28px auto 48px !important;
             padding: 0 20px !important;
         }
 
@@ -138,11 +134,11 @@
         }
 
         .server-card {
-            background: #121513 !important;
-            border: 1px solid rgba(255, 255, 255, 0.06) !important;
-            border-top: 2px solid rgba(18, 184, 62, 0.6) !important;
-            border-radius: 6px !important;
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
+            background: var(--np-surface) !important;
+            border: 1px solid var(--np-border) !important;
+            border-top: 2px solid var(--np-green) !important;
+            border-radius: 8px !important;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48) !important;
         }
 
         .server-card::before,
@@ -155,13 +151,13 @@
         }
 
         .card-header h2 {
-            font-size: 14.5px !important;
+            font-size: 15px !important;
             font-weight: 700 !important;
-            color: #f1f5f9 !important;
+            color: #ffffff !important;
         }
 
         .status-pill.green-live {
-            background: rgba(18, 184, 62, 0.16) !important;
+            background: rgba(18, 184, 62, 0.15) !important;
             color: var(--np-green-soft) !important;
             border: 1px solid rgba(18, 184, 62, 0.36) !important;
         }
@@ -172,12 +168,12 @@
         }
 
         .card-emblem {
-            padding: 16px 0 8px !important;
+            padding: 18px 0 10px !important;
         }
 
         .card-logo-img {
-            width: 86px !important;
-            filter: drop-shadow(0 0 14px rgba(18, 184, 62, 0.25)) !important;
+            width: 88px !important;
+            filter: drop-shadow(0 0 16px rgba(18, 184, 62, 0.25)) !important;
         }
 
         .chart-box {
@@ -195,11 +191,11 @@
 
         .player-counter span {
             font-size: 11.5px !important;
-            color: #94a3b8 !important;
+            color: var(--np-muted) !important;
         }
 
         .secondary-summary-box {
-            padding: 6px 26px 18px;
+            padding: 8px 26px 20px;
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -211,10 +207,10 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            background: #0e110f;
+            background: #0e1210;
             border: 1px solid rgba(18, 184, 62, 0.24);
             border-radius: 6px;
-            padding: 9px 13px;
+            padding: 10px 14px;
             font-size: 12.5px;
             color: #cbd5e1;
         }
@@ -226,17 +222,17 @@
         }
 
         .timer-pill-row.stage-row {
-            border-color: rgba(18, 184, 62, 0.16);
+            border-color: rgba(255, 255, 255, 0.08);
         }
 
         .timer-pill-row.stage-row strong {
-            color: var(--np-accent-soft);
+            color: #ffffff;
         }
 
         .card-actions.three-col-actions {
             grid-template-columns: repeat(3, 1fr) !important;
-            background: #0e110f !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+            background: #0e1210 !important;
+            border-top: 1px solid var(--np-border) !important;
             padding: 13px 10px !important;
         }
 
@@ -244,7 +240,7 @@
             width: auto !important;
             gap: 5px !important;
             font-size: 11.5px !important;
-            color: #94a3b8 !important;
+            color: var(--np-muted) !important;
         }
 
         .card-actions.three-col-actions .action-btn i {
@@ -257,11 +253,11 @@
             color: var(--np-green-bright) !important;
         }
 
-        /* Kiemelések és GYIK sötét-zöld összhangban */
+        /* Kiemelések */
         .highlights-section {
-            background: #121513;
-            padding: 16px 20px 54px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--np-surface);
+            padding: 20px 20px 54px;
+            border-top: 1px solid var(--np-border);
         }
 
         .highlights-grid {
@@ -273,29 +269,48 @@
         }
 
         .highlight-card {
-            background: #0e110f;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: #0e1210;
+            border: 1px solid var(--np-border);
             border-top: 2px solid var(--np-green);
-            border-radius: 6px;
+            border-radius: 8px;
             padding: 20px;
         }
 
         .highlight-card h3 {
             font-size: 15px;
             color: #ffffff;
-            margin-bottom: 6px;
+            margin: 0 0 8px;
         }
 
         .highlight-card p {
             font-size: 13px;
-            color: #94a3b8;
+            color: var(--np-muted);
             line-height: 1.55;
+            margin: 0;
         }
 
+        /* Kliens blokk zöld hangsúllyal */
+        .client-section {
+            background: var(--np-bg);
+            border-top: 1px solid var(--np-border);
+        }
+
+        .btn-download {
+            background: var(--np-green) !important;
+            color: #08110a !important;
+            font-weight: 700 !important;
+        }
+
+        .btn-download:hover {
+            background: var(--np-green-bright) !important;
+            box-shadow: 0 0 20px var(--np-green-glow);
+        }
+
+        /* GYIK */
         .faq-section {
-            background: #101311;
-            padding: 48px 20px 58px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: #0f1311;
+            padding: 52px 20px 60px;
+            border-top: 1px solid var(--np-border);
         }
 
         .faq-list {
@@ -307,8 +322,8 @@
         }
 
         .faq-item {
-            background: #141816;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: var(--np-surface-elevated);
+            border: 1px solid var(--np-border);
             border-left: 3px solid var(--np-green);
             border-radius: 6px;
             overflow: hidden;
@@ -320,7 +335,7 @@
             padding: 15px 18px;
             font-size: 13.5px;
             font-weight: 600;
-            color: #f1f5f9;
+            color: var(--np-text);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -349,21 +364,20 @@
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
+        .site-footer {
+            background: #090c0a;
+            border-top: 1px solid var(--np-border);
+        }
+
+        .site-footer a {
+            color: var(--np-green-soft);
+        }
+
         @media (max-width: 900px) {
             .cards-grid.dual-layout-grid,
             .highlights-grid {
                 grid-template-columns: 1fr !important;
             }
-        }
-
-        #snow-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 9999;
         }
     </style>
 </head>
@@ -374,20 +388,13 @@
         <div class="nav-container">
             <a href="#" class="brand">NextProject</a>
 
-            <div class="nav-right-group">
-                <ul class="nav-menu">
-                    <li><a href="hirek.html"><i class="fa-regular fa-newspaper"></i> Hírek</a></li>
-                    <li><a href="#kozosseg"><i class="fa-solid fa-users"></i> Közösség</a></li>
-                    <li><a href="szabalyzat.html"><i class="fa-solid fa-book"></i> Szabályzat</a></li>
-                    <li><a href="shop.html" class="nav-accent"><i class="fa-regular fa-gem"></i> Prémium Shop</a></li>
-                    <li><a href="#letoltes" class="nav-download"><i class="fa-solid fa-download"></i> MTA:SA Letöltése</a></li>
-                </ul>
-
-                <button type="button" class="snow-toggle-btn" id="snowToggleBtn" onclick="handleSnowToggle()" aria-label="Hóesés kapcsoló">
-                    <i class="fa-regular fa-snowflake"></i>
-                    <span id="snowToggleLabel">Hó: BE</span>
-                </button>
-            </div>
+            <ul class="nav-menu">
+                <li><a href="hirek.html"><i class="fa-regular fa-newspaper"></i> Hírek</a></li>
+                <li><a href="#kozosseg"><i class="fa-solid fa-users"></i> Közösség</a></li>
+                <li><a href="szabalyzat.html"><i class="fa-solid fa-book"></i> Szabályzat</a></li>
+                <li><a href="shop.html" class="nav-accent"><i class="fa-regular fa-gem"></i> Prémium Shop</a></li>
+                <li><a href="#letoltes" class="nav-download"><i class="fa-solid fa-download"></i> MTA:SA Letöltése</a></li>
+            </ul>
         </div>
     </nav>
 
@@ -399,7 +406,7 @@
         <div class="hero-content">
             <img src="logo.png?v=3" alt="NextProject Logó" class="hero-logo">
             <h1>Üdvözlünk a <span class="mint">NextProject</span> oldalán!</h1>
-            <p class="subtitle">NEXTPROJECT ROLEPLAY • FEJLESZTÉS ALATT • NYITÁS: 2027</p>
+            <p class="subtitle">NEXTPROJECT ROLEPLAY • ÖNÁLLÓ FEJLESZTÉS • NYITÁS: 2027</p>
         </div>
     </header>
 
@@ -429,7 +436,7 @@
                 </div>
 
                 <div class="card-actions three-col-actions">
-                    <a href="https://discord.gg/sledgemta" target="_blank" rel="noopener noreferrer" class="action-btn">
+                    <a href="https://discord.gg/nextproject" target="_blank" rel="noopener noreferrer" class="action-btn">
                         <i class="fa-brands fa-discord"></i>
                         <span>Discord</span>
                     </a>
@@ -449,7 +456,7 @@
                 <div class="card-header">
                     <h2>2027-es Rajt</h2>
                     <span class="status-pill green-live">
-                        <span class="dot"></span> <span>Zöld Téma</span>
+                        <span class="dot"></span> <span>Aktív Munka</span>
                     </span>
                 </div>
 
@@ -469,7 +476,7 @@
                 </div>
 
                 <div class="card-actions three-col-actions">
-                    <a href="https://discord.gg/sledgemta" target="_blank" rel="noopener noreferrer" class="action-btn">
+                    <a href="https://discord.gg/nextproject" target="_blank" rel="noopener noreferrer" class="action-btn">
                         <i class="fa-brands fa-discord"></i>
                         <span>Discord</span>
                     </a>
@@ -492,7 +499,7 @@
         <div class="highlights-grid">
             <article class="highlight-card">
                 <h3>Tervezett nyitás: 2027</h3>
-                <p>Alapos, stabil felépítéssel és letisztult rendszerekkel készül a NextProject a 2027-es rajtra.</p>
+                <p>Tiszta alapokon, átgondolt rendszerekkel és egységes arculattal épül a NextProject a 2027-es rajtra.</p>
             </article>
             <article class="highlight-card">
                 <h3>Közösség és hírek</h3>
@@ -524,7 +531,7 @@
                     <h2>Csatlakozás MTA:SA-ból</h2>
                     <p class="subtitle">Légy részese a NextProject közösségének!</p>
                     <p class="desc">A játék hagyományos MTA:SA klienssel fut, külön saját kliens telepítése nélkül.</p>
-                    
+
                     <ol class="install-steps">
                         <li>Grand Theft Auto: San Andreas telepítése</li>
                         <li>Hivatalos Multi Theft Auto (MTA:SA) kliens letöltése</li>
@@ -580,8 +587,8 @@
                 <div class="faq-answer">A <strong>Hírek</strong> menüpontban és a közösségi felületeken osztjuk meg az aktuális haladást és bejelentéseket.</div>
             </details>
             <details class="faq-item">
-                <summary>Ki tudom kapcsolni a hóesést az oldalon?</summary>
-                <div class="faq-answer">Igen, a felső sávban található <strong>Hó: BE/KI</strong> gombbal bármikor ki- és bekapcsolhatod.</div>
+                <summary>Szükséges külön kliens a csatlakozáshoz?</summary>
+                <div class="faq-answer">Nem, a szerver a hivatalos Multi Theft Auto: San Andreas klienssel érhető el.</div>
             </details>
         </div>
     </section>
@@ -589,10 +596,10 @@
     <!-- Közösségi média sáv -->
     <section class="social-banner" id="kozosseg">
         <div class="container social-grid">
-            <a href="https://discord.gg/sledgemta" target="_blank" rel="noopener noreferrer" class="social-circle discord" aria-label="NextProject Discord">
+            <a href="https://discord.gg/nextproject" target="_blank" rel="noopener noreferrer" class="social-circle discord" aria-label="NextProject Discord">
                 <i class="fa-brands fa-discord"></i>
             </a>
-            <a href="https://www.tiktok.com/@sledgemta?lang=hu-HU" target="_blank" rel="noopener noreferrer" class="social-circle tiktok" aria-label="TikTok">
+            <a href="https://www.tiktok.com/@nextproject" target="_blank" rel="noopener noreferrer" class="social-circle tiktok" aria-label="TikTok">
                 <i class="fa-brands fa-tiktok"></i>
             </a>
         </div>
@@ -603,12 +610,11 @@
         <div class="container">
             <p class="copyright">© 2026–2027 NextProject — Minden jog fenntartva!</p>
             <p class="contact-line">
-                <i class="fa-solid fa-envelope"></i> Kapcsolatfelvétel: <a href="mailto:support@sledge-game.hu">support@sledge-game.hu</a>
+                <i class="fa-solid fa-envelope"></i> Kapcsolatfelvétel: <a href="mailto:support@nextproject.hu">support@nextproject.hu</a>
             </p>
         </div>
     </footer>
 
-    <canvas id="snow-canvas"></canvas>
     <script src="script.js"></script>
     <script>
         const targetDate = new Date(2027, 0, 1, 18, 0, 0).getTime();
@@ -635,80 +641,6 @@
 
         updateCountdown();
         setInterval(updateCountdown, 1000);
-
-        function isSnowEnabled() {
-            const snow = document.getElementById("snow-canvas");
-            return snow && snow.style.display !== "none";
-        }
-
-        function syncSnowButton() {
-            const btn = document.getElementById("snowToggleBtn");
-            const label = document.getElementById("snowToggleLabel");
-            if (!btn || !label) return;
-            const isOff = !isSnowEnabled();
-            label.textContent = isOff ? "Hó: KI" : "Hó: BE";
-            btn.classList.toggle("is-off", isOff);
-        }
-
-        function handleSnowToggle() {
-            if (typeof toggleSnow === "function") {
-                toggleSnow();
-            } else {
-                const snow = document.getElementById("snow-canvas");
-                if (snow) {
-                    snow.style.display = snow.style.display === "none" ? "block" : "none";
-                }
-            }
-            syncSnowButton();
-        }
-
-        window.addEventListener("DOMContentLoaded", syncSnowButton);
-
-        (() => {
-            const canvas = document.getElementById("snow-canvas");
-            if (!canvas) return;
-            const ctx = canvas.getContext("2d");
-            let width = canvas.width = window.innerWidth;
-            let height = canvas.height = window.innerHeight;
-
-            window.addEventListener("resize", () => {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            });
-
-            const flakes = Array.from({ length: 45 }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: Math.random() * 2.1 + 0.8,
-                speedY: Math.random() * 0.75 + 0.35,
-                speedX: Math.random() * 0.4 - 0.2,
-                opacity: Math.random() * 0.45 + 0.2
-            }));
-
-            function draw() {
-                ctx.clearRect(0, 0, width, height);
-                if (isSnowEnabled()) {
-                    for (const f of flakes) {
-                        ctx.beginPath();
-                        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                        ctx.fillStyle = `rgba(241, 248, 255, ${f.opacity})`;
-                        ctx.fill();
-
-                        f.y += f.speedY;
-                        f.x += f.speedX;
-
-                        if (f.y > height) {
-                            f.y = -5;
-                            f.x = Math.random() * width;
-                        }
-                        if (f.x > width) f.x = 0;
-                        if (f.x < 0) f.x = width;
-                    }
-                }
-                requestAnimationFrame(draw);
-            }
-            draw();
-        })();
     </script>
 </body>
 </html>
