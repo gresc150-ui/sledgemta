@@ -4,37 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NextProject — MTA:SA Roleplay</title>
-    <meta name="description" content="NextProject MTA:SA Roleplay — Közösség, hírek, szabályzat és prémium shop. Nyitás: 2027.">
+    <meta name="description" content="Közösség, hírek, szabályzat és prémium shop a NextProject szerverhez. Nyitás: 2027.">
     <meta name="theme-color" content="#12b83e">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="NextProject">
     <meta property="og:title" content="NextProject — MTA:SA Roleplay">
-    <meta property="og:description" content="NextProject MTA:SA Roleplay — Közösség, hírek, szabályzat és prémium shop. Nyitás: 2027.">
+    <meta property="og:description" content="Közösség, hírek, szabályzat és prémium shop a NextProject szerverhez. Nyitás: 2027.">
     <meta property="og:url" content="https://nextproject.hu/">
     <meta property="og:image" content="https://nextproject.hu/logo.png?v=3">
     <meta property="og:image:alt" content="NextProject Logó">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="NextProject — MTA:SA Roleplay">
-    <meta name="twitter:description" content="NextProject MTA:SA Roleplay — Közösség, hírek, szabályzat és prémium shop. Nyitás: 2027.">
+    <meta name="twitter:description" content="Közösség, hírek, szabályzat és prémium shop a NextProject szerverhez. Nyitás: 2027.">
     <meta name="twitter:image" content="https://nextproject.hu/logo.png?v=3">
     <link rel="icon" type="image/png" href="logo.png?v=3">
     <link rel="apple-touch-icon" href="logo.png?v=3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
-            --bg-main: #080b09;
-            --bg-surface: #0e1310;
-            --bg-card: #121814;
-            --bg-card-hover: #161e19;
-            --border-subtle: rgba(255, 255, 255, 0.07);
-            --border-green: rgba(18, 184, 62, 0.34);
-            --green: #12b83e;
-            --green-bright: #26df58;
-            --green-soft: #6ef08f;
-            --green-glow: rgba(18, 184, 62, 0.25);
-            --text-main: #f3f7f4;
-            --text-muted: #96a59c;
+            --bg-page: #181a1b;
+            --bg-card: #1d2022;
+            --bg-card-bottom: #17191b;
+            --border-line: rgba(255, 255, 255, 0.06);
+            --np-green: #12b83e;
+            --np-green-bright: #26df58;
+            --np-green-soft: #6ef08f;
+            --np-green-glow: rgba(18, 184, 62, 0.25);
+            --text-main: #e6ece8;
+            --text-muted: #98a29c;
         }
 
         * {
@@ -48,10 +47,8 @@
         body {
             margin: 0;
             font-family: 'Inter', sans-serif;
-            background: var(--bg-main);
+            background: var(--bg-page);
             color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
         }
 
         a {
@@ -62,903 +59,510 @@
         code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             background: rgba(18, 184, 62, 0.14);
-            border: 1px solid rgba(18, 184, 62, 0.28);
-            color: var(--green-soft);
-            padding: 2px 7px;
-            border-radius: 5px;
-            font-size: 13px;
+            color: var(--np-green-soft);
+            padding: 2px 6px;
+            border-radius: 4px;
         }
 
-        .container {
-            max-width: 1160px;
-            margin: 0 auto;
-            padding: 0 22px;
-        }
-
-        /* Felső navigáció */
-        .topbar {
+        /* Felső sáv */
+        .v4-nav {
             position: sticky;
             top: 0;
-            z-index: 100;
-            background: rgba(8, 11, 9, 0.84);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-subtle);
+            z-index: 50;
+            height: 54px;
+            background: rgba(14, 18, 16, 0.88);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-line);
         }
 
-        .topbar-inner {
-            max-width: 1160px;
+        .v4-nav-inner {
+            max-width: 1180px;
+            height: 100%;
             margin: 0 auto;
-            padding: 0 22px;
-            height: 68px;
+            padding: 0 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
         }
 
-        .brand-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 11px;
-            font-weight: 800;
-            font-size: 17px;
-            letter-spacing: -0.02em;
+        .v4-brand {
+            font-size: 15px;
+            font-weight: 700;
             color: #ffffff;
+            letter-spacing: -0.01em;
         }
 
-        .brand-link img {
-            width: 32px;
-            height: 32px;
-            object-fit: contain;
-            filter: drop-shadow(0 0 10px var(--green-glow));
-        }
-
-        .brand-link span em {
-            font-style: normal;
-            color: var(--green-bright);
-        }
-
-        .nav-links {
+        .v4-menu {
             list-style: none;
             margin: 0;
             padding: 0;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 22px;
         }
 
-        .nav-links a {
+        .v4-menu a {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 8px 13px;
-            border-radius: 8px;
-            font-size: 13.5px;
+            gap: 6px;
+            font-size: 13px;
             font-weight: 500;
-            color: var(--text-muted);
-            transition: 0.2s ease;
+            color: #cbd3ce;
+            transition: color 0.18s ease;
         }
 
-        .nav-links a:hover {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.04);
-        }
-
-        .nav-links a.nav-shop {
-            color: var(--green-soft);
-            background: rgba(18, 184, 62, 0.11);
-            border: 1px solid rgba(18, 184, 62, 0.25);
-        }
-
-        .nav-links a.nav-shop:hover {
-            background: rgba(18, 184, 62, 0.2);
+        .v4-menu a:hover {
             color: #ffffff;
         }
 
-        .nav-links a.nav-cta {
-            background: var(--green);
-            color: #071009;
-            font-weight: 700;
+        .v4-menu a.shop-link {
+            color: var(--np-green-soft);
+            font-weight: 600;
         }
 
-        .nav-links a.nav-cta:hover {
-            background: var(--green-bright);
-            box-shadow: 0 0 18px var(--green-glow);
+        .v4-menu a.shop-link:hover {
+            color: var(--np-green-bright);
         }
 
-        /* Hero szekció */
-        .hero-box {
+        /* Hero blokk az alap v4-es hangulatban */
+        .v4-hero {
             position: relative;
-            padding: 76px 22px 68px;
-            background:
-                radial-gradient(ellipse 65% 55% at 50% 0%, rgba(18, 184, 62, 0.22), transparent 70%),
-                linear-gradient(180deg, #0b110d 0%, #080b09 100%);
-            border-bottom: 1px solid var(--border-subtle);
+            height: 360px;
+            margin-top: -54px;
+            padding-top: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
             overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(18, 184, 62, 0.22), transparent 62%),
+                linear-gradient(180deg, #0d1912 0%, #132219 55%, #181a1b 100%);
         }
 
-        .hero-grid-bg {
+        .v4-hero::before {
+            content: "NEXTPROJECT";
             position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 95%);
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%) scaleY(0.72);
+            font-size: 74px;
+            font-weight: 900;
+            letter-spacing: 14px;
+            color: rgba(18, 184, 62, 0.09);
+            white-space: nowrap;
             pointer-events: none;
+            user-select: none;
         }
 
-        .hero-inner {
+        .v4-hero-content {
             position: relative;
-            max-width: 860px;
-            margin: 0 auto;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .v4-hero-logo {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 0 14px var(--np-green-glow));
+        }
+
+        .v4-hero h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+
+        /* Kétkártyás fő rész */
+        .v4-main {
+            max-width: 1120px;
+            margin: 28px auto 52px;
+            padding: 0 20px;
+        }
+
+        .v4-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .v4-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .v4-card-top {
+            padding: 24px 24px 8px;
             text-align: center;
         }
 
-        .hero-mark {
-            width: 96px;
-            height: 96px;
+        .v4-card-title {
+            margin: 0 0 18px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .v4-card-logo {
+            width: 74px;
+            height: 74px;
             object-fit: contain;
-            margin-bottom: 20px;
-            filter: drop-shadow(0 0 26px var(--green-glow));
+            margin: 0 auto 14px;
+            display: block;
+            filter: drop-shadow(0 0 14px var(--np-green-glow));
         }
 
-        .hero-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 14px;
-            border-radius: 999px;
-            background: rgba(18, 184, 62, 0.12);
-            border: 1px solid var(--border-green);
-            color: var(--green-soft);
+        .v4-chart-wrap {
+            position: relative;
+            height: 112px;
+            margin: 8px -24px 0;
+        }
+
+        .v4-chart-overlay {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .v4-chart-overlay strong {
+            display: block;
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .v4-chart-overlay span {
             font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-bottom: 16px;
+            color: #cfd6d2;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
         }
 
-        .hero-kicker .live-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--green-bright);
-            box-shadow: 0 0 10px var(--green-bright);
+        .v4-status-box {
+            padding: 10px 24px 22px;
+            text-align: center;
         }
 
-        .hero-inner h1 {
-            margin: 0;
-            font-size: 42px;
-            line-height: 1.15;
-            font-weight: 900;
-            letter-spacing: -0.03em;
-            color: #ffffff;
-        }
-
-        .hero-inner h1 span {
-            color: var(--green-bright);
-        }
-
-        .hero-lead {
-            max-width: 640px;
-            margin: 16px auto 28px;
-            font-size: 15.5px;
-            color: var(--text-muted);
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 12px 20px;
-            border-radius: 9px;
-            background: var(--green);
-            color: #071009;
-            font-weight: 700;
-            font-size: 14px;
-            transition: 0.2s ease;
-        }
-
-        .btn-primary:hover {
-            background: var(--green-bright);
-            box-shadow: 0 0 22px var(--green-glow);
-            transform: translateY(-1px);
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 12px 20px;
-            border-radius: 9px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            color: #ffffff;
-            font-weight: 600;
-            font-size: 14px;
-            transition: 0.2s ease;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--border-green);
-            background: var(--bg-card-hover);
-        }
-
-        /* Fő kártyasor */
-        .dashboard-section {
-            padding: 44px 0;
-        }
-
-        .two-col-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-        }
-
-        .panel-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 20px;
-            transition: border-color 0.2s ease;
-        }
-
-        .panel-card:hover {
-            border-color: rgba(18, 184, 62, 0.25);
-        }
-
-        .panel-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .panel-top h2 {
-            margin: 0;
-            font-size: 18px;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .badge-green {
+        .v4-status-pill {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            padding: 5px 11px;
+            padding: 5px 12px;
             border-radius: 999px;
+            background: rgba(18, 184, 62, 0.14);
+            border: 1px solid rgba(18, 184, 62, 0.35);
+            color: var(--np-green-soft);
             font-size: 12px;
             font-weight: 700;
-            background: rgba(18, 184, 62, 0.14);
-            color: var(--green-soft);
-            border: 1px solid rgba(18, 184, 62, 0.34);
+            margin-bottom: 10px;
         }
 
-        .badge-green .dot {
+        .v4-status-pill .dot {
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--green-bright);
+            background: var(--np-green-bright);
         }
 
-        .stat-hero-row {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 18px;
-        }
-
-        .stat-hero-row img {
-            width: 54px;
-            height: 54px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-
-        .stat-number {
-            font-size: 30px;
-            font-weight: 900;
-            line-height: 1.1;
+        .v4-countdown {
+            font-size: 15px;
+            font-weight: 700;
             color: #ffffff;
-            letter-spacing: -0.02em;
-        }
-
-        .stat-label {
-            font-size: 12.5px;
-            color: var(--text-muted);
-            margin-top: 3px;
-        }
-
-        .meta-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .meta-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 11px 14px;
-            border-radius: 9px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            font-size: 13px;
-        }
-
-        .meta-row span {
-            color: var(--text-muted);
-        }
-
-        .meta-row strong {
-            color: var(--green-soft);
             font-variant-numeric: tabular-nums;
         }
 
-        .card-links {
+        .v4-countdown-sub {
+            margin-top: 4px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .v4-card-actions {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            padding-top: 14px;
-            border-top: 1px solid var(--border-subtle);
+            background: var(--bg-card-bottom);
+            border-top: 1px solid var(--border-line);
         }
 
-        .card-links a {
+        .v4-card-actions a {
+            padding: 14px 10px;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 7px;
-            padding: 10px;
-            border-radius: 8px;
-            background: var(--bg-surface);
-            border: 1px solid transparent;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: var(--text-muted);
-            transition: 0.2s ease;
+            gap: 5px;
+            font-size: 11.5px;
+            color: #b4beb8;
+            transition: background 0.18s ease, color 0.18s ease;
         }
 
-        .card-links a:hover {
-            color: #ffffff;
-            border-color: var(--border-green);
-            background: var(--bg-card-hover);
+        .v4-card-actions a + a {
+            border-left: 1px solid rgba(255, 255, 255, 0.03);
         }
 
-        /* Háromoszlopos kiemelések */
-        .pillars-section {
-            padding: 16px 0 52px;
-        }
-
-        .section-heading {
-            margin: 0 0 22px;
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            color: #ffffff;
-        }
-
-        .section-heading span {
-            color: var(--green-bright);
-        }
-
-        .three-col-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .pillar-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 22px;
-        }
-
-        .pillar-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 9px;
-            display: grid;
-            place-items: center;
-            background: rgba(18, 184, 62, 0.14);
-            border: 1px solid rgba(18, 184, 62, 0.28);
-            color: var(--green-bright);
+        .v4-card-actions a i {
             font-size: 16px;
-            margin-bottom: 14px;
+            color: #d4dcd7;
         }
 
-        .pillar-card h3 {
-            margin: 0 0 8px;
-            font-size: 16px;
-            font-weight: 700;
-            color: #ffffff;
+        .v4-card-actions a:hover {
+            background: rgba(18, 184, 62, 0.08);
+            color: var(--np-green-soft);
         }
 
-        .pillar-card p {
-            margin: 0;
-            font-size: 13.5px;
-            color: var(--text-muted);
+        .v4-card-actions a:hover i {
+            color: var(--np-green-bright);
         }
 
-        /* Csatlakozás és gépigény */
-        .connect-section {
-            padding: 52px 0;
-            background: var(--bg-surface);
-            border-top: 1px solid var(--border-subtle);
-            border-bottom: 1px solid var(--border-subtle);
+        /* Alsó kiegészítő sávok */
+        .v4-subband {
+            background: #141718;
+            border-top: 1px solid var(--border-line);
+            padding: 44px 20px;
         }
 
-        .connect-top {
-            display: grid;
-            grid-template-columns: 1.25fr 0.75fr;
-            gap: 22px;
-            margin-bottom: 24px;
+        .v4-subband-inner {
+            max-width: 1120px;
+            margin: 0 auto;
         }
 
-        .steps-box,
-        .info-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: 24px;
-        }
-
-        .steps-box h2,
-        .info-box h3 {
-            margin: 0 0 10px;
-            font-size: 20px;
-            font-weight: 800;
-            color: #ffffff;
-        }
-
-        .step-list {
-            margin: 16px 0 22px;
-            padding-left: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            font-size: 14px;
-            color: #d6e2da;
-        }
-
-        .info-box p {
-            margin: 0 0 14px;
-            font-size: 13.5px;
-            color: var(--text-muted);
-        }
-
-        .req-columns {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .req-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 20px 22px;
-        }
-
-        .req-box h3 {
-            margin: 0 0 12px;
-            font-size: 15.5px;
-            font-weight: 700;
-            color: var(--green-soft);
-        }
-
-        .req-box ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .req-box strong {
-            color: var(--text-main);
-        }
-
-        /* GYIK */
-        .faq-wrap {
-            padding: 52px 0;
-        }
-
-        .faq-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        details.faq-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        details.faq-box summary {
-            list-style: none;
-            cursor: pointer;
-            padding: 15px 18px;
-            font-size: 14px;
-            font-weight: 600;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        details.faq-box summary::-webkit-details-marker {
-            display: none;
-        }
-
-        details.faq-box summary::after {
-            content: "+";
-            color: var(--green-bright);
+        .v4-subband h2 {
+            margin: 0 0 18px;
             font-size: 18px;
             font-weight: 700;
-        }
-
-        details.faq-box[open] summary::after {
-            content: "–";
-        }
-
-        details.faq-box .faq-body {
-            padding: 13px 18px 16px;
-            border-top: 1px solid var(--border-subtle);
-            font-size: 13.5px;
-            color: var(--text-muted);
-        }
-
-        /* Közösség és lábléc */
-        .social-strip {
-            padding: 28px 0;
-            background: var(--bg-surface);
-            border-top: 1px solid var(--border-subtle);
-        }
-
-        .social-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .social-row p {
-            margin: 0;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        .social-btns {
-            display: flex;
-            gap: 10px;
-        }
-
-        .social-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 15px;
-            border-radius: 9px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            font-size: 13px;
-            font-weight: 600;
             color: #ffffff;
-            transition: 0.2s ease;
         }
 
-        .social-btn:hover {
-            border-color: var(--border-green);
-            color: var(--green-soft);
+        .v4-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
         }
 
-        .footer-bar {
-            padding: 24px 0;
-            background: #050706;
-            border-top: 1px solid var(--border-subtle);
+        .v4-info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: 4px;
+            padding: 20px;
+        }
+
+        .v4-info-card h3 {
+            margin: 0 0 10px;
+            font-size: 15px;
+            color: var(--np-green-soft);
+        }
+
+        .v4-info-card p,
+        .v4-info-card ol {
+            margin: 0;
             font-size: 13px;
+            color: #b8c2bc;
+            line-height: 1.65;
+        }
+
+        .v4-info-card ol {
+            padding-left: 18px;
+        }
+
+        .v4-footer {
+            background: #111314;
+            border-top: 1px solid var(--border-line);
+            padding: 20px;
+            text-align: center;
+            font-size: 12.5px;
             color: var(--text-muted);
         }
 
-        .footer-inner {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
+        .v4-footer a {
+            color: var(--np-green-soft);
         }
 
-        .footer-inner a {
-            color: var(--green-soft);
-        }
-
-        @media (max-width: 920px) {
-            .two-col-grid,
-            .three-col-grid,
-            .connect-top,
-            .req-columns {
+        @media (max-width: 860px) {
+            .v4-cards,
+            .v4-info-grid {
                 grid-template-columns: 1fr;
             }
 
-            .hero-inner h1 {
-                font-size: 32px;
+            .v4-menu {
+                gap: 12px;
+                flex-wrap: wrap;
             }
 
-            .nav-links {
-                display: none;
+            .v4-hero::before {
+                font-size: 40px;
+                letter-spacing: 6px;
             }
         }
     </style>
 </head>
 <body>
 
-    <header class="topbar">
-        <div class="topbar-inner">
-            <a href="#" class="brand-link">
-                <img src="logo.png?v=3" alt="NextProject">
-                <span>Next<span>Project</span></span>
-            </a>
-
-            <ul class="nav-links">
+    <nav class="v4-nav">
+        <div class="v4-nav-inner">
+            <a href="#" class="v4-brand">NextProject</a>
+            <ul class="v4-menu">
                 <li><a href="hirek.html"><i class="fa-regular fa-newspaper"></i> Hírek</a></li>
                 <li><a href="#kozosseg"><i class="fa-solid fa-users"></i> Közösség</a></li>
                 <li><a href="szabalyzat.html"><i class="fa-solid fa-book"></i> Szabályzat</a></li>
-                <li><a href="shop.html" class="nav-shop"><i class="fa-regular fa-gem"></i> Prémium Shop</a></li>
-                <li><a href="#letoltes" class="nav-cta"><i class="fa-solid fa-download"></i> MTA:SA Letöltése</a></li>
+                <li><a href="shop.html" class="shop-link"><i class="fa-regular fa-gem"></i> Prémium Shop</a></li>
+                <li><a href="#letoltes"><i class="fa-solid fa-download"></i> Letöltés</a></li>
             </ul>
+        </div>
+    </nav>
+
+    <header class="v4-hero">
+        <div class="v4-hero-content">
+            <img src="logo.png?v=3" alt="NextProject Logó" class="v4-hero-logo">
+            <h1>Üdvözlünk a NextProject oldalán!</h1>
         </div>
     </header>
 
-    <section class="hero-box">
-        <div class="hero-grid-bg"></div>
-        <div class="hero-inner">
-            <img src="logo.png?v=3" alt="NextProject Logó" class="hero-mark">
-            <div class="hero-kicker">
-                <span class="live-dot"></span>
-                <span>NextProject • Tervezett nyitás: 2027</span>
-            </div>
-            <h1>Új alapokon épülő <span>NextProject</span> szerepjáték</h1>
-            <p class="hero-lead">
-                Önálló fejlesztésű MTA:SA Roleplay projekt tiszta arculattal, átlátható szabályokkal és 2027-es rajtra hangolt rendszerekkel.
-            </p>
-            <div class="hero-actions">
-                <a href="#letoltes" class="btn-primary">
-                    <i class="fa-solid fa-play"></i> Csatlakozás és indítás
-                </a>
-                <a href="hirek.html" class="btn-secondary">
-                    <i class="fa-regular fa-newspaper"></i> Fejlesztési hírek
-                </a>
-            </div>
-        </div>
-    </section>
+    <main class="v4-main">
+        <div class="v4-cards">
 
-    <main class="dashboard-section">
-        <div class="container">
-            <div class="two-col-grid">
-                <article class="panel-card">
-                    <div>
-                        <div class="panel-top">
-                            <h2>NextProject Szerver</h2>
-                            <span class="badge-green" id="status-pill">
-                                <span class="dot"></span> <span id="status-text">2027</span>
-                            </span>
-                        </div>
+            <!-- Bal kártya -->
+            <article class="v4-card">
+                <div class="v4-card-top">
+                    <h2 class="v4-card-title">NextProject</h2>
+                    <img src="logo.png?v=3" alt="NextProject" class="v4-card-logo">
+                </div>
 
-                        <div class="stat-hero-row" style="margin-top: 16px;">
-                            <img src="logo.png?v=3" alt="NextProject">
-                            <div>
-                                <div class="stat-number" id="player-count">0</div>
-                                <div class="stat-label">Jelenlegi online játékos</div>
-                            </div>
-                        </div>
+                <div class="v4-chart-wrap">
+                    <div class="v4-chart-overlay">
+                        <strong id="player-count">0</strong>
+                        <span>Online játékos</span>
                     </div>
+                    <canvas id="npChart"></canvas>
+                </div>
 
-                    <div class="card-links">
-                        <a href="https://discord.gg/nextproject" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-discord"></i> Discord
-                        </a>
-                        <a href="shop.html">
-                            <i class="fa-solid fa-coins"></i> Prémium Shop
-                        </a>
-                        <a href="#letoltes">
-                            <i class="fa-solid fa-download"></i> Kliens
-                        </a>
+                <div class="v4-card-actions">
+                    <a href="https://discord.gg/nextproject" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-discord"></i>
+                        <span>Discord</span>
+                    </a>
+                    <a href="shop.html">
+                        <i class="fa-solid fa-coins"></i>
+                        <span>Prémium Shop</span>
+                    </a>
+                    <a href="#letoltes">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Kliens</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Jobb kártya -->
+            <article class="v4-card">
+                <div class="v4-card-top">
+                    <h2 class="v4-card-title">NextProject • 2027</h2>
+                    <img src="logo.png?v=3" alt="NextProject 2027" class="v4-card-logo">
+                </div>
+
+                <div class="v4-status-box">
+                    <div class="v4-status-pill">
+                        <span class="dot"></span>
+                        <span>Fejlesztés alatt (2027)</span>
                     </div>
-                </article>
+                    <div class="v4-countdown" id="countdownTimer">--:--:--:--</div>
+                    <div class="v4-countdown-sub">Hátralévő idő a 2027-es ütemtervig</div>
+                </div>
 
-                <article class="panel-card">
-                    <div>
-                        <div class="panel-top">
-                            <h2>2027-es Ütemterv</h2>
-                            <span class="badge-green">
-                                <span class="dot"></span> <span>Fejlesztés</span>
-                            </span>
-                        </div>
+                <div class="v4-card-actions">
+                    <a href="hirek.html">
+                        <i class="fa-regular fa-newspaper"></i>
+                        <span>Hírek</span>
+                    </a>
+                    <a href="szabalyzat.html">
+                        <i class="fa-solid fa-book"></i>
+                        <span>Szabályzat</span>
+                    </a>
+                    <a href="#kozosseg">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Közösség</span>
+                    </a>
+                </div>
+            </article>
 
-                        <div class="meta-stack" style="margin-top: 16px;">
-                            <div class="meta-row">
-                                <span>Hátralévő idő 2027-ig:</span>
-                                <strong id="countdownTimer">--:--:--:--</strong>
-                            </div>
-                            <div class="meta-row">
-                                <span>Aktuális fázis:</span>
-                                <strong>Rendszerek és web / UCP építése</strong>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card-links">
-                        <a href="https://discord.gg/nextproject" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-discord"></i> Discord
-                        </a>
-                        <a href="hirek.html">
-                            <i class="fa-regular fa-newspaper"></i> Hírek
-                        </a>
-                        <a href="szabalyzat.html">
-                            <i class="fa-solid fa-book"></i> Szabályzat
-                        </a>
-                    </div>
-                </article>
-            </div>
         </div>
     </main>
 
-    <section class="pillars-section">
-        <div class="container">
-            <h2 class="section-heading">Miért <span>NextProject</span>?</h2>
-            <div class="three-col-grid">
-                <article class="pillar-card">
-                    <div class="pillar-icon"><i class="fa-solid fa-cube"></i></div>
-                    <h3>Egységes identitás</h3>
-                    <p>Letisztult zöld-fekete megjelenés, saját logó és átgondolt felépítés minden felületen.</p>
-                </article>
-                <article class="pillar-card">
-                    <div class="pillar-icon"><i class="fa-solid fa-bullhorn"></i></div>
-                    <h3>Átlátható haladás</h3>
-                    <p>A hírekben és a közösségi csatornákon folyamatosan követhető a 2027-es indulás előtti munka.</p>
-                </article>
-                <article class="pillar-card">
-                    <div class="pillar-icon"><i class="fa-solid fa-gem"></i></div>
-                    <h3>Támogatói felület</h3>
-                    <p>A Prémium Shop menüpontban találod a projekt működését és fejlesztését támogató csomagokat.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="connect-section" id="letoltes">
-        <div class="container">
-            <div class="connect-top">
-                <div class="steps-box">
-                    <h2>Csatlakozás MTA:SA klienssel</h2>
-                    <p style="margin: 0; color: var(--text-muted); font-size: 14px;">
-                        Nem szükséges külön egyedi kliens telepítése: a csatlakozás a hivatalos Multi Theft Auto klienssel történik.
-                    </p>
-                    <ol class="step-list">
-                        <li>Telepítsd a Grand Theft Auto: San Andreas alapjátékot.</li>
-                        <li>Töltsd le és telepítsd a hivatalos Multi Theft Auto (MTA:SA) klienst.</li>
-                        <li>Indítsd el a klienst, és engedd lefutni a frissítéseket.</li>
-                        <li>Csatlakozz a címre: <code>mtasa://127.0.0.1:22003</code></li>
+    <section class="v4-subband" id="letoltes">
+        <div class="v4-subband-inner">
+            <h2>Csatlakozás és információk</h2>
+            <div class="v4-info-grid">
+                <div class="v4-info-card">
+                    <h3>MTA:SA Csatlakozás</h3>
+                    <ol>
+                        <li>Telepítsd a GTA: San Andreas alapjátékot.</li>
+                        <li>Töltsd le a hivatalos Multi Theft Auto (MTA:SA) klienst.</li>
+                        <li>Frissítsd a klienst, majd csatlakozz a címre: <code>mtasa://127.0.0.1:22003</code></li>
                     </ol>
-                    <a href="https://multitheftauto.com/" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                        <i class="fa-solid fa-download"></i> MTA:SA letöltése
-                    </a>
                 </div>
 
-                <div class="info-box">
-                    <h3>Gyors áttekintés</h3>
-                    <p>A 2027-es rajt előtt a közösségi csatornákon érdemes követni a tesztelési és fejlesztési bejelentéseket.</p>
-                    <p>Olvasd el indulás előtt a szabályzatot, hogy mindenki számára tiszta legyen a játékmenet.</p>
-                    <a href="szabalyzat.html" class="btn-secondary" style="width: 100%; justify-content: center;">
-                        <i class="fa-solid fa-book"></i> Szabályzat megnyitása
-                    </a>
-                </div>
-            </div>
-
-            <div class="req-columns">
-                <div class="req-box">
-                    <h3>Minimum rendszerkövetelmény</h3>
-                    <ul>
-                        <li><strong>Operációs rendszer:</strong> Windows 10</li>
-                        <li><strong>Processzor:</strong> Intel Core 2 Quad Q6600 @ 2.40GHz / AMD Phenom 9850 @ 2.5GHz</li>
-                        <li><strong>Memória:</strong> 6 GB RAM</li>
-                        <li><strong>Videókártya:</strong> NVIDIA 9800 GT 1GB / AMD HD 4870 1GB</li>
-                        <li><strong>Felbontás:</strong> legalább 1600x900</li>
-                        <li><strong>Tárhely:</strong> 10 GB szabad hely</li>
-                    </ul>
-                </div>
-
-                <div class="req-box">
-                    <h3>Ajánlott rendszerkövetelmény</h3>
-                    <ul>
-                        <li><strong>Operációs rendszer:</strong> Windows 10 / 11</li>
-                        <li><strong>Processzor:</strong> Intel Core i5 3470 @ 3.2GHz / AMD FX-8350 @ 4GHz</li>
-                        <li><strong>Memória:</strong> 12 GB RAM</li>
-                        <li><strong>Videókártya:</strong> NVIDIA GTX 660 2GB / AMD HD 7870 2GB</li>
-                        <li><strong>Felbontás:</strong> legalább 1920x1080</li>
-                        <li><strong>Tárhely:</strong> 15 GB (SSD)</li>
-                    </ul>
+                <div class="v4-info-card" id="kozosseg">
+                    <h3>Közösség és támogatás</h3>
+                    <p>
+                        A NextProject fejlesztése a 2027-es indulásra épít zöld-fekete arculattal és egységes felületekkel.
+                        Kapcsolat: <a href="mailto:support@nextproject.hu" style="color: var(--np-green-soft);">support@nextproject.hu</a>
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="faq-wrap" id="gyik">
-        <div class="container">
-            <h2 class="section-heading">Gyakori <span>kérdések</span></h2>
-            <div class="faq-stack">
-                <details class="faq-box">
-                    <summary>Mikor indul a NextProject?</summary>
-                    <div class="faq-body">A tervezett indulás 2027-ben várható. A konkrét dátumot és a mérföldköveket a hírekben és a közösségi felületeken tesszük közzé.</div>
-                </details>
-                <details class="faq-box">
-                    <summary>Hol találom a legfrissebb híreket?</summary>
-                    <div class="faq-body">A felső menü <strong>Hírek</strong> menüpontjában, valamint a hivatalos közösségi csatornákon.</div>
-                </details>
-                <details class="faq-box">
-                    <summary>Kell külön kliens a belépéshez?</summary>
-                    <div class="faq-body">Nem, a hivatalos MTA:SA klienssel tudsz majd csatlakozni a szerverhez.</div>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <section class="social-strip" id="kozosseg">
-        <div class="container social-row">
-            <p>Csatlakozz a <strong>NextProject</strong> közösségi felületeihez a friss hírekért.</p>
-            <div class="social-btns">
-                <a href="https://discord.gg/nextproject" target="_blank" rel="noopener noreferrer" class="social-btn">
-                    <i class="fa-brands fa-discord"></i> Discord
-                </a>
-                <a href="https://www.tiktok.com/@nextproject" target="_blank" rel="noopener noreferrer" class="social-btn">
-                    <i class="fa-brands fa-tiktok"></i> TikTok
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer-bar">
-        <div class="container footer-inner">
-            <span>© 2026–2027 NextProject — Minden jog fenntartva.</span>
-            <span>Kapcsolat: <a href="mailto:support@nextproject.hu">support@nextproject.hu</a></span>
-        </div>
+    <footer class="v4-footer">
+        © 2026–2027 NextProject — Minden jog fenntartva! • <a href="mailto:support@nextproject.hu">support@nextproject.hu</a>
     </footer>
 
     <script>
-        const targetDate = new Date(2027, 0, 1, 18, 0, 0).getTime();
+        const ctx = document.getElementById("npChart").getContext("2d");
+        const greenFill = ctx.createLinearGradient(0, 0, 0, 110);
+        greenFill.addColorStop(0, "rgba(18, 184, 62, 0.45)");
+        greenFill.addColorStop(1, "rgba(18, 184, 62, 0.02)");
 
-        function formatSpan(diff) {
-            const safe = Math.max(0, diff);
-            const d = Math.floor(safe / (1000 * 60 * 60 * 24));
-            const h = Math.floor((safe / (1000 * 60 * 60)) % 24);
-            const m = Math.floor((safe / (1000 * 60)) % 60);
-            const s = Math.floor((safe / 1000) % 60);
-            return `${d}n ${String(h).padStart(2, "0")}ó ${String(m).padStart(2, "0")}p ${String(s).padStart(2, "0")}mp`;
-        }
+        new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: ["", "", "", "", "", "", "", "", "", "", "", ""],
+                datasets: [{
+                    data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                    borderColor: "#26df58",
+                    borderWidth: 2,
+                    backgroundColor: greenFill,
+                    fill: true,
+                    tension: 0.35,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { enabled: false }
+                },
+                scales: {
+                    x: { display: false },
+                    y: { display: false, min: 0 }
+                }
+            }
+        });
+
+        const targetDate = new Date(2027, 0, 1, 18, 0, 0).getTime();
 
         function updateCountdown() {
             const el = document.getElementById("countdownTimer");
@@ -968,7 +572,11 @@
                 el.textContent = "2027 ELKEZDŐDÖTT!";
                 return;
             }
-            el.textContent = formatSpan(diff);
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+            el.textContent = `${d}n ${String(h).padStart(2, "0")}ó ${String(m).padStart(2, "0")}p ${String(s).padStart(2, "0")}mp`;
         }
 
         updateCountdown();
