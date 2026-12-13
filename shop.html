@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prémium Shop — NextProject MTA:SA Roleplay</title>
+    <title>VIP Rangok — NextProject</title>
     <meta name="theme-color" content="#12b83e">
     <link rel="icon" type="image/png" href="logo.png?v=3">
     <link rel="apple-touch-icon" href="logo.png?v=3">
@@ -16,8 +16,8 @@
             --np-green-bright: #26df58;
             --np-green-soft: #6ef08f;
             --np-green-dark: #0a6e24;
-            --np-green-bg: rgba(18, 184, 62, 0.14);
             --np-gold: #ffd166;
+            --np-silver: #cbd5e1;
         }
 
         body {
@@ -98,99 +98,9 @@
             width: 100%;
             margin: 34px auto 64px;
             padding: 0 24px;
-            flex: 1;
-        }
-
-        .shop-tabs {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-        }
-
-        .shop-tab-btn {
-            padding: 10px 18px;
-            border-radius: 6px;
-            background: #121614;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #94a3b8;
-            font-family: 'Inter', sans-serif;
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: 0.2s ease;
-        }
-
-        .shop-tab-btn:hover {
-            border-color: rgba(18, 184, 62, 0.45);
-            color: #ffffff;
-        }
-
-        .shop-tab-btn.active {
-            background: rgba(18, 184, 62, 0.16);
-            border-color: var(--np-green);
-            color: #ffffff;
-            box-shadow: 0 6px 18px rgba(18, 184, 62, 0.2);
-        }
-
-        .tab-panel {
-            display: none;
-        }
-
-        .tab-panel.active {
-            display: block;
-        }
-
-        .np-info-banner {
-            margin-bottom: 26px;
-            padding: 14px 20px;
-            border-radius: 8px;
-            background: #121614;
-            border: 1px solid rgba(18, 184, 62, 0.35);
-            border-left: 4px solid var(--np-green);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            text-align: center;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-        }
-
-        .np-badge {
-            background: linear-gradient(135deg, var(--np-green), var(--np-green-dark));
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 4px;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .np-info-banner p {
-            margin: 0;
-            font-size: 13.5px;
-            color: #dce3ec;
-        }
-
-        .np-info-banner strong {
-            color: var(--np-green-soft);
         }
 
         .vip-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 22px;
-            align-items: stretch;
-        }
-
-        .pp-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 22px;
@@ -217,6 +127,8 @@
 
         .vip-card:hover {
             transform: translateY(-4px);
+            border-color: var(--tier-color);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
         }
 
         .vip-badge {
@@ -231,70 +143,51 @@
             text-transform: uppercase;
         }
 
-        .np-discount-tag {
-            position: absolute;
-            top: -11px;
-            left: 16px;
-            background: linear-gradient(135deg, var(--np-green), var(--np-green-dark));
-            color: #ffffff;
-            font-size: 10.5px;
-            font-weight: 800;
-            padding: 3px 9px;
-            border-radius: 4px;
-            letter-spacing: 0.4px;
+        .vip-silver {
+            --tier-color: #cbd5e1;
+            --tier-bg: rgba(203, 213, 225, 0.12);
         }
 
-        .vip-silver { --tier-color: #86efac; --tier-bg: rgba(134, 239, 172, 0.12); }
-        .vip-gold { --tier-color: #ffd166; --tier-bg: rgba(255, 209, 102, 0.14); }
-        .vip-diamond { --tier-color: #26df58; --tier-bg: rgba(38, 223, 88, 0.14); }
-        .vip-emerald { --tier-color: #12b83e; --tier-bg: rgba(18, 184, 62, 0.16); }
-        .pack-starter { --tier-color: #6ef08f; --tier-bg: rgba(110, 240, 143, 0.12); }
-        .pack-night { --tier-color: #ffd166; --tier-bg: rgba(255, 209, 102, 0.14); }
-        .pack-pro { --tier-color: #26df58; --tier-bg: rgba(38, 223, 88, 0.15); }
-        .pack-ultimate { --tier-color: #12b83e; --tier-bg: rgba(18, 184, 62, 0.18); }
-        .pp-tier-1 { --tier-color: #86efac; --tier-bg: rgba(134, 239, 172, 0.12); }
-        .pp-tier-2 { --tier-color: #6ef08f; --tier-bg: rgba(110, 240, 143, 0.14); }
-        .pp-tier-3 { --tier-color: #ffd166; --tier-bg: rgba(255, 209, 102, 0.14); }
-        .pp-tier-4 { --tier-color: #26df58; --tier-bg: rgba(38, 223, 88, 0.16); }
-
-        .vip-card:hover {
-            border-color: var(--tier-color);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+        .vip-gold {
+            --tier-color: #ffd166;
+            --tier-bg: rgba(255, 209, 102, 0.14);
         }
 
-        .vip-emerald,
-        .pack-ultimate,
-        .pp-tier-4 {
+        .vip-diamond {
+            --tier-color: #26df58;
+            --tier-bg: rgba(38, 223, 88, 0.15);
+        }
+
+        .vip-emerald {
+            --tier-color: #12b83e;
+            --tier-bg: rgba(18, 184, 62, 0.18);
             border-color: rgba(18, 184, 62, 0.36);
         }
 
-        .vip-emerald .vip-badge,
-        .pack-ultimate .vip-badge,
-        .pp-tier-4 .vip-badge {
-            background: var(--np-green);
-            color: #08120a;
+        .vip-diamond .vip-badge {
+            background: var(--np-green-bright);
+            color: #071209;
         }
 
-        .vip-diamond .vip-badge,
-        .pack-pro .vip-badge,
-        .pp-tier-3 .vip-badge {
-            background: var(--np-gold);
-            color: #18120a;
+        .vip-emerald .vip-badge {
+            background: var(--np-green);
+            color: #ffffff;
         }
 
         .vip-icon-wrap {
-            width: 52px;
-            height: 52px;
+            width: 54px;
+            height: 54px;
             border-radius: 10px;
             background: var(--tier-bg);
             color: var(--tier-color);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
+            font-size: 23px;
             margin-top: 6px;
             margin-bottom: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--tier-color);
+            box-shadow: 0 0 18px color-mix(in srgb, var(--tier-color) 25%, transparent);
         }
 
         .vip-title {
@@ -314,14 +207,6 @@
             margin-bottom: 18px;
             padding-bottom: 16px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .vip-old-price {
-            display: block;
-            font-size: 13px;
-            color: #64748b;
-            text-decoration: line-through;
-            margin-bottom: 2px;
         }
 
         .vip-price {
@@ -386,32 +271,6 @@
             color: #ffffff;
         }
 
-        .shop-info-box {
-            margin-top: 34px;
-            background: #121614;
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-left: 4px solid var(--np-green);
-            border-radius: 6px;
-            padding: 18px 22px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
-            font-size: 13px;
-            color: #cbd5e1;
-        }
-
-        .shop-info-box strong {
-            color: #ffffff;
-        }
-
-        .shop-info-box a {
-            color: var(--np-green-soft);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -460,10 +319,6 @@
             cursor: pointer;
         }
 
-        .modal-close:hover {
-            color: #ffffff;
-        }
-
         .selected-pack-summary {
             background: #0c0f0d;
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -505,12 +360,6 @@
             box-sizing: border-box;
         }
 
-        .form-group input:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: var(--np-green);
-        }
-
         .modal-submit {
             width: 100%;
             padding: 12px;
@@ -523,11 +372,6 @@
             font-weight: 700;
             cursor: pointer;
             margin-top: 4px;
-            transition: 0.2s;
-        }
-
-        .modal-submit:hover {
-            background: linear-gradient(135deg, var(--np-green-bright), var(--np-green));
         }
 
         .order-result {
@@ -548,15 +392,13 @@
         }
 
         @media (max-width: 1050px) {
-            .vip-grid,
-            .pp-grid {
+            .vip-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 600px) {
-            .vip-grid,
-            .pp-grid {
+            .vip-grid {
                 grid-template-columns: 1fr;
             }
             .shop-hero h1 {
@@ -582,375 +424,126 @@
     </nav>
 
     <header class="shop-hero">
-        <h1><span class="mint">NextProject Roleplay</span> Prémium Shop</h1>
-        <p>Támogasd a szerver fejlesztését, és szerezz exkluzív VIP előnyöket, Prémium Pontot és változatos csomagokat a 2027-es indulásra hangolva.</p>
+        <h1><span class="mint">NextProject</span> VIP Rangok</h1>
+        <p>Válaszd ki a szintednek megfelelő VIP csomagot a 2027-es indulásra hangolva.</p>
         <a href="index.html" class="shop-back-btn"><i class="fa-solid fa-arrow-left"></i> Vissza a főoldalra</a>
     </header>
 
     <main class="shop-main">
-        <div class="shop-tabs" role="tablist">
-            <button type="button" class="shop-tab-btn active" id="tabVipBtn" role="tab" aria-selected="true" onclick="switchShopTab('vip')">
-                <i class="fa-solid fa-crown"></i> VIP Rangok
-            </button>
-            <button type="button" class="shop-tab-btn" id="tabPacksBtn" role="tab" aria-selected="false" onclick="switchShopTab('packs')">
-                <i class="fa-solid fa-box-open"></i> Csomagok
-            </button>
-            <button type="button" class="shop-tab-btn" id="tabPpBtn" role="tab" aria-selected="false" onclick="switchShopTab('pp')">
-                <i class="fa-solid fa-coins"></i> Prémium Pont
-            </button>
-        </div>
+        <div class="vip-grid">
 
-        <!-- VIP FÜL -->
-        <section class="tab-panel active" id="panel-vip" role="tabpanel">
-            <div class="np-info-banner">
-                <span class="np-badge">NextProject • 2027</span>
-                <p>Akciós bevezető csomagok és <strong>Prémium Pont</strong> jóváírások a NextProject 2027-es rajtjához igazítva.</p>
+            <!-- Ezüst VIP -->
+            <div class="vip-card vip-silver">
+                <div>
+                    <div class="vip-icon-wrap">
+                        <i class="fa-regular fa-gem"></i>
+                    </div>
+                    <h2 class="vip-title">Ezüst VIP</h2>
+                    <p class="vip-duration">30 napos időtartam</p>
+                    <div class="vip-price-wrap">
+                        <div class="vip-price">1 500 Ft <span>/ 30 nap</span></div>
+                    </div>
+                    <ul class="vip-features">
+                        <li><i class="fa-solid fa-check"></i> <span><strong>2 500 PP</strong> azonnali jóváírás</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>Ezüst gyémánt-jelvény a név és a chat mellett</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>+10% fizetés bónusz alapmunkáknál</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>Kedvezményes műhelyi gumicsere</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>VIP támogatói rang a NextProject Discordon</span></li>
+                    </ul>
+                </div>
+                <button type="button" class="btn-buy-vip" onclick="openVipModal('Ezüst VIP (2 500 PP)', '1 500 Ft')">
+                    <i class="fa-regular fa-gem"></i> Kiválasztás
+                </button>
             </div>
 
-            <div class="vip-grid">
-
-                <!-- 1. Ezüst VIP -->
-                <div class="vip-card vip-silver">
-                    <span class="np-discount-tag">-33%</span>
-                    <div>
-                        <div class="vip-icon-wrap">
-                            <i class="fa-solid fa-medal"></i>
-                        </div>
-                        <h2 class="vip-title">Ezüst VIP</h2>
-                        <p class="vip-duration">30 napos időtartam</p>
-                        <div class="vip-price-wrap">
-                            <span class="vip-old-price">1 500 Ft</span>
-                            <div class="vip-price">1 000 Ft <span>/ 30 nap</span></div>
-                        </div>
-
-                        <ul class="vip-features">
-                            <li><i class="fa-solid fa-check"></i> <span><strong>2 500 PP</strong> azonnali jóváírás</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Ezüst jelvény a név és a chat mellett</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>+12% fizetés bónusz alapmunkáknál</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Kedvezményes műhelyi gumicsere</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>VIP támogatói rang a NextProject Discordon</span></li>
-                        </ul>
+            <!-- Arany VIP -->
+            <div class="vip-card vip-gold">
+                <div>
+                    <div class="vip-icon-wrap">
+                        <i class="fa-regular fa-gem"></i>
                     </div>
-
-                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Ezüst VIP (2 500 PP)', '1 000 Ft')">
-                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                    </button>
-                </div>
-
-                <!-- 2. Arany VIP -->
-                <div class="vip-card vip-gold">
-                    <span class="np-discount-tag">-17%</span>
-                    <div>
-                        <div class="vip-icon-wrap">
-                            <i class="fa-solid fa-crown"></i>
-                        </div>
-                        <h2 class="vip-title">Arany VIP</h2>
-                        <p class="vip-duration">30 napos időtartam</p>
-                        <div class="vip-price-wrap">
-                            <span class="vip-old-price">3 000 Ft</span>
-                            <div class="vip-price">2 500 Ft <span>/ 30 nap</span></div>
-                        </div>
-
-                        <ul class="vip-features">
-                            <li><i class="fa-solid fa-check"></i> <span><strong>7 000 PP</strong> azonnali jóváírás</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>+22% fizetés bónusz alapmunkáknál</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Egyedi telefonszám igénylés</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Különleges chat-kiemelés és névtábla</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Gyorsabb ügyintézés a supportban</span></li>
-                        </ul>
+                    <h2 class="vip-title">Arany VIP</h2>
+                    <p class="vip-duration">30 napos időtartam</p>
+                    <div class="vip-price-wrap">
+                        <div class="vip-price">3 000 Ft <span>/ 30 nap</span></div>
                     </div>
-
-                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Arany VIP (7 000 PP)', '2 500 Ft')">
-                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                    </button>
+                    <ul class="vip-features">
+                        <li><i class="fa-solid fa-check"></i> <span><strong>6 500 PP</strong> azonnali jóváírás</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>Arany gyémánt-jelvény és kiemeltebb chat-megjelenés</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>+20% fizetés bónusz alapmunkáknál</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>Egyedi telefonszám igénylési lehetőség</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>Gyorsabb ügyintézés a supportban</span></li>
+                    </ul>
                 </div>
-
-                <!-- 3. Gyémánt VIP -->
-                <div class="vip-card vip-diamond">
-                    <span class="np-discount-tag">-10%</span>
-                    <span class="vip-badge">Népszerű</span>
-                    <div>
-                        <div class="vip-icon-wrap">
-                            <i class="fa-regular fa-gem"></i>
-                        </div>
-                        <h2 class="vip-title">Gyémánt VIP</h2>
-                        <p class="vip-duration">30 napos időtartam</p>
-                        <div class="vip-price-wrap">
-                            <span class="vip-old-price">5 000 Ft</span>
-                            <div class="vip-price">4 500 Ft <span>/ 30 nap</span></div>
-                        </div>
-
-                        <ul class="vip-features">
-                            <li><i class="fa-solid fa-check"></i> <span><strong>15 000 PP</strong> azonnali jóváírás</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>+32% fizetés bónusz alapmunkáknál</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Heti 1 meglepetésdoboz</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Exkluzív ruhadarab / kiegészítő hozzáférés</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Kiemelt belépési sorrend csúcsidőben</span></li>
-                        </ul>
-                    </div>
-
-                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Gyémánt VIP (15 000 PP)', '4 500 Ft')">
-                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                    </button>
-                </div>
-
-                <!-- 4. Smaragd VIP -->
-                <div class="vip-card vip-emerald">
-                    <span class="np-discount-tag">-34%</span>
-                    <span class="vip-badge">Legjobb ajánlat</span>
-                    <div>
-                        <div class="vip-icon-wrap">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h2 class="vip-title">Smaragd VIP</h2>
-                        <p class="vip-duration">30 napos időtartam</p>
-                        <div class="vip-price-wrap">
-                            <span class="vip-old-price">8 000 Ft</span>
-                            <div class="vip-price">5 300 Ft <span>/ 30 nap</span></div>
-                        </div>
-
-                        <ul class="vip-features">
-                            <li><i class="fa-solid fa-check"></i> <span><strong>25 000 PP</strong> azonnali jóváírás</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>+40% fizetés bónusz alapmunkáknál</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Heti 2 meglepetésdoboz</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Egyedi stíluselemek (név, jelvény, kiegészítő)</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Elsőbbségi támogatás és egyedi Discord rang</span></li>
-                        </ul>
-                    </div>
-
-                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Smaragd VIP (25 000 PP)', '5 300 Ft')">
-                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                    </button>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- CSOMAGOK FÜL -->
-        <section class="tab-panel" id="panel-packs" role="tabpanel">
-            <div class="np-info-banner">
-                <span class="np-badge">Változatos Csomagok</span>
-                <p>Különböző játékstílusokra szabott csomagok a <strong>NextProject</strong> indulásához — kezdéshez, éjszakai RP-hez és haladó támogatáshoz.</p>
+                <button type="button" class="btn-buy-vip" onclick="openVipModal('Arany VIP (6 500 PP)', '3 000 Ft')">
+                    <i class="fa-regular fa-gem"></i> Kiválasztás
+                </button>
             </div>
 
-            <div class="vip-grid">
-
-                <!-- 1. Kezdő Csomag -->
-                <div class="vip-card pack-starter">
-                    <div>
-                        <div class="vip-icon-wrap">
-                            <i class="fa-solid fa-seedling"></i>
-                        </div>
-                        <h2 class="vip-title">Kezdő Csomag</h2>
-                        <p class="vip-duration">Biztos indulás a rajton</p>
-                        <div class="vip-price-wrap">
-                            <span class="vip-old-price">2 300 Ft</span>
-                            <div class="vip-price">1 800 Ft <span>/ csomag</span></div>
-                        </div>
-
-                        <ul class="vip-features">
-                            <li><i class="fa-solid fa-check"></i> <span><strong>3 500 PP</strong> azonnali jóváírás</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Alap felszerelés és kezdő pakk</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>2 db gyors szerelő- és javítókártya</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Kezdő munkatámogatás az első napokra</span></li>
-                        </ul>
+            <!-- Gyémánt VIP -->
+            <div class="vip-card vip-diamond">
+                <span class="vip-badge">Népszerű</span>
+                <div>
+                    <div class="vip-icon-wrap">
+                        <i class="fa-regular fa-gem"></i>
                     </div>
-
-                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Kezdő Csomag (3 500 PP)', '1 800 Ft')">
-                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                    </button>
-                </div>
-
-                <!-- 2. Utazó Csomag -->
-                <div class="vip-card pack-pro">
-                    <span class="vip-badge">Új</span>
-                    <div>
-                        <div class="vip-icon-wrap">
-                            <i class="fa-solid fa-route"></i>
-                        </div>
-                        <h2 class="vip-title">Utazó Csomag</h2>
-                        <p class="vip-duration">Hosszabb utakhoz és flottához</p>
-                        <div class="vip-price-wrap">
-                            <span class="vip-old-price">4 400 Ft</span>
-                            <div class="vip-price">3 500 Ft <span>/ csomag</span></div>
-                        </div>
-
-                        <ul class="vip-features">
-                            <li><i class="fa-solid fa-check"></i> <span><strong>8 000 PP</strong> azonnali jóváírás</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Prémium gumiszett és karbantartó csomag</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Egyedi kiegészítő a karakterhez</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>1 db meglepetésdoboz</span></li>
-                        </ul>
+                    <h2 class="vip-title">Gyémánt VIP</h2>
+                    <p class="vip-duration">30 napos időtartam</p>
+                    <div class="vip-price-wrap">
+                        <div class="vip-price">5 000 Ft <span>/ 30 nap</span></div>
                     </div>
-
-                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Utazó Csomag (8 000 PP)', '3 500 Ft')">
-                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                    </button>
+                    <ul class="vip-features">
+                        <li><i class="fa-solid fa-check"></i> <span><strong>14 000 PP</strong> azonnali jóváírás</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>Élénk zöld gyémánt-jelvény és egyedi névtábla-stílus</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>+30% fizetés bónusz alapmunkáknál</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>Heti 1 meglepetésdoboz</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>Kiemelt belépési sorrend csúcsidőben</span></li>
+                    </ul>
                 </div>
-
-                <!-- 3. Éjszakai Csomag -->
-                <div class="vip-card pack-night">
-                    <span class="vip-badge">Népszerű</span>
-                    <div>
-                        <div class="vip-icon-wrap">
-                            <i class="fa-solid fa-moon"></i>
-                        </div>
-                        <h2 class="vip-title">Éjszakai Csomag</h2>
-                        <p class="vip-duration">Stílus és városi RP</p>
-                        <div class="vip-price-wrap">
-                            <span class="vip-old-price">7 500 Ft</span>
-                            <div class="vip-price">6 200 Ft <span>/ csomag</span></div>
-                        </div>
-
-                        <ul class="vip-features">
-                            <li><i class="fa-solid fa-check"></i> <span><strong>18 000 PP</strong> azonnali jóváírás</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span><strong>14 napos Arany VIP</strong> státusz</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Egyedi hangjelzés és optikai hangulat-extra</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Prémium járműápoló és karbantartó szett</span></li>
-                        </ul>
-                    </div>
-
-                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Éjszakai Csomag (18 000 PP + 14 nap Arany VIP)', '6 200 Ft')">
-                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                    </button>
-                </div>
-
-                <!-- 4. Ultimate Csomag -->
-                <div class="vip-card pack-ultimate">
-                    <span class="vip-badge">Max tartalom</span>
-                    <div>
-                        <div class="vip-icon-wrap">
-                            <i class="fa-solid fa-gem"></i>
-                        </div>
-                        <h2 class="vip-title">Ultimate Csomag</h2>
-                        <p class="vip-duration">Teljes támogatói pakk</p>
-                        <div class="vip-price-wrap">
-                            <span class="vip-old-price">11 500 Ft</span>
-                            <div class="vip-price">9 500 Ft <span>/ csomag</span></div>
-                        </div>
-
-                        <ul class="vip-features">
-                            <li><i class="fa-solid fa-check"></i> <span><strong>32 000 PP</strong> azonnali jóváírás</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span><strong>30 napos Gyémánt VIP</strong> státusz</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>3 db meglepetésdoboz</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Egyedi azonosító és válogatott kiegészítők</span></li>
-                        </ul>
-                    </div>
-
-                    <button type="button" class="btn-buy-vip" onclick="openVipModal('Ultimate Csomag (32 000 PP + 30 nap Gyémánt VIP)', '9 500 Ft')">
-                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                    </button>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- PRÉMIUM PONT FÜL -->
-        <section class="tab-panel" id="panel-pp" role="tabpanel">
-            <div class="np-info-banner">
-                <span class="np-badge">Prémium Pont (PP)</span>
-                <p>Közvetlen <strong>Prémium Pont</strong> csomagok a játékbeli extrákhoz és támogatói funkciókhoz.</p>
+                <button type="button" class="btn-buy-vip" onclick="openVipModal('Gyémánt VIP (14 000 PP)', '5 000 Ft')">
+                    <i class="fa-regular fa-gem"></i> Kiválasztás
+                </button>
             </div>
 
-            <div class="pp-grid">
-                <div class="vip-card pp-tier-1">
-                    <div>
-                        <div class="vip-icon-wrap"><i class="fa-solid fa-coins"></i></div>
-                        <h2 class="vip-title">3 000 PP</h2>
-                        <p class="vip-duration">Alap PP csomag</p>
-                        <div class="vip-price-wrap">
-                            <div class="vip-price">1 000 Ft <span>/ csomag</span></div>
-                        </div>
-                        <ul class="vip-features">
-                            <li><i class="fa-solid fa-check"></i> <span><strong>3 000 PP</strong> jóváírás a fiókra</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Használható a játékbeli prémium menüben</span></li>
-                        </ul>
+            <!-- Smaragd VIP -->
+            <div class="vip-card vip-emerald">
+                <span class="vip-badge">Legjobb</span>
+                <div>
+                    <div class="vip-icon-wrap">
+                        <i class="fa-regular fa-gem"></i>
                     </div>
-                    <button type="button" class="btn-buy-vip" onclick="openVipModal('3 000 Prémium Pont', '1 000 Ft')">
-                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                    </button>
-                </div>
-
-                <div class="vip-card pp-tier-2">
-                    <div>
-                        <div class="vip-icon-wrap"><i class="fa-solid fa-coins"></i></div>
-                        <h2 class="vip-title">8 000 PP</h2>
-                        <p class="vip-duration">Bővített PP csomag</p>
-                        <div class="vip-price-wrap">
-                            <div class="vip-price">2 500 Ft <span>/ csomag</span></div>
-                        </div>
-                        <ul class="vip-features">
-                            <li><i class="fa-solid fa-check"></i> <span><strong>8 000 PP</strong> jóváírás a fiókra</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Kedvezőbb pont/forint arány</span></li>
-                        </ul>
+                    <h2 class="vip-title">Smaragd VIP</h2>
+                    <p class="vip-duration">30 napos időtartam</p>
+                    <div class="vip-price-wrap">
+                        <div class="vip-price">8 000 Ft <span>/ 30 nap</span></div>
                     </div>
-                    <button type="button" class="btn-buy-vip" onclick="openVipModal('8 000 Prémium Pont', '2 500 Ft')">
-                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                    </button>
+                    <ul class="vip-features">
+                        <li><i class="fa-solid fa-check"></i> <span><strong>25 000 PP</strong> azonnali jóváírás</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>Smaragdzöld gyémánt-jelvény és egyedi stíluselemek</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>+40% fizetés bónusz alapmunkáknál</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>Heti 2 meglepetésdoboz</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>Elsőbbségi támogatás és egyedi Discord rang</span></li>
+                    </ul>
                 </div>
-
-                <div class="vip-card pp-tier-3">
-                    <span class="vip-badge">Népszerű</span>
-                    <div>
-                        <div class="vip-icon-wrap"><i class="fa-solid fa-sack-dollar"></i></div>
-                        <h2 class="vip-title">17 000 PP</h2>
-                        <p class="vip-duration">Haladó PP csomag</p>
-                        <div class="vip-price-wrap">
-                            <div class="vip-price">5 000 Ft <span>/ csomag</span></div>
-                        </div>
-                        <ul class="vip-features">
-                            <li><i class="fa-solid fa-check"></i> <span><strong>17 000 PP</strong> jóváírás a fiókra</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Ideális nagyobb tételekhez és kiegészítőkhöz</span></li>
-                        </ul>
-                    </div>
-                    <button type="button" class="btn-buy-vip" onclick="openVipModal('17 000 Prémium Pont', '5 000 Ft')">
-                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                    </button>
-                </div>
-
-                <div class="vip-card pp-tier-4">
-                    <span class="vip-badge">Legjobb érték</span>
-                    <div>
-                        <div class="vip-icon-wrap"><i class="fa-solid fa-vault"></i></div>
-                        <h2 class="vip-title">36 000 PP</h2>
-                        <p class="vip-duration">Nagy PP csomag</p>
-                        <div class="vip-price-wrap">
-                            <div class="vip-price">10 000 Ft <span>/ csomag</span></div>
-                        </div>
-                        <ul class="vip-features">
-                            <li><i class="fa-solid fa-check"></i> <span><strong>36 000 PP</strong> jóváírás a fiókra</span></li>
-                            <li><i class="fa-solid fa-check"></i> <span>Maximális pontmennyiség egy csomagban</span></li>
-                        </ul>
-                    </div>
-                    <button type="button" class="btn-buy-vip" onclick="openVipModal('36 000 Prémium Pont', '10 000 Ft')">
-                        <i class="fa-solid fa-cart-shopping"></i> Kiválasztás
-                    </button>
-                </div>
+                <button type="button" class="btn-buy-vip" onclick="openVipModal('Smaragd VIP (25 000 PP)', '8 000 Ft')">
+                    <i class="fa-regular fa-gem"></i> Kiválasztás
+                </button>
             </div>
-        </section>
 
-        <div class="shop-info-box">
-            <div>
-                <strong>Támogatás és ügyintézés:</strong> Ha kérdésed van a csomagokkal vagy az igényléssel kapcsolatban, írj a <a href="mailto:support@nextproject.hu">support@nextproject.hu</a> címre, vagy keress minket a NextProject Discordon.
-            </div>
-            <div>
-                <strong>NextProject • 2027</strong>
-            </div>
         </div>
     </main>
 
-    <!-- Rendelés / Igénylés modál -->
     <div class="modal-overlay" id="vipModal" aria-hidden="true">
         <div class="modal-card">
             <div class="modal-header">
-                <h3>Csomag kiválasztása</h3>
+                <h3>VIP kiválasztása</h3>
                 <button type="button" class="modal-close" onclick="closeVipModal()" aria-label="Bezárás">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <div class="selected-pack-summary">
-                <span id="modalPackName">Csomag</span>
+                <span id="modalPackName">VIP</span>
                 <strong id="modalPackPrice">0 Ft</strong>
             </div>
 
@@ -988,21 +581,6 @@
     </footer>
 
     <script>
-        function switchShopTab(tabName) {
-            const tabs = {
-                vip: { btn: document.getElementById("tabVipBtn"), panel: document.getElementById("panel-vip") },
-                packs: { btn: document.getElementById("tabPacksBtn"), panel: document.getElementById("panel-packs") },
-                pp: { btn: document.getElementById("tabPpBtn"), panel: document.getElementById("panel-pp") }
-            };
-
-            Object.keys(tabs).forEach(key => {
-                const isActive = key === tabName;
-                tabs[key].btn.classList.toggle("active", isActive);
-                tabs[key].btn.setAttribute("aria-selected", isActive ? "true" : "false");
-                tabs[key].panel.classList.toggle("active", isActive);
-            });
-        }
-
         let currentPackName = "";
         let currentPackPrice = "";
 
@@ -1031,9 +609,9 @@
             const resultBox = document.getElementById("orderResult");
             resultBox.style.display = "block";
             resultBox.innerHTML =
-                `<strong>Kiválasztott tétel:</strong> ${currentPackName} (${currentPackPrice})<br>` +
+                `<strong>Kiválasztott VIP:</strong> ${currentPackName} (${currentPackPrice})<br>` +
                 `<strong>Karakternév:</strong> ${charName} • <strong>Fizetés:</strong> ${method}<br>` +
-                `Az ügyintézéshez küldd el ezeket az adatokat a <a href="mailto:support@nextproject.hu?subject=NextProject%20Shop%20ig%C3%A9nyl%C3%A9s">support@nextproject.hu</a> címre (${email}).`;
+                `Küldd el ezeket az adatokat a <a href="mailto:support@nextproject.hu?subject=NextProject%20VIP%20ig%C3%A9nyl%C3%A9s">support@nextproject.hu</a> címre (${email}).`;
         }
 
         document.getElementById("vipModal").addEventListener("click", function (e) {
