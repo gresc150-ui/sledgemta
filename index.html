@@ -374,6 +374,190 @@
             padding-left: 18px;
         }
 
+        /* Élő Discord Widget (NextProject stílus) */
+        .v4-discord-widget {
+            margin-top: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+        }
+
+        .v4-dc-top {
+            padding: 16px 20px;
+            background: linear-gradient(90deg, rgba(18, 184, 62, 0.14), rgba(29, 32, 34, 0.95));
+            border-bottom: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .v4-dc-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .v4-dc-title i {
+            font-size: 18px;
+            color: var(--np-green-bright);
+        }
+
+        .v4-dc-title h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .v4-dc-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .v4-dc-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(18, 184, 62, 0.14);
+            border: 1px solid rgba(18, 184, 62, 0.35);
+            color: var(--np-green-soft);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .v4-dc-pill .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--np-green-bright);
+            box-shadow: 0 0 8px var(--np-green-bright);
+        }
+
+        .v4-dc-join-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border-radius: 4px;
+            background: var(--np-green);
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: 700;
+            transition: background 0.18s ease;
+        }
+
+        .v4-dc-join-btn:hover {
+            background: var(--np-green-bright);
+            color: #0b140d;
+        }
+
+        .v4-dc-body {
+            padding: 18px 20px;
+        }
+
+        .v4-dc-label {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin: 0 0 12px;
+        }
+
+        .v4-dc-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 10px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .v4-dc-members::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .v4-dc-members::-webkit-scrollbar-thumb {
+            background: rgba(18, 184, 62, 0.35);
+            border-radius: 999px;
+        }
+
+        .v4-dc-member {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-card-bottom);
+            border: 1px solid var(--border-line);
+            padding: 8px 10px;
+            border-radius: 4px;
+            min-width: 0;
+        }
+
+        .v4-dc-avatar-box {
+            position: relative;
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .v4-dc-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .v4-dc-status {
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: 2px solid var(--bg-card-bottom);
+        }
+
+        .dc-online { background: #26df58; }
+        .dc-idle { background: #eab308; }
+        .dc-dnd { background: #ef4444; }
+
+        .v4-dc-user-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .v4-dc-username {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .v4-dc-activity {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .v4-dc-empty {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
         .v4-footer {
             background: #111314;
             border-top: 1px solid var(--border-line);
@@ -516,6 +700,31 @@
                     </p>
                 </div>
             </div>
+
+            <!-- Élő Discord Szerver Widget -->
+            <div class="v4-discord-widget" id="discordWidget">
+                <div class="v4-dc-top">
+                    <div class="v4-dc-title">
+                        <i class="fa-brands fa-discord"></i>
+                        <h3 id="dcServerName">NextProject Discord</h3>
+                    </div>
+                    <div class="v4-dc-meta">
+                        <span class="v4-dc-pill">
+                            <span class="dot"></span>
+                            <span id="dcOnlineCount">Betöltés...</span>
+                        </span>
+                        <a href="https://discord.gg/8nf4tAhmeb" target="_blank" rel="noopener noreferrer" class="v4-dc-join-btn">
+                            <i class="fa-solid fa-right-to-bracket"></i> Csatlakozás
+                        </a>
+                    </div>
+                </div>
+                <div class="v4-dc-body">
+                    <p class="v4-dc-label">Elérhető tagok a Discordon</p>
+                    <div class="v4-dc-members" id="dcMembersList">
+                        <p class="v4-dc-empty">Taglista betöltése...</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -576,6 +785,56 @@
 
         updateCountdown();
         setInterval(updateCountdown, 1000);
+
+        // Élő Discord Widget adatlekérés
+        async function loadDiscordWidget() {
+            const GUILD_ID = "1581459233680134175";
+            const nameEl = document.getElementById("dcServerName");
+            const countEl = document.getElementById("dcOnlineCount");
+            const listEl = document.getElementById("dcMembersList");
+
+            try {
+                const res = await fetch(`https://discord.com/api/guilds/${GUILD_ID}/widget.json`);
+                if (!res.ok) throw new Error("Widget API nem elérhető");
+                const data = await res.json();
+
+                if (data.name) nameEl.textContent = data.name;
+                countEl.textContent = `${data.presence_count ?? 0} online`;
+
+                if (!data.members || data.members.length === 0) {
+                    listEl.innerHTML = '<p class="v4-dc-empty">Jelenleg nincs elérhető tag.</p>';
+                    return;
+                }
+
+                listEl.innerHTML = data.members.slice(0, 24).map((m) => {
+                    const statusClass =
+                        m.status === "idle" ? "dc-idle" :
+                        m.status === "dnd" ? "dc-dnd" : "dc-online";
+                    const activity = m.game && m.game.name ? m.game.name : "Elérhető";
+                    const safeName = String(m.username).replace(/[<>&"']/g, "");
+                    const safeAct = String(activity).replace(/[<>&"']/g, "");
+
+                    return `
+                        <div class="v4-dc-member">
+                            <div class="v4-dc-avatar-box">
+                                <img src="${m.avatar_url}" alt="${safeName}" class="v4-dc-avatar" loading="lazy">
+                                <span class="v4-dc-status ${statusClass}"></span>
+                            </div>
+                            <div class="v4-dc-user-info">
+                                <span class="v4-dc-username">${safeName}</span>
+                                <span class="v4-dc-activity">${safeAct}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            } catch (err) {
+                countEl.textContent = "Online";
+                listEl.innerHTML = '<p class="v4-dc-empty">Csatlakozz a Discord szerverünkhöz a fenti gombbal!</p>';
+            }
+        }
+
+        loadDiscordWidget();
+        setInterval(loadDiscordWidget, 60000);
     </script>
 </body>
 </html>
