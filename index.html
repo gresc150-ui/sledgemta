@@ -374,9 +374,16 @@
             padding-left: 18px;
         }
 
-        /* Élő Discord Widget (NextProject stílus) */
-        .v4-discord-widget {
+        /* Discord Widget szekció */
+        .v4-discord-section {
             margin-top: 24px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .v4-discord-widget {
             background: var(--bg-card);
             border: 1px solid var(--border-line);
             border-radius: 4px;
@@ -473,9 +480,9 @@
 
         .v4-dc-members {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
             gap: 10px;
-            max-height: 220px;
+            max-height: 240px;
             overflow-y: auto;
         }
 
@@ -558,6 +565,35 @@
             margin: 0;
         }
 
+        .v4-dc-iframe-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: 4px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+        }
+
+        .v4-dc-iframe-title {
+            width: 100%;
+            margin: 0 0 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--np-green-soft);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .v4-dc-iframe-card iframe {
+            width: 100%;
+            max-width: 380px;
+            height: 360px;
+            border-radius: 4px;
+        }
+
         .v4-footer {
             background: #111314;
             border-top: 1px solid var(--border-line);
@@ -573,7 +609,8 @@
 
         @media (max-width: 860px) {
             .v4-cards,
-            .v4-info-grid {
+            .v4-info-grid,
+            .v4-discord-section {
                 grid-template-columns: 1fr;
             }
 
@@ -629,7 +666,7 @@
                 </div>
 
                 <div class="v4-card-actions">
-                    <a href="https://discord.gg/8nf4tAhmeb" target="_blank" rel="noopener noreferrer">
+                    <a href="https://discord.gg/nextproject" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-discord"></i>
                         <span>Discord</span>
                     </a>
@@ -668,7 +705,7 @@
                         <i class="fa-solid fa-book"></i>
                         <span>Szabályzat</span>
                     </a>
-                    <a href="https://discord.gg/8nf4tAhmeb" target="_blank" rel="noopener noreferrer">
+                    <a href="https://discord.gg/nextproject" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-discord"></i>
                         <span>Közösség</span>
                     </a>
@@ -695,41 +732,58 @@
                     <h3>Közösség és támogatás</h3>
                     <p>
                         A NextProject fejlesztése a 2027-es indulásra épít zöld-fekete arculattal és egységes felületekkel.
-                        Közösség: <a href="https://discord.gg/8nf4tAhmeb" target="_blank" rel="noopener noreferrer" style="color: var(--np-green-soft);">discord.gg/8nf4tAhmeb</a> •
+                        Közösség: <a href="https://discord.gg/nextproject" target="_blank" rel="noopener noreferrer" style="color: var(--np-green-soft);">discord.gg/nextproject</a> •
                         Kapcsolat: <a href="mailto:support@nextproject.hu" style="color: var(--np-green-soft);">support@nextproject.hu</a>
                     </p>
                 </div>
             </div>
 
-            <!-- Élő Discord Szerver Widget -->
-            <div class="v4-discord-widget" id="discordWidget">
-                <div class="v4-dc-top">
-                    <div class="v4-dc-title">
-                        <i class="fa-brands fa-discord"></i>
-                        <h3 id="dcServerName">NextProject Discord</h3>
+            <div class="v4-discord-section">
+                <!-- Egyedi NextProject Élő Discord Widget (JSON API) -->
+                <div class="v4-discord-widget" id="discordWidget">
+                    <div class="v4-dc-top">
+                        <div class="v4-dc-title">
+                            <i class="fa-brands fa-discord"></i>
+                            <h3 id="dcServerName">NextProject Discord</h3>
+                        </div>
+                        <div class="v4-dc-meta">
+                            <span class="v4-dc-pill">
+                                <span class="dot"></span>
+                                <span id="dcOnlineCount">Betöltés...</span>
+                            </span>
+                            <a href="https://discord.gg/nextproject" target="_blank" rel="noopener noreferrer" class="v4-dc-join-btn">
+                                <i class="fa-solid fa-right-to-bracket"></i> Csatlakozás
+                            </a>
+                        </div>
                     </div>
-                    <div class="v4-dc-meta">
-                        <span class="v4-dc-pill">
-                            <span class="dot"></span>
-                            <span id="dcOnlineCount">Betöltés...</span>
-                        </span>
-                        <a href="https://discord.gg/8nf4tAhmeb" target="_blank" rel="noopener noreferrer" class="v4-dc-join-btn">
-                            <i class="fa-solid fa-right-to-bracket"></i> Csatlakozás
-                        </a>
+                    <div class="v4-dc-body">
+                        <p class="v4-dc-label">Elérhető tagok a Discordon</p>
+                        <div class="v4-dc-members" id="dcMembersList">
+                            <p class="v4-dc-empty">Taglista betöltése...</p>
+                        </div>
                     </div>
                 </div>
-                <div class="v4-dc-body">
-                    <p class="v4-dc-label">Elérhető tagok a Discordon</p>
-                    <div class="v4-dc-members" id="dcMembersList">
-                        <p class="v4-dc-empty">Taglista betöltése...</p>
-                    </div>
+
+                <!-- Gyári Discord Iframe Widget -->
+                <div class="v4-dc-iframe-card">
+                    <h3 class="v4-dc-iframe-title">
+                        <i class="fa-brands fa-discord"></i> Beágyazott szerver widget
+                    </h3>
+                    <iframe
+                        src="https://discord.com/widget?id=1581459233680134175&theme=dark"
+                        width="350"
+                        height="500"
+                        allowtransparency="true"
+                        frameborder="0"
+                        sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts">
+                    </iframe>
                 </div>
             </div>
         </div>
     </section>
 
     <footer class="v4-footer">
-        © 2026–2027 NextProject — Minden jog fenntartva! • <a href="https://discord.gg/8nf4tAhmeb" target="_blank" rel="noopener noreferrer">Discord</a> • <a href="mailto:support@nextproject.hu">support@nextproject.hu</a>
+        © 2026–2027 NextProject — Minden jog fenntartva! • <a href="https://discord.gg/nextproject" target="_blank" rel="noopener noreferrer">Discord</a> • <a href="mailto:support@nextproject.hu">support@nextproject.hu</a>
     </footer>
 
     <script>
@@ -786,15 +840,14 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // Élő Discord Widget adatlekérés
         async function loadDiscordWidget() {
-            const GUILD_ID = "1581459233680134175";
+            const WIDGET_JSON_URL = "https://discord.com/api/guilds/1581459233680134175/widget.json";
             const nameEl = document.getElementById("dcServerName");
             const countEl = document.getElementById("dcOnlineCount");
             const listEl = document.getElementById("dcMembersList");
 
             try {
-                const res = await fetch(`https://discord.com/api/guilds/${GUILD_ID}/widget.json`);
+                const res = await fetch(WIDGET_JSON_URL);
                 if (!res.ok) throw new Error("Widget API nem elérhető");
                 const data = await res.json();
 
