@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <title>NextProject Szabályzata</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Ubuntu', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #e6e6e6;
+            background: radial-gradient(circle at top, #123322 0%, #0d0f0e 55%, #070808 100%);
+        }
+
+        /* Betöltési animáció (fadeInUp) */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Üveghatású (glassmorphism) konténer */
+        .container {
+            width: 100%;
+            max-width: 560px;
+            background: rgba(20, 22, 21, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(46, 204, 113, 0.18);
+            border-radius: 16px;
+            padding: 36px 32px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Fejléc: logó + cím */
+        .header-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        .header-logo {
+            width: 54px;
+            height: auto;
+            cursor: pointer;
+            transition: transform 0.25s ease, filter 0.25s ease;
+            filter: drop-shadow(0 0 6px rgba(46, 204, 113, 0.35));
+        }
+
+        .header-logo:hover {
+            transform: scale(1.15);
+            filter: drop-shadow(0 0 14px rgba(46, 204, 113, 0.75));
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.4px;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: #8f9e95;
+            margin-bottom: 28px;
+        }
+
+        /* Kártyás linkek */
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .card-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: rgba(34, 38, 36, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            color: #e6e6e6;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: all 0.25s ease;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .card-link:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .card-link:nth-child(2) {
+            animation-delay: 0.35s;
+        }
+
+        .card-link:hover {
+            background: rgba(46, 204, 113, 0.14);
+            border-color: rgba(46, 204, 113, 0.65);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(46, 204, 113, 0.18);
+        }
+
+        .card-link .arrow {
+            color: #2ecc71;
+            font-size: 1.2rem;
+            transition: transform 0.25s ease;
+        }
+
+        .card-link:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        /* Lábléc és Discord gomb */
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .discord-btn {
+            display: inline-block;
+            padding: 8px 18px;
+            background: #5865F2;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s ease, transform 0.2s ease;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease 0.5s forwards;
+        }
+
+        .discord-btn:hover {
+            background: #4752c4;
+            transform: translateY(-1px);
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: #6b7570;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-wrapper">
+            <img src="logo.png" alt="NextProject Logo" class="header-logo" onclick="location.reload();" title="Oldal újratöltése">
+            <h1>NextProject Szabályzata</h1>
+        </div>
+        <p class="subtitle">Utoljára frissítve: 2026. 12. 19.</p>
+
+        <div class="links-grid">
+            <a href="aszf/index.html" class="card-link">
+                <span>Általános Szerződési Feltételek</span>
+                <span class="arrow">→</span>
+            </a>
+            <a href="nextszabalyzat.html" class="card-link">
+                <span>Szerver Szabályzat</span>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+
+        <div class="footer">
+            <a href="https://discord.gg/NextProject" target="_blank" rel="noopener noreferrer" class="discord-btn">Discord</a>
+            <div class="copyright">© 2026-2027 @ NextProject @ Multi Theft Auto  </div>
+        </div>
+    </div>
+</body>
+</html>
