@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEEL-GAME - Bejelentkezés</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="icon" type="image/png" href="../servers/4.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="login-page">
+
+    <header id="navbar">
+        <div class="container nav-container">
+            <div class="nav-left">
+                <a href="../index.php" class="nav-brand-container">
+                    <img src="../servers/4.png" alt="Logo" class="nav-logo">
+                    <span class="domain-brand">SEEL-GAME.HU</span>
+                </a>
+            </div>
+            <div class="nav-center">
+            </div>
+            <nav class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="../index.php#social"><i class="fas fa-users"></i> Közösség</a></li>
+                    <li><a href="https://multitheftauto.com/" class="nav-btn btn-download"><i
+                                class="fas fa-download"></i> SEELMTA LETÖLTÉSE</a>
+                    </li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="login-container">
+        <div class="login-card-v2 fade-in">
+            <div class="login-header-v2">
+                <i class="fas fa-sign-in-alt"></i>
+                <h2>Bejelentkezés</h2>
+            </div>
+
+            <div class="login-divider"></div>
+
+            <div id="login-message" class="login-message" role="alert" aria-live="polite"></div>
+
+            <form action="login.php" method="post" class="login-form-v2" id="login-form">
+                <div class="form-group-v2">
+                    <div class="input-wrapper-v2">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" name="username" placeholder="Felhasználónév" required>
+                    </div>
+                    <p class="input-caption">A felhasználóneved, amivel InGame regisztráltál</p>
+                </div>
+
+                <div class="form-group-v2">
+                    <div class="input-wrapper-v2">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Jelszó" required>
+                    </div>
+                </div>
+
+                <div class="login-footer-v2">
+                </div>
+
+                <button type="submit" class="login-btn-v2">
+                    <i class="fas fa-sign-in-alt"></i> Bejelentkezés
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="bg-glow"></div>
+
+    <script src="../assets/script.js"></script>
+    <script>
+        (function () {
+
+            var form = document.getElementById('login-form');
+            var msgEl = document.getElementById('login-message');
+            if (form && msgEl) {
+                var params = new URLSearchParams(window.location.search);
+                if (params.get('session') === 'expired') {
+                    msgEl.textContent = 'A munkameneted lejárt, kérlek jelentkezz be újra.';
+                    msgEl.className = 'login-message login-message-error';
+                    if (window.history && window.history.replaceState) {
+                        var url = window.location.origin + window.location.pathname;
+                        window.history.replaceState({}, document.title, url);
+                    }
+                }
+
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    msgEl.textContent = '';
+                    msgEl.className = 'login-message';
+                    var submitBtn = form.querySelector('button[type="submit"]');
+                    var origText = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Bejelentkezés...';
+                    var fd = new FormData(form);
+                    fetch('login.php', { method: 'POST', body: fd })
+                        .then(function (r) { return r.json(); })
+                        .then(function (data) {
+                            if (data.success && data.redirect) {
+                                window.location.href = data.redirect;
+                                return;
+                            }
+                            msgEl.textContent = data.error || 'Ismeretlen hiba.';
+                            msgEl.className = 'login-message login-message-error';
+                        })
+                        .catch(function () {
+                            msgEl.textContent = 'Hiba a kapcsolat során.';
+                            msgEl.className = 'login-message login-message-error';
+                        })
+                        .finally(function () {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = origText;
+                        });
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
